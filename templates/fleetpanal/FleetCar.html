@@ -1,0 +1,1077 @@
+{% extends "base.html" %}
+{% load static %}
+{% block FleetCar %}
+<div class="container">
+    <div class="page-inner">
+        <!-- <div class="page-header">
+        </div> -->
+        <div class="page-category">
+            <ul class="nav nav-tabs nav-line nav-color-secondary" id="line-tab" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" id="line-view-tab" data-bs-toggle="pill" href="#line-view" role="tab"
+                        aria-controls="pills-view" aria-selected="true"><i class="fas fa-eye me-2"></i> Report</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="line-add-tab" data-bs-toggle="pill" href="#line-add" role="tab"
+                        aria-controls="pills-add" aria-selected="false"><i class="fas fa-plus me-2"></i> New</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="line-add-file-tab" data-bs-toggle="pill" href="#line-add-file" role="tab"
+                        aria-controls="pills-add" aria-selected="false"><i class="fas fa-file-circle-plus me-2"></i>
+                        Upload</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="line-edit-tab" data-bs-toggle="pill" href="#line-edit" role="tab"
+                        aria-controls="pills-edit" aria-selected="false"><i class="fas fa-pen me-2"></i> Edit</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="line-delete-tab" data-bs-toggle="pill" href="#line-delete" role="tab"
+                        aria-controls="pills-delete" aria-selected="false"><i class="fas fa-xmark me-2"></i> Delete</a>
+                </li>
+            </ul>
+            <div class="tab-content card p-5 mt-3 mb-3" id="line-tabContent">
+                <div class="tab-pane fade show active" id="line-view" role="tabpanel" aria-labelledby="line-view-tab">
+                    <div class="row">
+                        <div class="col-12 col-md-12">
+                            <ul class="nav nav-pills nav-secondary justify-content-end" id="pills-tab" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-filter-tab" data-bs-toggle="pill" href="#pills-filter"
+                                        role="tab" aria-controls="pills-filter" aria-selected="false">
+                                        <i class="fas fa-filter"></i>
+                                    </a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-sort-tab" data-bs-toggle="pill" href="#pills-sort"
+                                        role="tab" aria-controls="pills-sort" aria-selected="false" tabindex="-1">
+                                        <i class="fas fa-sort"></i>
+                                    </a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-count-tab" data-bs-toggle="pill" href="#pills-count"
+                                        role="tab" aria-controls="pills-count" aria-selected="false" tabindex="-1">
+                                        <i class="fas fa-list-ol"></i>
+                                    </a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-refresh-tab" data-bs-toggle="pill"
+                                        href="#pills-refresh" role="tab" aria-controls="pills-refresh"
+                                        aria-selected="false" tabindex="-1">
+                                        <i class="fas fa-rotate"></i>
+                                    </a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-download-tab" data-bs-toggle="pill"
+                                        href="#pills-download" role="tab" aria-controls="pills-download"
+                                        aria-selected="false" tabindex="-1">
+                                        <i class="fas fa-download"></i>
+                                    </a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-print-tab" data-bs-toggle="pill" href="#pills-print"
+                                        role="tab" aria-controls="pills-print" aria-selected="false" tabindex="-1">
+                                        <i class="fas fa-print"></i>
+                                    </a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-language-tab" data-bs-toggle="pill"
+                                        href="#pills-language" role="tab" aria-controls="pills-language"
+                                        aria-selected="false" tabindex="-1">
+                                        <i class="fas fa-language"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                            <div class="tab-content mt-2 mb-3" id="pills-tabContent">
+                                <div class="tab-pane fade" id="pills-filter" role="tabpanel"
+                                    aria-labelledby="pills-filter-tab">
+                                    <div class="row">
+                                        <div class="col-12 col-md-2 mb-2">
+                                            <div class="form-group p-0">
+                                                <label for="filter_field">Filter-Field</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_filter_field"><i
+                                                            class="fas fa-filter"></i></span>
+                                                    <select class="form-select form-control" name="filter_field"
+                                                        id="filter_field" aria-label="filter_field"
+                                                        aria-describedby="pre_filter_field">
+                                                        <option value="" selected disabled>On</option>
+                                                        <option value="id">ID</option>
+                                                        <option value="nfc_tag">NFC Tag</option>
+                                                        <option value="plate_number">Car Plate Number</option>
+                                                        <option value="car_type">Car Type</option>
+                                                        <option value="timestamp">Created At</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-3 mb-2">
+                                            <div class="form-group p-0">
+                                                <label for="filter_type">Filter-Type</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_filter_type"><i
+                                                            class="fas fa-gear"></i></span>
+                                                    <select class="form-select form-control" name="filter_type"
+                                                        id="filter_type" aria-label="filter_type"
+                                                        aria-describedby="pre_filter_type">
+                                                        <option value="" selected disabled>Condition</option>
+                                                        <option value="=">&#61; Equal</option>
+                                                        <option value="<">&lt; Less Than</option>
+                                                        <option value="<=">&#8804; Less Than Equal</option>
+                                                        <option value=">">&gt; Greater Than</option>
+                                                        <option value=">=">&#8805; Greater Than Equal</option>
+                                                        <option value="!=">&#8800; Not Equal</option>
+                                                        <option value="like">&#37; Like</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-3 mb-2">
+                                            <div class="form-group p-0">
+                                                <label for="filter_value">Filter-Value</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_filter_value"><i
+                                                            class="fas fa-hashtag"></i></span>
+                                                    <input type="text" class="form-control"
+                                                        placeholder="Value to filter" aria-label="filter_value"
+                                                        aria-describedby="pre_filter_value" id="filter_value">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-end align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="filter_add">Add
+                                                Filter</button>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-end align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="filter_clear">Clear
+                                                Filter</button>
+                                        </div>
+                                    </div>
+                                    <div id="filters_container" class="mt-3"></div>
+                                </div>
+                                <div class="tab-pane fade" id="pills-sort" role="tabpanel"
+                                    aria-labelledby="pills-sort-tab">
+                                    <div class="row">
+                                        <div class="col-12 col-md-3 mb-2">
+                                            <div class="form-group p-0">
+                                                <label for="sort_field">Sort-Field</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_sort_field"><i
+                                                            class="fas fa-filter"></i></span>
+                                                    <select class="form-select form-control" name="sort_field"
+                                                        id="sort_field" aria-label="sort_field"
+                                                        aria-describedby="pre_sort_field">
+                                                        <option value="" selected disabled>On</option>
+                                                        <option value="id">ID</option>
+                                                        <option value="nfc_tag">NFC Tag</option>
+                                                        <option value="plate_number">Car Plate Number</option>
+                                                        <option value="car_type">Car Type</option>
+                                                        <option value="timestamp">Created At</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-3 mb-2">
+                                            <div class="form-group p-0">
+                                                <label for="sort_direction">Sort-Type</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_sort_direction"><i
+                                                            class="fas fa-gear"></i></span>
+                                                    <select class="form-select form-control" name="filter_type"
+                                                        id="sort_direction" aria-label="sort_direction"
+                                                        aria-describedby="pre_sort_direction">
+                                                        <option value="" selected disabled>Condition</option>
+                                                        <option value="asc" selected>&uarr; asc</option>
+                                                        <option value="desc">&darr; desc</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-end align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="sort_trigger">Trigger
+                                                Sort</button>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-end align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="sort_reset">Clear
+                                                Sort</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="pills-count" role="tabpanel"
+                                    aria-labelledby="pills-count-tab">
+                                    <div class="row">
+                                        <div class="col-12 col-md-2 d-flex justify-content-start align-items-end mb-2">
+                                            <h4>Selected:</h4>
+                                        </div>
+                                        <div class="col-12 col-md-2 d-flex justify-content-start align-items-end mb-2">
+                                            <h4 id="select_stats"></h4>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-end align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="select_all">Select
+                                                All</button>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-end align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="deselect_all">Deselect
+                                                All</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="pills-refresh" role="tabpanel"
+                                    aria-labelledby="pills-refresh-tab">
+                                    <div class="row">
+                                        <div class="col-12 col-md-3 mb-2 d-flex justify-content-start align-items-end">
+                                            <div class="form-group p-0">
+                                                <label for="row_delete">Row-Delete</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_row_delete"><i
+                                                            class="fas fa-trash"></i></span>
+                                                    <input type="number" min="0" class="form-control"
+                                                        placeholder="ID to delete" aria-label="row_delete"
+                                                        aria-describedby="pre_row_delete" id="row_delete">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-start align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="del_row">Remove Row</button>
+                                        </div>
+                                        <div class="col-12 col-md-3 mb-2">
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-end align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="clear">Empty the
+                                                table</button>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-end align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="reset">Reset</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="pills-download" role="tabpanel"
+                                    aria-labelledby="pills-download-tab">
+                                    <div class="row">
+                                        <div class="col-12 col-md-3 mb-2 d-flex justify-content-start align-items-end">
+                                            <div class="form-group p-0">
+                                                <label for="file_name">File-Name</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_file_name"><i
+                                                            class="fas fa-font"></i></span>
+                                                    <input type="text" class="form-control"
+                                                        placeholder="Type a file name" aria-label="file_name"
+                                                        aria-describedby="pre_file_name" id="file_name">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-3 mb-2 d-flex justify-content-start align-items-end">
+                                            <div class="form-group p-0 w-100">
+                                                <label for="download_type">Download-Type</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_download_type"><i
+                                                            class="fas fa-gear"></i></span>
+                                                    <select class="form-select form-control" name="download_type"
+                                                        id="download_type" aria-label="download_type"
+                                                        aria-describedby="pre_download_type">
+                                                        <option value="" selected disabled>Type</option>
+                                                        <option value="csv">CSV</option>
+                                                        <option value="json">JSON</option>
+                                                        <option value="xlsx">XLSX</option>
+                                                        <option value="pdf">PDF</option>
+                                                        <option value="html">HTML</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-start align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="download_btn">Download <i
+                                                    class="fas fa-download ms-2"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="pills-print" role="tabpanel"
+                                    aria-labelledby="pills-print-tab">
+                                    <div class="row">
+                                        <div class="col-12 col-md-3 mb-2">
+                                            <div class="form-group p-0">
+                                                <label for="print_range">Print-Range</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_print_range"><i
+                                                            class="fas fa-print"></i></span>
+                                                    <select class="form-select form-control" name="print_range"
+                                                        id="print_range" aria-label="print_range"
+                                                        aria-describedby="pre_print_range">
+                                                        <option value="" selected disabled>Range</option>
+                                                        <option value="visible">Visible</option>
+                                                        <option value="active">Active</option>
+                                                        <option value="selected">Selected</option>
+                                                        <option value="all">All</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-3 mb-2 d-flex justify-content-start align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="print_table">Print
+                                                Table</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="pills-language" role="tabpanel"
+                                    aria-labelledby="pills-language-tab">
+                                    <div class="row">
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-start align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="lang_arabic">Arabic</button>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-start align-items-end">
+                                            <button class="btn btn-success-dark w-100"
+                                                id="lang_default">Default</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-12">
+                            <div id="cars_table"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="line-add" role="tabpanel" aria-labelledby="line-add-tab">
+                    <div class="row">
+                        <div class="col-12 col-md-5 d-flex justify-content-start align-items-center flex-column">
+                            <div class="row w-100">
+                                <div class="col-12 col-md-12 d-flex justify-content-center align-items-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 888.51619 743.97585" xmlns:xlink="http://www.w3.org/1999/xlink" role="img"
+                                        artist="Katerina Limpitsouni" source="https://undraw.co/">
+                                        <title>order_a_car</title>
+                                        <circle cx="249.50886" cy="102.71654" r="65.61691" fill="#ff6584" />
+                                        <polygon points="632.671 121.848 553.963 121.848 553.963 50.296 632.671 121.848" fill="#3f3d56" />
+                                        <rect x="245.91639" y="119.50556" width="395.95113" height="547.02946" fill="#e6e6e6" />
+                                        <rect x="285.41949" y="157.86021" width="46.58249" height="98.15595" fill="#fff" />
+                                        <rect x="357.47209" y="157.86021" width="46.58249" height="98.15595" fill="#fff" />
+                                        <rect x="279.28006" y="296.98317" width="46.58249" height="98.15595" fill="#fff" />
+                                        <rect x="357.47209" y="296.98317" width="46.58249" height="98.15595" fill="#fff" />
+                                        <rect x="279.28006" y="425.7095" width="46.58249" height="98.15595" fill="#fff" />
+                                        <rect x="355.71796" y="423.95538" width="46.58249" height="98.15595" fill="#fff" />
+                                        <rect x="423.42344" y="568.59889" width="46.58249" height="98.15595" fill="#ccc" />
+                                        <rect x="493.80176" y="423.95538" width="46.58249" height="98.15595" fill="#fff" />
+                                        <rect x="571.99379" y="423.95538" width="46.58249" height="98.15595" fill="#fff" />
+                                        <rect x="495.55588" y="295.94401" width="46.58249" height="98.15595" fill="#fff" />
+                                        <rect x="573.74791" y="295.94401" width="46.58249" height="98.15595" fill="#fff" />
+                                        <rect x="495.55588" y="157.86021" width="46.58249" height="98.15595" fill="#fff" />
+                                        <rect x="573.74791" y="157.86021" width="46.58249" height="98.15595" fill="#fff" />
+                                        <rect x="245.91639" y="245.94374" width="395.95113" height="14.97294" fill="#3f3d56" />
+                                        <rect x="245.91639" y="362.39995" width="395.95113" height="8.3183" fill="#3f3d56" />
+                                        <rect x="245.91639" y="335.78139" width="395.95113" height="8.3183" fill="#3f3d56" />
+                                        <rect x="403.32195" y="571.00935" width="66.54641" height="8.3183"
+                                            transform="translate(856.02176 60.56127) rotate(90)" fill="#3f3d56" />
+                                        <rect x="449.90444" y="571.00935" width="66.54641" height="8.3183"
+                                            transform="translate(902.60424 13.97879) rotate(90)" fill="#3f3d56" />
+                                        <rect x="496.48693" y="571.00935" width="66.54641" height="8.3183"
+                                            transform="translate(949.18673 -32.6037) rotate(90)" fill="#3f3d56" />
+                                        <rect x="543.06941" y="571.00935" width="66.54641" height="8.3183"
+                                            transform="translate(995.76921 -79.18619) rotate(90)" fill="#3f3d56" />
+                                        <rect x="589.6519" y="571.00935" width="66.54641" height="8.3183"
+                                            transform="translate(1042.3517 -125.76867) rotate(90)" fill="#3f3d56" />
+                                        <rect x="636.23438" y="571.00935" width="66.54641" height="8.3183"
+                                            transform="translate(1088.93418 -172.35116) rotate(90)" fill="#3f3d56" />
+                                        <rect x="682.81687" y="571.00935" width="66.54641" height="8.3183"
+                                            transform="translate(1135.51667 -218.93364) rotate(90)" fill="#3f3d56" />
+                                        <rect x="729.39935" y="571.00935" width="66.54641" height="8.3183"
+                                            transform="translate(1182.09916 -265.51613) rotate(90)" fill="#3f3d56" />
+                                        <rect x="404.15378" y="444.57118" width="66.54641" height="8.3183"
+                                            transform="translate(730.41541 -66.70873) rotate(90)" fill="#3f3d56" />
+                                        <rect x="450.73627" y="444.57118" width="66.54641" height="8.3183"
+                                            transform="translate(776.9979 -113.29122) rotate(90)" fill="#3f3d56" />
+                                        <rect x="497.31876" y="444.57118" width="66.54641" height="8.3183"
+                                            transform="translate(823.58038 -159.87371) rotate(90)" fill="#3f3d56" />
+                                        <rect x="543.90124" y="444.57118" width="66.54641" height="8.3183"
+                                            transform="translate(870.16287 -206.45619) rotate(90)" fill="#3f3d56" />
+                                        <rect x="590.48373" y="444.57118" width="66.54641" height="8.3183"
+                                            transform="translate(916.74535 -253.03868) rotate(90)" fill="#3f3d56" />
+                                        <rect x="637.06621" y="444.57118" width="66.54641" height="8.3183"
+                                            transform="translate(963.32784 -299.62116) rotate(90)" fill="#3f3d56" />
+                                        <rect x="683.6487" y="444.57118" width="66.54641" height="8.3183"
+                                            transform="translate(1009.91032 -346.20365) rotate(90)" fill="#3f3d56" />
+                                        <rect x="730.23118" y="444.57118" width="66.54641" height="8.3183"
+                                            transform="translate(1056.49281 -392.78614) rotate(90)" fill="#3f3d56" />
+                                        <rect x="404.15378" y="296.50542" width="66.54641" height="8.3183"
+                                            transform="translate(582.34965 -214.77449) rotate(90)" fill="#3f3d56" />
+                                        <rect x="450.73627" y="296.50542" width="66.54641" height="8.3183"
+                                            transform="translate(628.93214 -261.35698) rotate(90)" fill="#3f3d56" />
+                                        <rect x="497.31876" y="296.50542" width="66.54641" height="8.3183"
+                                            transform="translate(675.51462 -307.93946) rotate(90)" fill="#3f3d56" />
+                                        <rect x="543.90124" y="296.50542" width="66.54641" height="8.3183"
+                                            transform="translate(722.09711 -354.52195) rotate(90)" fill="#3f3d56" />
+                                        <rect x="590.48373" y="296.50542" width="66.54641" height="8.3183"
+                                            transform="translate(768.67959 -401.10444) rotate(90)" fill="#3f3d56" />
+                                        <rect x="637.06621" y="296.50542" width="66.54641" height="8.3183"
+                                            transform="translate(815.26208 -447.68692) rotate(90)" fill="#3f3d56" />
+                                        <rect x="683.6487" y="296.50542" width="66.54641" height="8.3183"
+                                            transform="translate(861.84457 -494.26941) rotate(90)" fill="#3f3d56" />
+                                        <rect x="730.23118" y="296.50542" width="66.54641" height="8.3183"
+                                            transform="translate(908.42705 -540.85189) rotate(90)" fill="#3f3d56" />
+                                        <rect x="245.91639" y="212.67053" width="395.95113" height="8.3183" fill="#3f3d56" />
+                                        <rect x="245.91639" y="186.05197" width="395.95113" height="8.3183" fill="#3f3d56" />
+                                        <rect x="245.91639" y="390.68218" width="395.95113" height="14.97294" fill="#3f3d56" />
+                                        <rect x="227.69606" y="113.35052" width="432.39178" height="22.31203" fill="#3f3d56" />
+                                        <polygon
+                                            points="332.09 589.824 332.09 568.599 306.62 568.599 306.62 589.824 329.967 589.824 332.09 589.824"
+                                            fill="#fff" />
+                                        <polygon
+                                            points="329.967 606.803 306.62 606.803 306.62 628.028 332.09 628.028 332.09 606.803 329.967 606.803"
+                                            fill="#fff" />
+                                        <rect x="349.06967" y="568.59889" width="25.46968" height="21.22474" fill="#fff" />
+                                        <rect x="349.06967" y="606.80342" width="25.46968" height="21.22474" fill="#fff" />
+                                        <polygon
+                                            points="539.823 589.824 539.823 568.599 514.353 568.599 514.353 589.824 537.7 589.824 539.823 589.824"
+                                            fill="#fff" />
+                                        <polygon
+                                            points="537.7 606.803 514.353 606.803 514.353 628.028 539.823 628.028 539.823 606.803 537.7 606.803"
+                                            fill="#fff" />
+                                        <rect x="556.80238" y="568.59889" width="25.46968" height="21.22474" fill="#fff" />
+                                        <rect x="556.80238" y="606.80342" width="25.46968" height="21.22474" fill="#fff" />
+                                        <rect x="245.91639" y="517.12035" width="395.95113" height="14.97294" fill="#3f3d56" />
+                                        <rect x="245.91639" y="490.50179" width="395.95113" height="8.3183" fill="#3f3d56" />
+                                        <rect x="245.91639" y="463.88322" width="395.95113" height="8.3183" fill="#3f3d56" />
+                                        <path
+                                            d="M521.52948,737.41713q.00127-.69458-.01885-1.38245c-.35566-12.26384-12.52137-15.58992-19.04334-9.78436a11.31359,11.31359,0,0,0-14.83619,0c-6.54992-5.71407-18.47313-2.62465-18.8668,9.5q-.02232.68735-.02366,1.382a71.13,71.13,0,0,0,.46808,7.62981h51.8591A70.394,70.394,0,0,0,521.52948,737.41713Z"
+                                            transform="translate(-155.74191 -78.01207)" fill="#176e38" />
+                                        <path
+                                            d="M727.63915,737.41713q.00129-.69458-.01884-1.38245c-.35567-12.26384-12.52137-15.58992-19.04335-9.78436a11.31359,11.31359,0,0,0-14.83619,0c-6.54991-5.71407-18.47312-2.62465-18.8668,9.5q-.02232.68735-.02366,1.382a71.13262,71.13262,0,0,0,.46808,7.62981h51.8591A70.394,70.394,0,0,0,727.63915,737.41713Z"
+                                            transform="translate(-155.74191 -78.01207)" fill="#176e38" />
+                                        <polygon
+                                            points="856.314 667.579 848.294 667.579 850.967 510.911 853.641 510.911 856.314 667.579"
+                                            fill="#e6e6e6" />
+                                        <path
+                                            d="M1018.73907,490.28874l12.94645-20.00813a299.96218,299.96218,0,0,0-13.28225-31.09245l-8.37159,6.76162,6.62865-10.24416c-6.31716-12.43509-11.28787-20.26986-11.28787-20.26986s-25.96452,40.91589-34.63911,84.23652l16.61329,25.67516L968.955,510.49259a121.35739,121.35739,0,0,0-1.009,15.21765c0,51.30608,16.75638,92.89789,37.42648,92.89789s37.42649-41.59181,37.42649-92.89789c0-15.9054-3.59831-32.54594-8.562-47.939Z"
+                                            transform="translate(-155.74191 -78.01207)" fill="#e6e6e6" />
+                                        <polygon
+                                            points="828.074 448.447 656.97 448.447 656.97 574.433 657.074 574.433 657.074 599.516 682.157 574.433 828.074 574.433 828.074 448.447"
+                                            fill="#176e38" />
+                                        <rect x="459.89195" y="717.51236" width="151.80315" height="6" fill="#e6e6e6" />
+                                        <rect x="735.89195" y="717.51236" width="152.62424" height="6" fill="#e6e6e6" />
+                                        <rect x="183.89195" y="717.51236" width="152" height="6" fill="#e6e6e6" />
+                                        <rect y="666.61904" width="887.89195" height="1.67281" fill="#3f3d56" />
+                                        <rect x="852.13582" y="770.69096" width="17.87573" height="2.83742"
+                                            transform="translate(1565.99262 1466.66741) rotate(-179.96937)" fill="#3f3d56" />
+                                        <path
+                                            d="M722.89188,771.32645l3.68818.8532,140.16838.07492,1.26042-2.93666a29.642,29.642,0,0,0,2.17924-16.028c-.60369-4.05581-2.11645-8.08584-5.55233-9.83623L858.41559,702.024l-77.548-.13878-30.003,24.19934s-14.15287-.25442-21.84173,9.31775a22.4677,22.4677,0,0,0-4.69972,12.3743l-.30344,4.97952Z"
+                                            transform="translate(-155.74191 -78.01207)" fill="#176e38" />
+                                        <circle cx="597.93632" cy="692.62148" r="17.30824" fill="#3f3d56" />
+                                        <circle cx="597.93632" cy="692.62148" r="9.1096" fill="#ccc" />
+                                        <circle cx="683.34255" cy="692.66713" r="17.30824" fill="#3f3d56" />
+                                        <circle cx="683.34255" cy="692.66713" r="9.1096" fill="#ccc" />
+                                        <polygon
+                                            points="607.043 645.244 648.913 645.262 654.024 645.262 662.653 645.268 662.653 644.638 662.659 637.051 662.665 628.53 656.925 628.53 651.813 628.524 642.76 628.518 637.649 628.518 627.197 628.512 607.043 645.244"
+                                            fill="#fff" />
+                                        <polygon
+                                            points="669.466 645.274 691.594 645.286 691.6 640.944 691.6 633.356 691.606 628.548 688.366 628.548 683.255 628.542 669.472 628.536 669.466 645.274"
+                                            fill="#fff" />
+                                        <rect x="815.55112" y="735.76715" width="2.83742" height="5.39109"
+                                            transform="matrix(-1, -0.00053, 0.00053, -1, 1477.8029, 1399.3499)" fill="#3f3d56" />
+                                        <rect x="770.01536" y="726.80495" width="2.83742" height="5.39109"
+                                            transform="matrix(-0.00053, 1, -1, -0.00053, 1345.6049, -119.55561)" fill="#3f3d56" />
+                                        <path
+                                            d="M765.90437,717.46856h.31212a5.9302,5.9302,0,0,1,5.9302,5.9302v0a5.9302,5.9302,0,0,1-5.9302,5.9302h-.31212a0,0,0,0,1,0,0v-11.8604A0,0,0,0,1,765.90437,717.46856Z"
+                                            transform="translate(1381.92237 1369.1964) rotate(-179.96937)" fill="#3f3d56" />
+                                        <path
+                                            d="M724.01973,752.75617a9.16614,9.16614,0,0,0,5.00316-17.35382,22.4677,22.4677,0,0,0-4.69972,12.3743Z"
+                                            transform="translate(-155.74191 -78.01207)" fill="#3f3d56" />
+                                        <polygon points="651.813 628.524 662.653 644.638 662.659 637.051 656.925 628.53 651.813 628.524"
+                                            fill="#f2f2f2" />
+                                        <polygon points="683.255 628.542 691.6 640.944 691.6 633.356 688.366 628.548 683.255 628.542"
+                                            fill="#f2f2f2" />
+                                        <polygon points="637.649 628.518 648.913 645.262 654.024 645.262 642.76 628.518 637.649 628.518"
+                                            fill="#f2f2f2" />
+                                        <path
+                                            d="M566.13894,79.06022l-.11563.063a8.551,8.551,0,0,1-8.15337.0286q-.10842-.05847-.21556-.11547a8.59223,8.59223,0,0,0-8.14418.02812l-.1079.05875a8.551,8.551,0,0,1-8.15337.0286q-.11256-.0607-.22374-.11983a8.54327,8.54327,0,0,0-8.06465-.01427c-3.7924,2.04234-8.91927,5.53425-8.89669,9.4778a4.58691,4.58691,0,0,0,.02648.4668c.441,4.09539,13.79876,5.13891,21.1368,3.20886a37.35786,37.35786,0,0,0,16.621,0c7.30669,1.96094,20.93614.83749,21.33452-3.30489a4.58819,4.58819,0,0,0,.02121-.467c-.02253-3.94569-5.19474-7.401-9.011-9.41459A8.53471,8.53471,0,0,0,566.13894,79.06022Z"
+                                            transform="translate(-155.74191 -78.01207)" fill="#e6e6e6" />
+                                        <path
+                                            d="M934.13894,214.27615l-.11563.063a8.551,8.551,0,0,1-8.15337.0286q-.10842-.05847-.21556-.11547a8.59226,8.59226,0,0,0-8.14418.02811l-.1079.05876a8.551,8.551,0,0,1-8.15337.0286q-.11256-.06071-.22374-.11983a8.54324,8.54324,0,0,0-8.06465-.01427c-3.7924,2.04233-8.91927,5.53425-8.89669,9.47779a4.58694,4.58694,0,0,0,.02648.46681c.441,4.09539,13.79876,5.13891,21.1368,3.20885a37.35756,37.35756,0,0,0,16.621,0c7.30669,1.961,20.93614.8375,21.33452-3.30488a4.58839,4.58839,0,0,0,.02121-.467c-.02253-3.94568-5.19474-7.401-9.011-9.41459A8.53474,8.53474,0,0,0,934.13894,214.27615Z"
+                                            transform="translate(-155.74191 -78.01207)" fill="#e6e6e6" />
+                                        <path
+                                            d="M289.709,221.82425l-.11563.06294a8.551,8.551,0,0,1-8.15336.02861q-.10842-.05848-.21557-.11548a8.59227,8.59227,0,0,0-8.14417.02812l-.10791.05875a8.551,8.551,0,0,1-8.15336.02861q-.11256-.06072-.22375-.11983a8.54322,8.54322,0,0,0-8.06464-.01428c-3.7924,2.04234-8.91927,5.53425-8.8967,9.4778a4.58658,4.58658,0,0,0,.02648.4668c.441,4.09539,13.79877,5.13891,21.1368,3.20886a37.35771,37.35771,0,0,0,16.621,0c7.30669,1.96094,20.93615.8375,21.33453-3.30488a4.5914,4.5914,0,0,0,.0212-.467c-.02253-3.94569-5.19473-7.401-9.01094-9.41459A8.5347,8.5347,0,0,0,289.709,221.82425Z"
+                                            transform="translate(-155.74191 -78.01207)" fill="#e6e6e6" />
+                                        <rect x="92.27846" y="726.67936" width="17.87573" height="2.83742" fill="#3f3d56" />
+                                        <path
+                                            d="M395.14,805.32693l-3.68818.8532-140.16837.07492-1.26043-2.93666a29.642,29.642,0,0,1-2.17924-16.028c.60369-4.05581,2.11645-8.08584,5.55233-9.83624l6.22018-41.42961,77.548-.13878,30.003,24.19934s14.15287-.25442,21.84173,9.31775a22.4677,22.4677,0,0,1,4.69972,12.3743l.30344,4.97952Z"
+                                            transform="translate(-155.74191 -78.01207)" fill="#176e38" />
+                                        <circle cx="208.61178" cy="726.62196" r="17.30824" fill="#3f3d56" />
+                                        <circle cx="208.61178" cy="726.62196" r="9.1096" fill="#ccc" />
+                                        <circle cx="123.20554" cy="726.66761" r="17.30824" fill="#3f3d56" />
+                                        <circle cx="123.20554" cy="726.66761" r="9.1096" fill="#ccc" />
+                                        <polygon
+                                            points="199.505 679.244 157.635 679.263 152.524 679.263 143.895 679.269 143.895 678.639 143.889 671.051 143.883 662.531 149.624 662.531 154.735 662.524 163.788 662.518 168.899 662.518 179.351 662.512 199.505 679.244"
+                                            fill="#fff" />
+                                        <polygon
+                                            points="137.082 679.275 114.954 679.287 114.948 674.945 114.948 667.357 114.942 662.549 118.182 662.549 123.293 662.543 137.076 662.537 137.082 679.275"
+                                            fill="#fff" />
+                                        <rect x="143.90147" y="691.75556" width="2.83742" height="5.39109" fill="#3f3d56" />
+                                        <rect x="345.17913" y="760.80543" width="2.83742" height="5.39109"
+                                            transform="translate(954.17153 338.483) rotate(89.96937)" fill="#3f3d56" />
+                                        <path
+                                            d="M190.14332,673.457h.31212a5.93019,5.93019,0,0,1,5.93019,5.93019v0a5.9302,5.9302,0,0,1-5.9302,5.9302h-.31212a0,0,0,0,1,0,0V673.457A0,0,0,0,1,190.14332,673.457Z"
+                                            fill="#3f3d56" />
+                                        <path
+                                            d="M394.01218,786.75665a9.16614,9.16614,0,0,1-5.00316-17.35382,22.4677,22.4677,0,0,1,4.69972,12.3743Z"
+                                            transform="translate(-155.74191 -78.01207)" fill="#3f3d56" />
+                                        <polygon
+                                            points="154.735 662.524 143.895 678.639 143.889 671.051 149.624 662.531 154.735 662.524"
+                                            fill="#f2f2f2" />
+                                        <polygon
+                                            points="123.293 662.543 114.948 674.945 114.948 667.357 118.182 662.549 123.293 662.543"
+                                            fill="#f2f2f2" />
+                                        <polygon
+                                            points="168.899 662.518 157.635 679.263 152.524 679.263 163.788 662.518 168.899 662.518"
+                                            fill="#f2f2f2" />
+                                        <polygon
+                                            points="736.528 538.291 714.678 510.199 727.384 500.316 737.729 513.617 772.679 476.725 784.366 487.797 736.528 538.291"
+                                            fill="#fff" />
+                                        <polygon
+                                            points="6.34 480.325 177.444 480.325 177.444 606.311 177.34 606.311 177.34 631.394 152.257 606.311 6.34 606.311 6.34 480.325"
+                                            fill="#176e38" />
+                                        <polygon
+                                            points="87.042 573.169 65.192 545.077 77.899 535.193 88.244 548.495 123.193 511.603 134.88 522.674 87.042 573.169"
+                                            fill="#fff" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-7 d-flex justify-content-center align-items-center flex-column">
+                            <div class="row mb-3 w-100">
+                                <div class="col-md-12">
+                                    <div class="form-group p-0">
+                                        <label for="car_type">Car | Type</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_car_type"><i
+                                                    class="fas fa-truck-moving"></i></span>
+                                            <!-- <input type="text" class="form-control" placeholder="Type a car type"
+                                                aria-label="car_type" aria-describedby="pre_car_type" id="car_type"> -->
+                                            <select class="selectpicker show-tick form-control" name="car_type"
+                                                data-size="8" id="car_type" aria-label="car_type"
+                                                data-live-search="true" data-container=".page-category"
+                                                aria-describedby="pre_car_type" data-style="btn-white border-gray">
+                                                <option value="" selected disabled>Choose car type...</option>
+                                                <option value="private">Private</option>
+                                                <option value="taxi">Taxi</option>
+                                                <option value="truck">Truck</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3 w-100">
+                                <div class="col-md-12">
+                                    <div class="form-group p-0">
+                                        <label for="plate_number">Car | Plate Number</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_plate_number"><i
+                                                    class="fas fa-ruler-horizontal"></i></span>
+                                            <input type="text" class="form-control" placeholder="Type a plate number"
+                                                aria-label="plate_number" aria-describedby="pre_plate_number" id="plate_number">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-5 w-100">
+                                <div class="col-md-12">
+                                    <div class="form-group p-0">
+                                        <label for="nfc_tag">Car | NFC Tag</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_nfc_tag"><i
+                                                    class="fas fa-qrcode"></i></span>
+                                            <input type="text" class="form-control" placeholder="Type a nfc tag"
+                                                aria-label="nfc_tag" aria-describedby="pre_nfc_tag" id="nfc_tag">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row w-100">
+                                <div class="col-md-12 d-flex justify-content-end align-items-center">
+                                    <button class="btn btn-danger btn-border me-4 px-4" id="resetCar">Reset <i
+                                            class="fas fa-rotate ms-2"></i></button>
+                                    <button class="btn btn-success-dark px-4" id="submitCar">Submit <i
+                                            class="fas fa-user-plus ms-2"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="line-add-file" role="tabpanel" aria-labelledby="line-add-file-tab">
+                    <div class="row">
+                        <div class="col-12 col-md-6 d-flex justify-content-center align-items-start">
+                            <svg xmlns="http://www.w3.org/2000/svg" data-name="Layer 1" style="width: 90%;height: 100%;"
+                                viewBox="0 0 735.16469 684.28538" xmlns:xlink="http://www.w3.org/1999/xlink">
+                                <path
+                                    d="M940.79492,190h7.30066c5.593-42.93854-37.44061-75.54559-86.79895-79.52624A105.83718,105.83718,0,0,1,940.79492,190Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#f2f2f2" />
+                                <path
+                                    d="M827.18768,318.11091q-6.19721-.07561-11.87463-.41815A50.57516,50.57516,0,0,0,827.18768,318.11091Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#f2f2f2" />
+                                <path
+                                    d="M735.32385,213.34773c.95258-56.559,46.02069-102.58771,102.58844-102.58771a125.18083,125.18083,0,0,1,23.38434-.28625,105.52282,105.52282,0,0,0-128.87549,102.874c0,53.63012,1.91907,99.38489,82.89191,104.345C774.289,311.462,734.57587,257.75917,735.32385,213.34773Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#f2f2f2" />
+                                <path
+                                    d="M939.58521,215c-18.54316,31.7226-91.45185,54.98731-101.67292,100.93689a46.80065,46.80065,0,0,1-10.72461,2.174c3.35968.041,6.8255.02771,10.42749-.055,57.61542,0,104.87439-45.66156,105.76715-103.05585Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#f2f2f2" />
+                                <path
+                                    d="M846.19145,290.43711c-13.48355-29.25072-19.3881-60.77515-15.25269-95.31151-.63891-4.01772,1.60067-8.04395,5.00634-9.0002l61.045-17.0549c3.40711-.94712,6.68847,1.53668,7.33507,5.55226l15.25275,95.31151c.63892,4.01772-1.6006,8.044-5.00626,9.00014l-61.045,17.05489C850.11955,296.93642,846.83812,294.45269,846.19145,290.43711Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#f2f2f2" />
+                                <ellipse cx="864.81216" cy="178.28462" rx="12.43264" ry="10.37768"
+                                    transform="translate(344.76101 905.26409) rotate(-82.63777)" fill="#f2f2f2" />
+                                <path
+                                    d="M763.47082,243.82723c-13.48356-29.25072-19.38811-60.77515-15.2527-95.31151-.63891-4.01772,1.60067-8.04395,5.00634-9.0002l61.045-17.0549c3.40711-.94712,6.68847,1.53668,7.33507,5.55226l15.25275,95.31151c.63892,4.01772-1.6006,8.044-5.00626,9.00014l-61.045,17.05489C767.39891,250.32654,764.11748,247.84281,763.47082,243.82723Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#f2f2f2" />
+                                <ellipse cx="782.09152" cy="131.67474" rx="12.43264" ry="10.37768"
+                                    transform="translate(318.86597 782.58821) rotate(-82.63777)" fill="#f2f2f2" />
+                                <rect y="452.63742" width="614.60645" height="2" fill="#3f3d56" />
+                                <path
+                                    d="M482.41766,324.49473c-.725-2.53751,9.41132,20.72,7,21-10.98269,1.26-35.31853,6.94-42.96788,10-.34451-.04-.689-.08-1.02331-.13-.82065-.09-1.62109-.22-2.41132-.37-17.81139-3.37-31.28642-18-31.65114-35.66-.02028-.25-.02028-.51-.02028-.76a33.47951,33.47951,0,0,1,.1925-3.65,34.33268,34.33268,0,0,1,.86116-4.91l-.0405-.00995c-7.09213-6.66-4.10329-19.01,4.93409-24.22a32.5508,32.5508,0,0,1,12.78608-4.15,34.279,34.279,0,0,1,3.67778-.2h11.53992a53.63143,53.63143,0,0,1,7.24406-1.05h.02028c23.23178-1.77,41.54974,12.39,39.8375,29.62-.01014.02-.03043.04-.04051.06-.4965.74-.93215,1.44-1.31716,2.11-.37486.63-.68894,1.23-.96245,1.8-2.11753,4.4,3.32552,9.93661-.2837,10.97-4.80026,1.37445,12.62488,46.55-6.37512,46.55C492.65969,374.12241,484.41766,331.49473,482.41766,324.49473Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#2f2e41" />
+                                <polygon
+                                    points="356.007 653.298 370.991 653.171 377.622 594.033 355.51 594.219 356.007 653.298"
+                                    fill="#ffb6b6" />
+                                <path
+                                    d="M636.41749,784.98081a6.70746,6.70746,0,0,1-6.64132,6.75737l-29.78956.24859-5.21507-10.57088-1.91533,10.62485-11.24025.10195,2.83831-37.89483,3.91065-.26017,15.95083-1.09955,5.14613-.34462.09025,10.72188,23.92992,16.231A6.69637,6.69637,0,0,1,636.41749,784.98081Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#2f2e41" />
+                                <path
+                                    d="M607.41766,731.49473c-5.96-.72-21-2-21-2s-7.1-14.82-5.95-19.43c1.13-4.63,3.95-5.57,1.33-7.99006-6.38-23.57995-5.36-61.87994-5.36-61.87994s-34.34-16.63-69.11-35.88c-33.99-18.83-68.38995-40.16-71.5-50.91a136.94481,136.94481,0,0,1-4.12-23.47c-.51995-5.2-.84-10.3-1.04-14.87-.47-10.46-.28-18.19-.28-18.19l43.33-.72,28.7-.66h3v5l7.54,12.82s13.03,15.15,11.5,16.56c-1.85,1.71-1.29,3.23,5.28,4.47a21.36163,21.36163,0,0,0,5.66.23c10.61-.81,15.05,5.26,15.31,6.59,1.78,9.39,19.63,29.79,36.35,47.2h.01c15.43,16.08,29.89,29.6,29.89,29.6l.82,17.25,3.85,80.65s-7.22-4.04-.77,4.67C627.30767,729.25474,613.37768,732.20469,607.41766,731.49473Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#2f2e41" />
+                                <polygon
+                                    points="537.561 436.107 543.678 422.427 492.655 391.8 483.627 411.987 537.561 436.107"
+                                    fill="#ffb6b6" />
+                                <path
+                                    d="M811.60652,510.22883a6.70747,6.70747,0,0,1,3.38287,8.85017l-12.16411,27.194-11.78222.34591,8.86561,6.16092-4.58237,10.26428-33.281-18.34249,1.38993-3.66455,5.6344-14.963,1.827-4.82322,9.788,4.3774,24.71347-15.011A6.69638,6.69638,0,0,1,811.60652,510.22883Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#2f2e41" />
+                                <path
+                                    d="M743.73324,510.85508c-.03479.078-.07675.149-.11172.21286-2.78777,5.11668-7.3629,16.95567-7.64805,17.6859a.10891.10891,0,0,0-.01387.04247s-15.09507-.77769-18.95292-3.5455c-3.8651-2.78895,1.9835,1.62042-6.92917-4.21139-4.60912-3.03153-20.3949-7.76456-34.53447-11.63162-13.15489-3.59773-24.87628-6.427-24.87628-6.427s-10.36109,9.43038-25.37255,22.46216l-.007.00712c-13.94293,12.07729-31.91016,27.26405-49.32212,40.86326-37.27819,10.96476-76.6237,20.46519-86.45949,15.1274a136.94528,136.94528,0,0,1-19.59849-13.55409l10.12844-26.54824L506.821,513.2877l28.19549-11.45664,11.0299-4.48491,15.44484-6.26751,83.62039-33.9748,92.60318,32.07508s-6.45011,5.21137,4.04678,2.46246C752.11719,488.93582,746.646,505.36992,743.73324,510.85508Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#2f2e41" />
+                                <path
+                                    d="M451.41766,356.49473h30l4.72341,10.42578,20.091,8.95193A18.25955,18.25955,0,0,1,516.629,388.64858c7.23437,33.07129-1.9166,39.94254-2.21129,50.84615-1,37-6.15265,44.35981-5.57632,53.49367.17248,2.73358,1.84109,13.54206,7.2087,12.52419s2.47418,3.255,3.74451,4.91622c1.09758,1.43528,6.87018-.46946,3.24664,4.29823s11.8678,17.76769,2.37647,17.76769c-18,0-54,9-68,9s-24.8189,4.151-31,4c-3.7673-.092-2.58943-17.6586-1.08367-32.8717.34094-3.44456,6.95562-3.35479,1.01964-9.74155s1.05143-9.70583,1.064-11.38675c.01338-1.7857,3.36516-6.28408-.81742-13.642s-.327-4.31321-.50869-6.62366c-1.4-17.805-3.40618-40.5074-3.40618-40.5074l-8.8435-24.88973a26.04063,26.04063,0,0,1,14.98236-32.94258l10.37364-4.092Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#176e38" />
+                                <path
+                                    d="M662.11327,347.31424a9.74338,9.74338,0,0,1-14.50321,3.13865l-42.261,23.92571-9.49179-10.06228,50.40182-28.04993a9.72972,9.72972,0,0,1,15.85419,11.04785Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#ffb6b6" />
+                                <path
+                                    d="M471.83146,403.79l-.64357,7.70473,84.134-1.08159,83.74648-47.0804-12.24324-18.84418-73.60826,30.94875-52.316,1.06091A29.77646,29.77646,0,0,0,471.83146,403.79Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#176e38" />
+                                <circle cx="229.26124" cy="215.82239" r="27.32215" fill="#ffb6b6" />
+                                <path
+                                    d="M492.3966,311.49473c-.45594.24-.90173.46-1.35767.68-.47615.23-.95237.46-1.42852.67-9.14888,4.15-16.59558,4.61-21.1143-1.35a25.26,25.26,0,0,0-2.077-9.1,14.62658,14.62658,0,0,1-2.41133,9.1h-9.09816c-9.37174,6.22-14.18426,6.87-7.67978,27.29,1.8136,5.69,9.02462,38.8,6.18779,43.71-.82066-.09-9.61228-27.35-10.40251-27.5-17.81139-3.37-31.28642-18-31.65114-35.66.02022-.9.081-1.8.17222-2.68a47.71735,47.71735,0,0,1,3.86014-5.04,30.59344,30.59344,0,0,1,3.1712-13.61,31.30408,31.30408,0,0,1,11.8945-12.94,55.16343,55.16343,0,0,1,9.50345-3.57c.08107-.02.152-.04.233-.06,1.003-.27,2.02632-.52,3.04962-.73a56.09643,56.09643,0,0,1,6.40319-.97c.152-.01.30393-.02.44579-.02a4.82509,4.82509,0,0,1,2.44169.67c.01014,0,.01014.01.02028.01a4.59717,4.59717,0,0,1,1.35767,1.21,4.65,4.65,0,0,1,.99288,2.89h10.1316q.5623,0,1.1246.03a27.16579,27.16579,0,0,1,26.19024,25.54C492.38646,310.54472,492.3966,311.01469,492.3966,311.49473Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#2f2e41" />
+                                <circle cx="192" cy="190.63742" r="18" fill="#2f2e41" />
+                                <path
+                                    d="M446.41766,284.49473c.34375,9.93518-8.05888,18-18,18a18,18,0,0,1-18-18c0-9.94113,12.03943-10.044,18-18C436.84972,255.23988,445.95409,271.09634,446.41766,284.49473Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#2f2e41" />
+                                <path
+                                    d="M469.95239,566.07549c-2.795-41.47321,5.38725-80.48472,28.11105-116.23511a9.1398,9.1398,0,0,1,11.01963-6.7275l87.7833,21.23a9.13964,9.13964,0,0,1,6.72742,11.01957l-28.111,116.23516a9.1396,9.1396,0,0,1-11.0195,6.72747l-87.7833-21.23A9.13985,9.13985,0,0,1,469.95239,566.07549Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#f2f2f2" />
+                                <path
+                                    d="M487.15544,574.88366a9.13965,9.13965,0,0,1-6.72748-11.0195c-2.79509-41.4734,5.38722-80.48485,28.1109-116.23521a9.02174,9.02174,0,0,1,2.27158-4.09835l-1.7274-.41785a9.14,9.14,0,0,0-11.01965,6.72738c-22.72373,35.75044-30.906,74.76181-28.11089,116.2352A9.13961,9.13961,0,0,0,476.68,577.09484l87.7832,21.23017a9.09906,9.09906,0,0,0,8.74807-2.629Z"
+                                    transform="translate(-232.41766 -107.85731)" opacity="0.2"
+                                    style="isolation:isolate" />
+                                <path
+                                    d="M566.6351,525.95227l-58.86472-14.06358a3.63129,3.63129,0,0,1,1.68757-7.06379l58.86472,14.06357a3.6313,3.6313,0,0,1-1.68765,7.06375Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#fff" />
+                                <path
+                                    d="M525.34819,495.61357l-12.95018-3.094a3.63132,3.63132,0,0,1,1.66535-7.06912l.0223.00538,12.95018,3.094a3.6313,3.6313,0,0,1-1.68765,7.06375Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#fff" />
+                                <path
+                                    d="M559.21584,557.0064l-58.86472-14.06358a3.63129,3.63129,0,0,1,1.68765-7.06374l58.86471,14.06357a3.63132,3.63132,0,1,1-1.66534,7.06912Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#fff" />
+                                <path
+                                    d="M562.92544,541.47937,504.06073,527.4158a3.63131,3.63131,0,0,1,1.67919-7.06584l.00838.002L564.613,534.41558a3.63129,3.63129,0,0,1-1.68765,7.06374Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#fff" />
+                                <circle cx="318.06386" cy="345.5446" r="15.14099" fill="#3f3d56" />
+                                <path
+                                    d="M474.1386,574.74359a9.74336,9.74336,0,0,1-2.952-14.54235l-23.38049-42.56507,10.18346-9.36166,27.39972,50.75822a9.72972,9.72972,0,0,1-11.25073,15.71086Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#ffb6b6" />
+                                <path
+                                    d="M446.83014,386.32937,421.6833,383.903a8.45373,8.45373,0,0,0-9.26564,8.41466V467.15l46,84.34475,19-12-30-74Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#176e38" />
+                                <path
+                                    d="M645.35443,380.25664c5.83076-41.1563,21.89367-77.63684,51.51111-107.92329a9.13979,9.13979,0,0,1,12.17148-4.30657l81.506,38.90226a9.13965,9.13965,0,0,1,4.3065,12.17142l-51.511,107.92336a9.13961,9.13961,0,0,1-12.17136,4.30656l-81.506-38.90226A9.13984,9.13984,0,0,1,645.35443,380.25664Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#f2f2f2" />
+                                <path
+                                    d="M660.36742,392.42786a9.13963,9.13963,0,0,1-4.30656-12.17135c5.83069-41.1565,21.89366-77.637,51.511-107.92342a9.02186,9.02186,0,0,1,3.069-3.54084l-1.60385-.7656a9.14,9.14,0,0,0-12.17148,4.30644c-29.61738,30.28651-45.68028,66.76692-51.511,107.92342a9.1396,9.1396,0,0,0,4.30657,12.17135L731.167,431.33025a9.09907,9.09907,0,0,0,9.10244-.76559Z"
+                                    transform="translate(-232.41766 -107.85731)" opacity="0.2"
+                                    style="isolation:isolate" />
+                                <path
+                                    d="M748.23935,360.96643l-54.691-25.91774a3.6313,3.6313,0,0,1,3.11008-6.563l54.691,25.91774a3.6313,3.6313,0,0,1-3.11015,6.5629Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#fff" />
+                                <path
+                                    d="M714.10846,322.75481l-12.032-5.7019a3.63132,3.63132,0,1,1,3.08943-6.57277l.02071.00987,12.032,5.7019a3.63129,3.63129,0,0,1-3.11014,6.5629Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#fff" />
+                                <path
+                                    d="M734.56641,389.81873l-54.691-25.91774a3.63129,3.63129,0,0,1,3.11014-6.5629l54.691,25.91774a3.63131,3.63131,0,1,1-3.08943,6.57276Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#fff" />
+                                <path
+                                    d="M741.40285,375.39261l-54.691-25.91774a3.63131,3.63131,0,0,1,3.1023-6.56669l.00778.00372,54.691,25.91775a3.63129,3.63129,0,0,1-3.11014,6.56289Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#fff" />
+                                <circle cx="515.00026" cy="178.78672" r="15.14099" fill="#3f3d56" />
+                                <path
+                                    d="M878.07666,433.57385c-16.42084-35.62276-23.61165-74.01453-18.57537-116.07437-.7781-4.89295,1.94935-9.79626,6.09693-10.96083l74.34318-20.77016c4.14933-1.15345,8.1455,1.87143,8.933,6.76177l18.57545,116.07437c.7781,4.893-1.94928,9.79627-6.09684,10.96075l-74.34318,20.77017C882.86046,441.489,878.8642,438.4642,878.07666,433.57385Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#f2f2f2" />
+                                <path
+                                    d="M894.24685,433.637c-4.14933,1.15344-8.14544-1.87133-8.933-6.76168-16.421-35.62287-23.61172-74.01463-18.57553-116.07439a10.72776,10.72776,0,0,1,.32275-4.671l-1.46295.40864c-4.14749,1.16458-6.87493,6.0678-6.097,10.96073-5.0362,42.05984,2.15454,80.45152,18.57552,116.07439.78746,4.89034,4.78365,7.91512,8.933,6.76168l74.34315-20.77a8.8344,8.8344,0,0,0,5.77425-6.28968Z"
+                                    transform="translate(-232.41766 -107.85731)" opacity="0.2"
+                                    style="isolation:isolate" />
+                                <path
+                                    d="M938.0804,354.21777,888.28767,368.2991c-1.65036.46429-3.2429-.73666-3.55708-2.68263a3.85819,3.85819,0,0,1,2.41235-4.362l49.79274-14.08133c1.65095-.46048,3.24134.74447,3.55223,2.69123a3.85872,3.85872,0,0,1-2.40758,4.3534Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#fff" />
+                                <path
+                                    d="M896.10336,345.88453,885.149,348.98239c-1.649.47276-3.24623-.71986-3.56753-2.66367a3.8617,3.8617,0,0,1,2.404-4.37567l.01889-.00529,10.95436-3.09786c1.651-.46048,3.24134.74447,3.55223,2.69123A3.85871,3.85871,0,0,1,896.10336,345.88453Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#fff" />
+                                <path
+                                    d="M943.11266,385.18782l-49.79274,14.08134c-1.651.46048-3.24134-.74448-3.55223-2.69123a3.85871,3.85871,0,0,1,2.40759-4.3534L941.968,378.14319c1.649-.47276,3.24623.71985,3.56754,2.66367a3.8617,3.8617,0,0,1-2.404,4.37566Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#fff" />
+                                <path
+                                    d="M940.59652,369.70284l-49.79273,14.08134c-1.64963.46894-3.2447-.72749-3.56278-2.67219a3.85923,3.85923,0,0,1,2.411-4.37048l.0071-.002L939.4518,362.6582c1.65095-.46048,3.24134.74447,3.55223,2.69123a3.85872,3.85872,0,0,1-2.40758,4.3534Z"
+                                    transform="translate(-232.41766 -107.85731)" fill="#fff" />
+                                <ellipse cx="900.75374" cy="296.98982" rx="15.14099" ry="12.63838"
+                                    transform="translate(258.37038 1044.40346) rotate(-82.63777)" fill="#3f3d56" />
+                            </svg>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <div class="row mt-2 mb-3">
+                                <div class="col-md-9">
+                                    <input type="file" class="my-pond mb-0" name="filepond" id="fileInput" />
+                                </div>
+                                <div class="col-md-3">
+                                    <!-- <input type="hidden" value="{{csrf_token}}" id="csrfToken"> -->
+                                    <!-- <button class="btn btn-success-dark px-3" id="submitFusion">Submit <i
+                                            class="fas fa-plus ms-2"></i></button> -->
+                                    <button class="btn btn-success-dark px-3 w-100 h-100" style="border-radius: 10px;" id="submitCarFile">
+                                        <i class="fas fa-file-circle-plus ms-2 d-block mb-1"></i>
+                                        Submit
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="row mt-2 mb-3">
+                                <div class="col-md-12">
+                                    <div class="card-body text-white" id="excelViewer">
+                                        <!-- preview of excel file -->
+                                        <div class="row preview">
+                                            <div class="col-12 d-flex justify-content-center align-items-center flex-column">
+                                                <h3 class="text-white">Excel File Preview</h3>
+                                                <button class="btn btn-white py-1" id="download_template_btn">Template <i class="fas fa-download ms-2"></i></button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="line-edit" role="tabpanel" aria-labelledby="line-edit-tab">
+                    <div class="row">
+                        <div class="col-12 col-md-7 d-flex justify-content-center align-items-center flex-column">
+                            <div class="row mt-2 mb-3 w-100">
+                                <div class="col-md-12">
+                                    <div class="form-group p-0">
+                                        <label for="cars_edit_list">Cars List</label>
+                                        <div class="input-group">
+                                            <!-- <span class="input-group-text" id="pre_product_list"><i
+                                                    class="fas fa-droplet"></i></span> -->
+                                            <select class="selectpicker show-tick form-control" name="cars_edit_list"
+                                                data-size="8" id="cars_edit_list" aria-label="cars_edit_list"
+                                                data-live-search="true" data-container=".page-category"
+                                                aria-describedby="pre_cars_edit_list" data-style="btn-success-dark">
+                                                <option value="" selected disabled>Choose car to edit...</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3 w-100">
+                                <div class="col-md-12">
+                                    <!-- <div class="form-group p-0">
+                                        <label for="e_car_type">Car | Type</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_e_car_type"><i
+                                                    class="fas fa-truck-moving"></i></span>
+                                            <input type="text" class="form-control" placeholder="Type a car type"
+                                                aria-label="e_car_type" aria-describedby="pre_e_car_type" id="e_car_type" disabled>
+                                        </div>
+                                    </div> -->
+                                    <div class="form-group p-0">
+                                        <label for="e_car_type">Car | Type</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_e_car_type"><i
+                                                    class="fas fa-truck-moving"></i></span>
+                                            <!-- <input type="text" class="form-control" placeholder="Type a car type"
+                                                aria-label="car_type" aria-describedby="pre_car_type" id="car_type"> -->
+                                            <select class="selectpicker show-tick form-control" name="e_car_type"
+                                                data-size="8" id="e_car_type" aria-label="e_car_type" disabled
+                                                data-live-search="true" data-container=".page-category"
+                                                aria-describedby="pre_e_car_type" data-style="btn-white border-gray">
+                                                <option value="" selected disabled>Choose car type...</option>
+                                                <option value="private">Private</option>
+                                                <option value="taxi">Taxi</option>
+                                                <option value="truck">Truck</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3 w-100">
+                                <div class="col-md-12">
+                                    <div class="form-group p-0">
+                                        <label for="e_plate_number">Car | Plate Number</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_e_plate_number"><i
+                                                    class="fas fa-ruler-horizontal"></i></span>
+                                            <input type="text" class="form-control" placeholder="Type a plate number"
+                                                aria-label="e_plate_number" aria-describedby="pre_e_plate_number" id="e_plate_number" disabled>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-5 w-100">
+                                <div class="col-md-12">
+                                    <div class="form-group p-0">
+                                        <label for="e_nfc_tag">Car | NFC Tag</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_e_nfc_tag"><i
+                                                    class="fas fa-qrcode"></i></span>
+                                            <input type="text" class="form-control" placeholder="Type a nfc tag"
+                                                aria-label="e_nfc_tag" aria-describedby="pre_e_nfc_tag" id="e_nfc_tag" disabled>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-2 w-100">
+                                <div class="col-md-12 d-flex justify-content-end align-items-center">
+                                    <button class="btn btn-danger btn-border me-4 px-4" id="resetEditCar">Reset <i
+                                            class="fas fa-rotate ms-2"></i></button>
+                                    <button class="btn btn-success-dark px-4" id="submitEditCar">Submit <i
+                                            class="fas fa-user-plus ms-2"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-5 d-flex justify-content-between align-items-center flex-column">
+                            <div class="row w-100">
+                                <div class="col-12 col-md-12 d-flex justify-content-center align-items-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 523.04835 492.57438" xmlns:xlink="http://www.w3.org/1999/xlink" role="img"
+                                        artist="Katerina Limpitsouni" source="https://undraw.co/">
+                                        <g>
+                                            <path id="uuid-2dbd2d67-52d2-45fe-b410-d6387c9b42a0-507"
+                                                d="m246.34712,214.19614c-2.63932-5.83053-1.64618-11.93478,2.21779-13.63395,3.86397-1.69918,9.13465,1.65001,11.7741,7.48298,1.08763,2.3154,1.58189,4.8603,1.44142,7.4218l10.85807,24.84711-12.24619,4.91569-9.40397-25.01674c-2.02821-1.60834-3.6197-3.67154-4.64121-6.01688Z"
+                                                fill="#ffafaf" />
+                                            <path
+                                                d="m321.38706,224.74626l.00002.00002c6.61976,6.24211,6.20514,16.89206-.87988,22.60062l-34.69564,27.955c-3.78661,3.05095-9.40634,1.97299-11.79527-2.26258-9.11786-14.76137-10.83666-15.57092-16.13599-30.69972l14.94432-5.22741,8.42612,10.55088,18.39678-21.70243c5.55997-6.55902,15.48367-7.11336,21.73955-1.21438Z"
+                                                fill="#176e38" />
+                                        </g>
+                                        <rect x="127.42919" y="127" width="11" height="109"
+                                            transform="translate(314.42919 48.57081) rotate(90)" fill="#dfdfdf" />
+                                        <rect x="403.42919" y="127" width="11" height="109"
+                                            transform="translate(590.42919 -227.42919) rotate(90)" fill="#dfdfdf" />
+                                        <g>
+                                            <rect x="107.08952" y="138.00769" width="44.80769" height="94.99231" rx="13.08619"
+                                                ry="13.08619" fill="#3f3d56" />
+                                            <rect x="401.02798" y="138.00769" width="44.80769" height="94.99231" rx="13.08619"
+                                                ry="13.08619" fill="#3f3d56" />
+                                            <path
+                                                d="m420.93787,209.7H136.33792c-9.89445,0-18.36087-7.06596-20.13086-16.80026l-10.88381-59.86115c-4.73325-26.03309,5.07412-52.55627,25.59968-69.24626l21.46109-46.1738c4.97457-10.70309,15.81528-17.61852,27.61777-17.61852h160.31615c8.52265,0,16.71099,3.60562,22.46598,9.8927l39.43471,43.08627c28.85064,19.44146,45.21814,53.06561,42.72177,87.76794l-3.59446,49.96058c-.76619,10.6497-9.73036,18.99251-20.40807,18.99251Z"
+                                                fill="#dfdfdf" />
+                                            <path
+                                                d="m372.36681,59.59423h-215.01873c-3.73427,0-7.18017-1.86845-9.21774-4.99711-2.03757-3.12954-2.3524-7.03708-.84189-10.45192l11.33341-25.62352c1.72492-3.89967,5.59374-6.46999,9.85594-6.54787l183.29715.22316c3.4901-.02275,6.82289,1.54814,8.939,4.31274l20.38816,25.40036c2.56222,3.34832,2.99389,7.77571,1.12676,11.55636-1.86713,3.77977-5.64603,6.1278-9.86207,6.1278Z"
+                                                fill="#fff" />
+                                            <circle cx="404.6126" cy="108.43462" r="18.81923" fill="#fff" />
+                                            <circle cx="157.27414" cy="108.43462" r="18.81923" fill="#fff" />
+                                            <path
+                                                d="m386.24145,178.78269h-205.21923v-.44808c0-10.62432,8.6432-19.26731,19.26731-19.26731h166.68462c10.62411,0,19.26731,8.64298,19.26731,19.26731v.44808Z"
+                                                fill="#3f3d56" />
+                                            <path
+                                                d="m133.93913,67.73925c-1.11057,0-2.22332-.35356-3.15754-1.06768l-7.51382-5.74449c-.74607-.5706-1.67438-.88478-2.61407-.88478h-16.40885c-1.87742,0-3.55989-.96967-4.50046-2.59482-.94057-1.62428-.94407-3.56624-.00941-5.19402l4.00578-6.97845c.80011-1.39411,2.22901-2.35328,3.82266-2.56594l20.52971-2.73747c2.55872-.33956,4.94088,1.20683,5.67316,3.67826l5.15967,17.41374c.56819,1.91745-.02757,4.01781-1.51795,5.35242-.98214.87865-2.22398,1.32323-3.46888,1.32323Z"
+                                                fill="#dfdfdf" />
+                                            <path
+                                                d="m400.16684,64.15464c-1.2449,0-2.48652-.44458-3.46888-1.32323-1.49016-1.3346-2.08592-3.43496-1.51795-5.35242l5.15967-17.41374c.73228-2.47317,3.11838-4.02482,5.67316-3.67738l20.52993,2.73659c1.59343.21266,3.02233,1.17183,3.82244,2.56594l4.00578,6.97845c.93466,1.62778.93116,3.56974-.00941,5.19402-.94057,1.62515-2.62304,2.59482-4.50046,2.59482h-16.40885c-.93969,0-1.86801.31418-2.61407.88478l-7.51382,5.74449c-.934.71412-2.0472,1.06768-3.15754,1.06768Z"
+                                                fill="#dfdfdf" />
+                                        </g>
+                                        <rect x="78.42919" y="34" width="11" height="451" fill="#dfdfdf" />
+                                        <rect x="458.42919" y="34" width="11" height="451" fill="#dfdfdf" />
+                                        <path
+                                            d="m0,485.4387c0,.34284.27531.61812.61815.61812h521.81208c.34281,0,.61812-.27528.61812-.61812,0-.34281-.27531-.61812-.61812-.61812H.61815c-.34284,0-.61815.27531-.61815.61812Z"
+                                            fill="#3f3d56" />
+                                        <polygon
+                                            points="344.54033 451.32356 344.54033 471.75166 359.98597 472.24991 359.3424 451.32356 344.54033 451.32356"
+                                            fill="#ffafaf" />
+                                        <path
+                                            d="m341.48371,462.69029c-.20874,0-.4131.02676-.61162.0832-2.78755.79651-18.92315,15.20236-23.80197,19.59851-.60286.54301-.92302,1.3186-.87874,2.12777.04379.80576.44472,1.53804,1.09916,2.00904,3.70036,2.66494,11.28061,6.88057,20.47822,5.17709,4.23072-.78386,8.50036-1.27676,12.26737-1.71126,8.06439-.93129,14.43406-1.6665,14.43406-4.5212,0-4.84379-1.33223-17.6099-3.00408-18.1461-.15181-.04622-.32746.07104-.52987.35422-2.55789,3.58066-11.34387,1.67526-11.71658,1.59303l-.0978-.0219-.05547-.0832c-.04574-.06861-4.34749-6.4592-7.58269-6.4592Z"
+                                            fill="#2f2e41" />
+                                        <polygon
+                                            points="315.64204 451.32356 315.64204 471.75166 331.08768 472.24991 330.44411 451.32356 315.64204 451.32356"
+                                            fill="#ffafaf" />
+                                        <polygon
+                                            points="309.41395 305.08822 301.19289 311.3163 299.69815 381.56905 313.64905 458.29901 331.83505 459.04638 332.33329 385.80415 355.75088 319.03912 351.01754 303.34436 309.41395 305.08822"
+                                            fill="#2f2e41" />
+                                        <polygon
+                                            points="347.77893 317.04613 355.75088 319.03912 361.48071 458.29901 340.80348 456.55515 327.1017 358.15147 347.77893 317.04613"
+                                            fill="#2f2e41" />
+                                        <path
+                                            d="m304.61444,492.57438c-7.08785,0-12.84688-3.13302-15.92248-5.24521-.92935-.63838-1.50447-1.65141-1.57794-2.77977-.07445-1.13857.36931-2.22849,1.2174-2.99143,7.63378-6.86743,20.83926-18.50178,23.50517-19.26326,3.45513-.99017,8.09213,5.61744,8.68866,6.49375.96535.19755,8.87502,1.70883,11.10691-1.41689.42575-.59556.82522-.62232,1.08748-.53863,2.38516.7644,3.35051,16.11905,3.35051,18.6205,0,3.29894-6.23927,4.01906-14.8749,5.01604-3.75923.43402-8.02011.92594-12.23429,1.70591-1.49377.27686-2.94617.39899-4.34652.39899Z"
+                                            fill="#2f2e41" />
+                                        <polygon
+                                            points="326.4968 214.09426 332.17178 225.52724 310.72266 235.88631 310.98545 217.55787 326.4968 214.09426"
+                                            fill="#ffafaf" />
+                                        <circle cx="310.79953" cy="203.44273" r="19.30022" fill="#ffafaf" />
+                                        <path
+                                            d="m310.66888,231.42912l19.78968-11.6939h0l.00002.00002c14.51448,10.17899,26.60137,12.56036,26.9859,30.28418l-2.67498,42.27794.15677,18.20804c.06581,7.64367-6.11231,13.87522-13.75627,13.87522h-28.25871c-7.4783,0-13.04995-6.89947-11.47535-14.21012l5.33498-24.76954-5.69703-48.27482,9.59499-5.69703Z"
+                                            fill="#176e38" />
+                                        <path
+                                            d="m330.64672,213.15365l-3.56833,2.55642s-1.05008-11.14186-2.49886-11.6363-3.40351,2.0735-3.40351,2.0735l-1.42752,4.18283-4.72026-1.96755s-5.4655-2.94361-7.39721-3.60286c-1.93171-.65925-1.63892-6.25675-1.63892-6.25675,0,0-23.18971,3.17499-19.70561-10.19367,0,0,1.19974-9.83487,3.76768-7.88014,2.56794,1.95473,2.60247-2.88605,2.60247-2.88605l5.81815-1.24943s7.98375-10.75467,23.73251-1.60573c15.74876,9.14895,8.43942,38.46572,8.43942,38.46572Z"
+                                            fill="#2f2e41" />
+                                        <path
+                                            d="m290.3681,255.87454l-5.21382-.79431c-1.45582-.22179-2.46559-1.59446-2.24379-3.05034l.63719-4.18246c-1.89237,1.16941-3.28117,3.12673-3.64246,5.49818-.55742,3.65884,1.50974,7.10448,4.79034,8.44632l-4.56206,29.94508c-.01144.07512-.00896.14871-.01113.22291-3.54128.29432-6.55274,2.97213-7.11138,6.639-.32745,2.14937.24982,4.22743,1.44633,5.8486l.57393-3.76726c.2218-1.45587,1.59452-2.46558,3.05034-2.24379l5.21382.79431c1.45582.22179,2.46559,1.59446,2.24379,3.05034l-.63719,4.18246c1.89237-1.16941,3.28117-3.12673,3.64246-5.49818.55864-3.66687-1.51879-7.11996-4.81178-8.45546.02002-.07148.04431-.14099.05575-.21611l4.56206-29.94508c3.53135-.30405,6.53078-2.97781,7.0882-6.63665.32745-2.14937-.24982-4.22743-1.44633-5.8486l-.57393,3.76726c-.2218,1.45587-1.59452,2.46558-3.05034,2.24379Z"
+                                            fill="#3f3d56" />
+                                        <g>
+                                            <path id="uuid-610469c6-e523-485c-9269-d5059242b223-508"
+                                                d="m280.65661,281.92954c-6.25671-1.34713-10.57245-5.77685-9.63955-9.89355.9329-4.11669,6.76051-6.3608,13.01925-5.01233,2.50814.5032,4.84777,1.61989,6.82312,3.25665l26.43154,6.05397-3.33409,12.76781-25.70284-7.32368c-2.49937.67346-5.10454.72529-7.59743.15112Z"
+                                                fill="#ffafaf" />
+                                            <path
+                                                d="m333.77832,227.88899h.00003c8.95551-1.6075,17.26925,5.06148,17.64286,14.15244l1.82956,44.51879c.19967,4.85869-4.00998,8.73452-8.8357,8.13498-17.2894-1.45269-16.07482.3181-31.3879-4.4225l1.0255-16.2727,14.26885-.21626-6.50003-27.69813c-1.96447-8.37107,3.4936-16.67749,11.95683-18.19662Z"
+                                                fill="#176e38" />
+                                        </g>
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="line-delete" role="tabpanel" aria-labelledby="line-delete-tab">
+                    <div class="row">
+                        <div class="col-12 col-md-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" data-name="Layer 1"
+                                style="width: 100%;height: 100%;" viewBox="0 0 920.30414 515.08657"
+                                xmlns:xlink="http://www.w3.org/1999/xlink">
+                                <path id="a935b196-91fc-4d65-bd04-49275a33d175-338" data-name="Path 1"
+                                    d="M333.52692,705.58229h-140.6s-2.85-41.8,14.012-42.275,14.962,18.525,36.1-7.6,46.787-24.7,50.112-9.262-6.412,27.787,11.4,23.987S348.01392,676.60726,333.52692,705.58229Z"
+                                    transform="translate(-139.84793 -192.45672)" fill="#e6e6e6" />
+                                <path id="af9a6d89-7824-4af5-a475-6980c18ad0f3-339" data-name="Path 2"
+                                    d="M260.85394,705.5923l-.475-.019c1.107-27.52,6.87-45.2,11.511-55.19,5.038-10.844,9.893-15.234,9.942-15.277l.316.355c-.048.043-4.846,4.389-9.844,15.16C267.68893,660.56526,261.95694,678.1753,260.85394,705.5923Z"
+                                    transform="translate(-139.84793 -192.45672)" fill="#fff" />
+                                <path id="ae138407-70d7-43ff-b006-9d3240c337f6-340" data-name="Path 3"
+                                    d="M311.73993,705.6483l-.456-.133a73.682,73.682,0,0,1,18.551-30.863l.319.352A73.183,73.183,0,0,0,311.73993,705.6483Z"
+                                    transform="translate(-139.84793 -192.45672)" fill="#fff" />
+                                <path id="a7d931fe-d47e-4aa5-ae01-a0d26a3448cc-341" data-name="Path 4"
+                                    d="M215.07292,705.61531l-.471-.065a51.73206,51.73206,0,0,0-4.653-30.238,41.63309,41.63309,0,0,0-7.34-10.71606l.329-.343a42.15523,42.15523,0,0,1,7.441,10.848A52.20594,52.20594,0,0,1,215.07292,705.61531Z"
+                                    transform="translate(-139.84793 -192.45672)" fill="#fff" />
+                                <path id="b274f1e0-b558-44b1-a0b2-dcd77bbddb14-342" data-name="Path 5"
+                                    d="M352.60792,706.21727h-174.845l-.04-.592c-.1-1.473-2.331-36.228,8.93-48.629a12.33392,12.33392,0,0,1,9.013-4.325c7.34-.209,11.953,2.541,15.674,4.747,7.013,4.16,11.645,6.909,28.49-13.91,18.247-22.553,37.936-27.406,49.254-24.708,7.313,1.744,12.353,6.671,13.828,13.52,1.4,6.485.952,12.578.594,17.475-.383,5.239-.685,9.376,1.467,11.252,1.8,1.565,5.381,1.707,11.281.448,12-2.56,28.748-.37,37.153,10.491,4.522,5.843,8.085,16.463-.623,33.88Zm-173.652-1.271h172.865c6.489-13.165,6.692-24.287.581-32.182-7.711-9.963-23.888-12.585-35.883-10.026-6.411,1.368-10.23,1.142-12.381-.732-2.631-2.292-2.308-6.71-1.9-12.3.352-4.815.789-10.808-.569-17.115-1.368-6.351-6.063-10.926-12.881-12.551-10.957-2.614-30.1,2.177-47.971,24.27-17.534,21.672-22.817,18.54-30.126,14.2-3.767-2.234-8.043-4.767-14.99-4.57a11.10885,11.10885,0,0,0-8.108,3.909c-10.118,11.146-8.884,42.398-8.636,47.097Z"
+                                    transform="translate(-139.84793 -192.45672)" fill="#2f2e41" />
+                                <path id="bca7d782-7e31-494e-97b0-f49b8df7894d-343" data-name="Path 8"
+                                    d="M923.90791,706.92328h-172.216l-.033-.965-8.223-235.18h188.727Zm-170.284-2h168.352l8.117-232.145h-184.587Z"
+                                    transform="translate(-139.84793 -192.45672)" fill="#3f3d56" />
+                                <g id="e7d5632f-8461-4dcf-9cd9-df8e3f64d5e2" data-name="Group 1">
+                                    <rect id="ad932c98-7027-4b28-8e73-a76d8a4136e0" data-name="Rectangle 17"
+                                        x="639.82597" y="321.89657" width="13.099" height="162.097" fill="#3f3d56" />
+                                    <rect id="ae1e5d8b-7977-4a56-a24c-fbb057f76b38" data-name="Rectangle 18"
+                                        x="691.40202" y="321.89657" width="13.099" height="162.097" fill="#3f3d56" />
+                                    <rect id="bffa0855-fc38-45cc-9e39-6daa1d3e4103" data-name="Rectangle 19"
+                                        x="742.97801" y="321.89657" width="13.099" height="162.097" fill="#3f3d56" />
+                                </g>
+                                <path
+                                    d="M1041.59738,539.83884l-.8457-.53418L826.83762,404.12156l18.55566-29.36182.84571.53418,213.91308,135.18262Zm-212-136.33935,211.377,133.57959,16.418-25.97949-211.376-133.58106Z"
+                                    transform="translate(-139.84793 -192.45672)" fill="#3f3d56" />
+                                <path id="b31113e7-cae2-4653-b248-af5e4acb0a6c-344" data-name="Path 10"
+                                    d="M989.9499,393.22629a38.459,38.459,0,0,0-58.62,38.07l10.2,6.446a30.344,30.344,0,1,1,28.98,18.321l10.2,6.446a38.459,38.459,0,0,0,9.249-69.283Z"
+                                    transform="translate(-139.84793 -192.45672)" fill="#3f3d56" />
+                                <rect id="bbfb7505-c422-4cd7-b125-b9dee40ff3b1" data-name="Rectangle 21" y="513.08657"
+                                    width="909" height="2" fill="#3f3d56" />
+                                <g id="b91459ce-423d-4e92-a857-d0ba85dc07c7" data-name="Group 6">
+                                    <path id="bc369f15-2cd9-428d-9eec-3a8fd8cc1bba-345" data-name="Path 111"
+                                        d="M536.88489,691.89628h-14.564l-6.932-56.174h21.5Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#feb8b8" />
+                                    <path id="fafca8b8-1a63-4513-a3fa-e64917847011-346" data-name="Path 112"
+                                        d="M494.23393,705.41828h45.771v-17.684h-28.332a17.439,17.439,0,0,0-17.439,17.439h0Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#2f2e41" />
+                                    <path id="a38ea43e-f1b1-406e-84c8-61e7480f01b4-347" data-name="Path 113"
+                                        d="M531.766,604.85129l10.046,10.545,45.452-33.727-14.826-15.563Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#feb8b8" />
+                                    <path id="b5ba90e2-8a51-4a77-95c4-5b486c8770ec-348" data-name="Path 114"
+                                        d="M552.16123,620.2275l-19.54908-20.51237-12.80321,12.202,31.582,33.1382.17738-.169a17.4414,17.4414,0,0,0,.59292-24.65874Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#2f2e41" />
+                                    <path id="b1536285-e66e-494f-8c4f-a2304265e4c3-349" data-name="Path 115"
+                                        d="M430.39593,450.95329a11.94591,11.94591,0,0,1,5.715-17.4l57.179-145.727,22.288,13.345-63.518,139.8a12.01,12.01,0,0,1-21.664,9.982Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#feb8b8" />
+                                    <path id="acd6249e-4699-4411-813c-091b3a750afe-350" data-name="Path 116"
+                                        d="M647.42792,461.3983a11.94507,11.94507,0,0,1-10.727-14.85l-84.354-131.869,23.891-10.2,75.836,133.523a12.01,12.01,0,0,1-4.646,23.4Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#feb8b8" />
+                                    <path id="ece4d731-f277-435f-bbc1-e3b70679d22f-351" data-name="Path 117"
+                                        d="M493.8529,436.36129l14.931,221.913,35.682-3.148,7.34595-163.722,19.94,70.314,43.028,3.148-17.031-139Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#2f2e41" />
+                                    <path id="b91f5bf0-a8c5-41a2-a26e-8e2fd84207c6-352" data-name="Path 118"
+                                        d="M578.04889,551.2243l-6.3,10.495-44.073,30.434,31.484,16.792s60.869-33.583,55.622-44.078Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#2f2e41" />
+                                    <path id="b0b7866d-f3ba-460a-97cc-8103175b89de-353" data-name="Path 119"
+                                        d="M462.60693,346.57728l12.421-35a62.4941,62.4941,0,0,1,32.332-35.668h0a89.42706,89.42706,0,0,1,52.484-2.873l4.52,1.122a87.36364,87.36364,0,0,1,33.128,16c7.654,6.034,14.54,13.674,15.153,21.892a.24435.24435,0,0,0,.015.051c2.12,9.292,3.169,57.567,3.169,57.567h-18.7l2.958,65.067-.239-.471s-107.856,20.411-107.856,9.916v-67.168l-2.211-24.32Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#ccc" />
+                                    <circle id="bd3b9138-8795-4826-98b2-48d72249760b" data-name="Ellipse 12"
+                                        cx="423.432" cy="41.59257" r="29.889" fill="#feb8b8" />
+                                    <path id="e83e2647-99b5-4c80-ac3e-9e5d1f9bc81d-354" data-name="Path 120"
+                                        d="M567.757,220.64529l23.208.93c2.92-.009,6.108-.112,8.332-2,3.35-2.849,2.789-8.225.995-12.241-5-11.182-16.153-15.188-28.4-14.859s-25.08,4.48-31.675,14.8-8.377,23.352-5.893,35.344a38.534,38.534,0,0,1,31.508-21.97Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#2f2e41" />
+                                </g>
+                                <g id="ff061cc6-72bd-494d-9c36-32e4a4020cd7" data-name="Group 4">
+                                    <path id="bc404282-8d4f-43f7-bc12-02f97785eba1-355" data-name="Path 81"
+                                        d="M705.57123,513.00138l-84.00157-58.87289a3.60743,3.60743,0,0,1-.882-5.01481L686.619,355.0409a3.60743,3.60743,0,0,1,5.01481-.882l84.00156,58.87289a3.60742,3.60742,0,0,1,.882,5.01481l-65.92963,94.07033A3.60742,3.60742,0,0,1,705.57123,513.00138Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#176e38" />
+                                    <path id="ae4af9f3-88ec-4cab-9b9e-a4fc234f7062-356" data-name="Path 82"
+                                        d="M724.46214,449.12032l-49.29069-34.54561a5.30063,5.30063,0,1,1,6.08441-8.6814l49.29069,34.54561a5.30063,5.30063,0,0,1-6.08441,8.6814Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#fff" />
+                                    <path id="fe48f3fd-992f-41c2-af3b-c30882e26a16-357" data-name="Path 83"
+                                        d="M713.14975,465.26118l-49.29069-34.54561a5.30063,5.30063,0,1,1,6.0844-8.6814l49.29069,34.54561a5.30063,5.30063,0,0,1-6.0844,8.6814Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#fff" />
+                                    <path id="e216638f-22ba-49ea-a46c-300c78c4e875-358" data-name="Path 84"
+                                        d="M701.71568,481.57565,652.425,447.03a5.30063,5.30063,0,1,1,6.0844-8.68141l49.29069,34.54561a5.30063,5.30063,0,0,1-6.0844,8.68141Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#fff" />
+                                    <path id="ee43e3d8-5f22-4b53-a964-043fec166479-359" data-name="Path 85"
+                                        d="M724.32359,417.19028l-19.09171-13.38052a5.30063,5.30063,0,1,1,6.0844-8.6814L730.408,408.50887a5.30063,5.30063,0,0,1-6.08441,8.68141Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#fff" />
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="col-12 col-md-6 d-flex justify-content-center align-items-center flex-column">
+                            <div class="row mt-2 mb-5 w-100">
+                                <div class="col-md-12">
+                                    <div class="form-group p-0">
+                                        <label for="cars_list">Cars List</label>
+                                        <div class="input-group">
+                                            <!-- <span class="input-group-text" id="pre_product_list"><i
+                                                    class="fas fa-droplet"></i></span> -->
+                                            <!-- <select class="selectpicker form-control" name="product_list"
+                                                id="product_list" aria-label="product_list" data-live-search="true"
+                                                data-container=".page-category" aria-describedby="pre_product_list"
+                                                data-style="btn-success-dark">
+                                                <option value="" selected disabled>Choose product name...</option>
+                                            </select> -->
+
+                                            <select class="selectpicker form-control" name="cars_list" multiple
+                                                title="Choose car/s to delete..." data-size="5" data-actions-box="true"
+                                                data-selected-text-format="count" id="cars_list"
+                                                aria-label="cars_list" data-live-search="true"
+                                                data-container=".page-category" aria-describedby="pre_cars_list"
+                                                data-style="btn-success-dark">
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row w-100">
+                                <div class="col-md-12 d-flex justify-content-end align-items-center">
+                                    <input type="hidden" value="{{csrf_token}}" id="csrfToken">
+                                    <button class="btn btn-danger btn-border me-4 px-4" id="resetDeleteCar">Reset <i
+                                            class="fas fa-rotate ms-2"></i></button>
+                                    <button class="btn btn-success-dark px-4" id="submitDeleteCar">Submit <i
+                                            class="fas fa-trash ms-2"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="{% static 'js/fleetpanal/FleetCar.js' %}"></script>
+{% endblock %}

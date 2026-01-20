@@ -1,0 +1,1429 @@
+{% extends "base.html" %}
+{% load static %}
+{% block AdminStation %}
+<div class="container">
+    <div class="page-inner">
+        <!-- <div class="page-header">
+        </div> -->
+        <div class="page-category">
+            <ul class="nav nav-tabs nav-line nav-color-secondary" id="line-tab" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" id="line-view-tab" data-bs-toggle="pill" href="#line-view" role="tab"
+                        aria-controls="pills-view" aria-selected="true"><i class="fas fa-eye me-2"></i> Report</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="line-add-tab" data-bs-toggle="pill" href="#line-add" role="tab"
+                        aria-controls="pills-add" aria-selected="false"><i class="fas fa-plus me-2"></i> New</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="line-add-file-tab" data-bs-toggle="pill" href="#line-add-file" role="tab"
+                        aria-controls="pills-add" aria-selected="false"><i class="fas fa-file-circle-plus me-2"></i>
+                        Upload</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="line-edit-tab" data-bs-toggle="pill" href="#line-edit" role="tab"
+                        aria-controls="pills-edit" aria-selected="false"><i class="fas fa-pen me-2"></i> Edit</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="line-delete-tab" data-bs-toggle="pill" href="#line-delete" role="tab"
+                        aria-controls="pills-delete" aria-selected="false"><i class="fas fa-trash me-2"></i> Delete</a>
+                </li>
+            </ul>
+            <div class="tab-content card p-5 mt-3 mb-3" id="line-tabContent">
+                <div class="tab-pane fade show active" id="line-view" role="tabpanel" aria-labelledby="line-view-tab">
+                    <div class="row">
+                        <div class="col-12 col-md-12">
+                            <ul class="nav nav-pills nav-secondary justify-content-end" id="pills-tab" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-filter-tab" data-bs-toggle="pill" href="#pills-filter"
+                                        role="tab" aria-controls="pills-filter" aria-selected="false">
+                                        <i class="fas fa-filter"></i>
+                                    </a>
+                                </li><!-- Table Filter Icon -->
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-sort-tab" data-bs-toggle="pill" href="#pills-sort"
+                                        role="tab" aria-controls="pills-sort" aria-selected="false" tabindex="-1">
+                                        <i class="fas fa-sort"></i>
+                                    </a>
+                                </li><!-- Table Sort Icon -->
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-count-tab" data-bs-toggle="pill" href="#pills-count"
+                                        role="tab" aria-controls="pills-count" aria-selected="false" tabindex="-1">
+                                        <i class="fas fa-list-ol"></i>
+                                    </a>
+                                </li><!-- Table Count Icon -->
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-refresh-tab" data-bs-toggle="pill"
+                                        href="#pills-refresh" role="tab" aria-controls="pills-refresh"
+                                        aria-selected="false" tabindex="-1">
+                                        <i class="fas fa-rotate"></i>
+                                    </a>
+                                </li><!-- Table Refresh Icon -->
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-download-tab" data-bs-toggle="pill"
+                                        href="#pills-download" role="tab" aria-controls="pills-download"
+                                        aria-selected="false" tabindex="-1">
+                                        <i class="fas fa-download"></i>
+                                    </a>
+                                </li><!-- Table download Icon -->
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-print-tab" data-bs-toggle="pill" href="#pills-print"
+                                        role="tab" aria-controls="pills-print" aria-selected="false" tabindex="-1">
+                                        <i class="fas fa-print"></i>
+                                    </a>
+                                </li><!-- Table print Icon -->
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-language-tab" data-bs-toggle="pill"
+                                        href="#pills-language" role="tab" aria-controls="pills-language"
+                                        aria-selected="false" tabindex="-1">
+                                        <i class="fas fa-language"></i>
+                                    </a>
+                                </li><!-- Table language Icon -->
+                            </ul><!-- Table Controls Icon -->
+                            <div class="tab-content mt-2 mb-3" id="pills-tabContent">
+                                <div class="tab-pane fade" id="pills-filter" role="tabpanel"
+                                    aria-labelledby="pills-filter-tab">
+                                    <div class="row">
+                                        <div class="col-12 col-md-2 mb-2">
+                                            <div class="form-group p-0">
+                                                <label for="filter_field">Filter-Field</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_filter_field"><i
+                                                            class="fas fa-filter"></i></span>
+                                                    <select class="form-select form-control" name="filter_field"
+                                                        id="filter_field" aria-label="filter_field"
+                                                        aria-describedby="pre_filter_field">
+                                                        <option value="" selected disabled>On</option>
+                                                        <option value="id">ID</option>
+                                                        <option value="station_code">Station Code</option>
+                                                        <option value="station_name">Station Name</option>
+                                                        <option value="ip">Fusion IP</option>
+                                                        <option value="port">Fusion Port</option>
+                                                        <option value="long">Longitude</option>
+                                                        <option value="lat">Latitude</option>
+                                                        <option value="last_connection">Last Connection</option>
+                                                        <option value="governorate">Governorate</option>
+                                                        <option value="central_area">Central Area</option>
+                                                        <option value="timestamp">Timestamp</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-3 mb-2">
+                                            <div class="form-group p-0">
+                                                <label for="filter_type">Filter-Type</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_filter_type"><i
+                                                            class="fas fa-gear"></i></span>
+                                                    <select class="form-select form-control" name="filter_type"
+                                                        id="filter_type" aria-label="filter_type"
+                                                        aria-describedby="pre_filter_type">
+                                                        <option value="" selected disabled>Condition</option>
+                                                        <option value="=">&#61; Equal</option>
+                                                        <option value="<">&lt; Less Than</option>
+                                                        <option value="<=">&#8804; Less Than Equal</option>
+                                                        <option value=">">&gt; Greater Than</option>
+                                                        <option value=">=">&#8805; Greater Than Equal</option>
+                                                        <option value="!=">&#8800; Not Equal</option>
+                                                        <option value="like">&#37; Like</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-3 mb-2">
+                                            <div class="form-group p-0">
+                                                <label for="filter_value">Filter-Value</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_filter_value"><i
+                                                            class="fas fa-hashtag"></i></span>
+                                                    <input type="text" class="form-control"
+                                                        placeholder="Value to filter" aria-label="filter_value"
+                                                        aria-describedby="pre_filter_value" id="filter_value">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-end align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="filter_add">Add Filter</button>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-end align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="filter_clear">Clear
+                                                Filter</button>
+                                        </div>
+                                    </div>
+                                    <div id="filters_container" class="mt-3"></div>
+                                </div><!-- Table Filter -->
+                                <div class="tab-pane fade" id="pills-sort" role="tabpanel"
+                                    aria-labelledby="pills-sort-tab">
+                                    <div class="row">
+                                        <div class="col-12 col-md-3 mb-2">
+                                            <div class="form-group p-0">
+                                                <label for="sort_field">Sort-Field</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_sort_field"><i
+                                                            class="fas fa-filter"></i></span>
+                                                    <select class="form-select form-control" name="sort_field"
+                                                        id="sort_field" aria-label="sort_field"
+                                                        aria-describedby="pre_sort_field">
+                                                        <option value="" selected disabled>On</option>
+                                                        <option value="id">ID</option>
+                                                        <option value="station_code">Station Code</option>
+                                                        <option value="station_name">Station Name</option>
+                                                        <option value="ip">Fusion IP</option>
+                                                        <option value="port">Fusion Port</option>
+                                                        <option value="long">Longitude</option>
+                                                        <option value="lat">Latitude</option>
+                                                        <option value="last_connection">Last Connection</option>
+                                                        <option value="governorate">Governorate</option>
+                                                        <option value="central_area">Central Area</option>
+                                                        <option value="timestamp">Timestamp</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-3 mb-2">
+                                            <div class="form-group p-0">
+                                                <label for="sort_direction">Sort-Type</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_sort_direction"><i
+                                                            class="fas fa-gear"></i></span>
+                                                    <select class="form-select form-control" name="filter_type"
+                                                        id="sort_direction" aria-label="sort_direction"
+                                                        aria-describedby="pre_sort_direction">
+                                                        <option value="" selected disabled>Condition</option>
+                                                        <option value="asc" selected>&uarr; asc</option>
+                                                        <option value="desc">&darr; desc</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-end align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="sort_trigger">Trigger
+                                                Sort</button>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-end align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="sort_reset">Clear
+                                                Sort</button>
+                                        </div>
+                                    </div>
+                                </div><!-- Table Sort -->
+                                <div class="tab-pane fade" id="pills-count" role="tabpanel"
+                                    aria-labelledby="pills-count-tab">
+                                    <div class="row">
+                                        <div class="col-12 col-md-2 d-flex justify-content-start align-items-end mb-2">
+                                            <h4>Selected:</h4>
+                                        </div>
+                                        <div class="col-12 col-md-2 d-flex justify-content-start align-items-end mb-2">
+                                            <h4 id="select_stats"></h4>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-end align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="select_all">Select
+                                                All</button>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-end align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="deselect_all">Deselect
+                                                All</button>
+                                        </div>
+                                    </div>
+                                </div><!-- Table Count -->
+                                <div class="tab-pane fade" id="pills-refresh" role="tabpanel"
+                                    aria-labelledby="pills-refresh-tab">
+                                    <div class="row">
+                                        <div class="col-12 col-md-3 mb-2 d-flex justify-content-start align-items-end">
+                                            <div class="form-group p-0">
+                                                <label for="row_delete">Row-Delete</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_row_delete"><i
+                                                            class="fas fa-trash"></i></span>
+                                                    <input type="number" min="0" class="form-control"
+                                                        placeholder="ID to delete" aria-label="row_delete"
+                                                        aria-describedby="pre_row_delete" id="row_delete">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-start align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="del_row">Remove Row</button>
+                                        </div>
+                                        <div class="col-12 col-md-3 mb-2">
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-end align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="clear">Empty the
+                                                table</button>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-end align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="reset">Reset</button>
+                                        </div>
+                                    </div>
+                                </div><!-- Table Refresh -->
+                                <div class="tab-pane fade" id="pills-download" role="tabpanel"
+                                    aria-labelledby="pills-download-tab">
+                                    <div class="row">
+                                        <div class="col-12 col-md-3 mb-2 d-flex justify-content-start align-items-end">
+                                            <div class="form-group p-0">
+                                                <label for="file_name">File-Name</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_file_name"><i
+                                                            class="fas fa-font"></i></span>
+                                                    <input type="text" class="form-control"
+                                                        placeholder="Type a file name" aria-label="file_name"
+                                                        aria-describedby="pre_file_name" id="file_name">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-3 mb-2 d-flex justify-content-start align-items-end">
+                                            <div class="form-group p-0 w-100">
+                                                <label for="download_type">Download-Type</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_download_type"><i
+                                                            class="fas fa-gear"></i></span>
+                                                    <select class="form-select form-control" name="download_type"
+                                                        id="download_type" aria-label="download_type"
+                                                        aria-describedby="pre_download_type">
+                                                        <option value="" selected disabled>Type</option>
+                                                        <option value="csv">CSV</option>
+                                                        <option value="json">JSON</option>
+                                                        <option value="xlsx">XLSX</option>
+                                                        <option value="pdf">PDF</option>
+                                                        <option value="html">HTML</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-start align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="download_btn">Download <i
+                                                    class="fas fa-download ms-2"></i></button>
+                                        </div>
+                                    </div>
+                                </div><!-- Table download -->
+                                <div class="tab-pane fade" id="pills-print" role="tabpanel"
+                                    aria-labelledby="pills-print-tab">
+                                    <div class="row">
+                                        <div class="col-12 col-md-3 mb-2">
+                                            <div class="form-group p-0">
+                                                <label for="print_range">Print-Range</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_print_range"><i
+                                                            class="fas fa-print"></i></span>
+                                                    <select class="form-select form-control" name="print_range"
+                                                        id="print_range" aria-label="print_range"
+                                                        aria-describedby="pre_print_range">
+                                                        <option value="" selected disabled>Range</option>
+                                                        <option value="visible">Visible</option>
+                                                        <option value="active">Active</option>
+                                                        <option value="selected">Selected</option>
+                                                        <option value="all">All</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-3 mb-2 d-flex justify-content-start align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="print_table">Print
+                                                Table</button>
+                                        </div>
+                                    </div>
+                                </div><!-- Table print -->
+                                <div class="tab-pane fade" id="pills-language" role="tabpanel"
+                                    aria-labelledby="pills-language-tab">
+                                    <div class="row">
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-start align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="lang_arabic">Arabic</button>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-start align-items-end">
+                                            <button class="btn btn-success-dark w-100"
+                                                id="lang_default">Default</button>
+                                        </div>
+                                    </div>
+                                </div><!-- Table language -->
+                            </div><!-- Table Controls -->
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-12">
+                            <div id="station_table"></div>
+                        </div>
+                    </div><!-- Table -->
+                </div><!-- Table Tab -->
+                <div class="tab-pane fade" id="line-add" role="tabpanel" aria-labelledby="line-add-tab">
+                    <div class="row">
+                        <div class="col-12 col-md-5 d-flex justify-content-center align-items-start">
+                            <svg xmlns="http://www.w3.org/2000/svg" data-name="Layer 1"
+                                style="width: 100%;height: 100%;" viewBox="0 0 652.05514 613.4514"
+                                xmlns:xlink="http://www.w3.org/1999/xlink">
+                                <path
+                                    d="M339.30366,701.79714l-.99775-22.43416a72.45556,72.45556,0,0,0-33.79563-8.555c16.23147,13.27042,14.203,38.85123,25.20758,56.69681a43.58213,43.58213,0,0,0,31.95921,20.13989l13.58306,8.31648a73.02982,73.02982,0,0,0-15.39283-59.17883,70.543,70.543,0,0,0-12.96441-12.04606C343.64971,693.31426,339.30366,701.79714,339.30366,701.79714Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#f2f2f2" />
+                                <rect x="223.55549" y="146.49993" width="224" height="130" rx="14.81496" fill="#fff" />
+                                <path
+                                    d="M706.71307,420.77438H512.343A15.83308,15.83308,0,0,1,496.528,404.95944V304.58932A15.83308,15.83308,0,0,1,512.343,288.77438H706.71307a15.833,15.833,0,0,1,15.81445,15.81494V404.95944A15.833,15.833,0,0,1,706.71307,420.77438Zm-194.37012-130A13.83047,13.83047,0,0,0,498.528,304.58932V404.95944A13.83046,13.83046,0,0,0,512.343,418.77438H706.71307a13.83036,13.83036,0,0,0,13.81445-13.81494V304.58932a13.83037,13.83037,0,0,0-13.81445-13.81494Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#3f3d56" />
+                                <path
+                                    d="M910.71312,274.2743H716.343a15.33222,15.33222,0,0,1-15.31543-15.31494V158.58924A15.33222,15.33222,0,0,1,716.343,143.2743H910.71312a15.332,15.332,0,0,1,15.31445,15.31494V258.95936A15.332,15.332,0,0,1,910.71312,274.2743Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#f2f2f2" />
+                                <path
+                                    d="M910.71312,566.2743H716.343a15.33232,15.33232,0,0,1-15.31543-15.31543V450.58924A15.33222,15.33222,0,0,1,716.343,435.2743H910.71312a15.332,15.332,0,0,1,15.31445,15.31494V550.95887A15.33211,15.33211,0,0,1,910.71312,566.2743Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#f2f2f2" />
+                                <path
+                                    d="M665.43042,340.44314a24.88949,24.88949,0,0,0-20.69929-18.10187c-.10736-.01593-.2093.00512-.31621-.00214a2.95592,2.95592,0,0,0-.422-.10227c-22.60919-3.07477-48.70774,8.30377-58.13046,30.85855-4.66514-6.50225-12.10337-10.70319-20.05874-10.28555-10.14893.53288-19.10559,8.30674-21.8493,18.53164a3.08643,3.08643,0,0,0,1.27636,3.30048,12.30963,12.30963,0,0,0,5.16533,2.75892q6.15893,1.373,12.36171,2.5155,12.10359,2.22883,24.33353,3.604a343.98754,343.98754,0,0,0,49.841,1.98238c5.54121-.18171,10.88487-.37519,15.96183-2.9486a24.162,24.162,0,0,0,9.15669-8.40829A29.60815,29.60815,0,0,0,665.43042,340.44314Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#3f3d56" />
+                                <path
+                                    d="M662.938,341.63786a21.934,21.934,0,0,0-7.0129-10.69918,24.10082,24.10082,0,0,0-12.14414-5.22758h-.26976l-.25043-.045a1.74,1.74,0,0,0-.244-.05782A59.19458,59.19458,0,0,0,620.7513,327.201c-13.94232,3.667-27.14612,12.34965-33.31134,26.35621l-.87982,2.01012-1.31652-1.75322a22.18534,22.18534,0,0,0-17.54514-9.08084c-.33392,0-.66788.00643-1.00827.02568a22.52636,22.52636,0,0,0-20.21671,16.30568,1.57914,1.57914,0,0,0,.75781,1.67615l.10277.07706a10.92436,10.92436,0,0,0,4.47617,2.27987c3.98813.84768,8.04689,1.6312,12.06069,2.33122,7.78357,1.36148,15.77264,2.48535,23.736,3.33945A351.15038,351.15038,0,0,0,630.0184,372.74q3.11148-.03852,6.21014-.13484c5.31747-.16055,10.346-.3211,15.11114-2.61379a22.01013,22.01013,0,0,0,8.46434-7.39825A25.09175,25.09175,0,0,0,662.938,341.63786Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#fff" />
+                                <path
+                                    d="M630.0184,372.74a351.15038,351.15038,0,0,1-42.41146-1.97159c-7.96336-.8541-15.95243-1.978-23.736-3.33945-4.0138-.7-8.07256-1.48354-12.06069-2.33122a10.92436,10.92436,0,0,1-4.47617-2.27987l-.10277-.07706a1.57914,1.57914,0,0,1-.75781-1.67615A22.52636,22.52636,0,0,1,566.69021,344.759c.34039-.01925.67435-.02568,1.00827-.02568a22.18534,22.18534,0,0,1,17.54514,9.08084l1.31652,1.75322.87982-2.01012c6.16522-14.00656,19.369-22.68923,33.31134-26.35621,2.81287,2.54312,4.62391,6.44132,3.59639,10.057-1.23946,4.38629-6.14594,7.12211-6.968,11.60471-.75137,4.09086,2.1771,7.89272,5.18906,10.757,3.012,2.85783,6.49914,5.72848,7.37258,9.78725A8.96979,8.96979,0,0,1,630.0184,372.74Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#176e38" />
+                                <circle cx="368.15158" cy="205.4407" r="11.55975" fill="#3f3d56" />
+                                <path
+                                    d="M646.96973,347.4817l-4.3349-4.33491a.72222.72222,0,0,0-1.02164,0l-4.33491,4.33491a.72241.72241,0,1,0,1.02164,1.02164l3.1016-3.1016v8.37065a.72249.72249,0,1,0,1.445,0v-8.37065l3.10161,3.1016a.72241.72241,0,0,0,1.02163-1.02164Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#fff" />
+                                <path
+                                    d="M851.52183,238.33521H782.55176a5.304,5.304,0,0,1-5.29794-5.29794V170.072a5.30383,5.30383,0,0,1,5.29794-5.29775h68.97007a5.30383,5.30383,0,0,1,5.29794,5.29775v62.96529A5.304,5.304,0,0,1,851.52183,238.33521Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#fff" />
+                                <path
+                                    d="M851.52206,239.33527H782.55185a6.305,6.305,0,0,1-6.29785-6.29785V170.07208a6.305,6.305,0,0,1,6.29785-6.29785h68.97021a6.305,6.305,0,0,1,6.29786,6.29785v62.96534A6.305,6.305,0,0,1,851.52206,239.33527Zm-68.97021-73.561a4.303,4.303,0,0,0-4.29785,4.29785v62.96534a4.303,4.303,0,0,0,4.29785,4.29785h68.97021a4.303,4.303,0,0,0,4.29786-4.29785V170.07208a4.303,4.303,0,0,0-4.29786-4.29785Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#ccc" />
+                                <circle cx="528.89971" cy="42.74811" r="8.59703" fill="#ccc" />
+                                <path
+                                    d="M837.23738,207.68639H796.83526a2.56,2.56,0,1,1,0-5.12h40.40212a2.56,2.56,0,1,1,0,5.12Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#ccc" />
+                                <path
+                                    d="M816.33132,217.8023H796.83526a2.56014,2.56014,0,1,1,0-5.12029h19.49606a2.56015,2.56015,0,1,1,0,5.12029Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#ccc" />
+                                <path
+                                    d="M781.11388,256.815a18.15246,18.15246,0,1,1,18.15246-18.15246A18.15246,18.15246,0,0,1,781.11388,256.815Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#ccc" />
+                                <path
+                                    d="M788.27635,236.8719h-5.37182V231.5a1.79066,1.79066,0,0,0-3.58131,0v5.3719h-5.37189a1.79062,1.79062,0,0,0,0,3.58124h5.37189V245.825a1.79065,1.79065,0,1,0,3.58131,0v-5.37189h5.37182a1.79062,1.79062,0,1,0,0-3.58124Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#fff" />
+                                <path
+                                    d="M779.90822,524.19052c-.03624,0-.07247-.00071-.10906-.00214a2.65125,2.65125,0,0,1-2.132-1.21252,29.9508,29.9508,0,0,0-6.30518-6.83c-1.47973-1.18271-3.026-2.28242-4.5213-3.34608-3.85765-2.74294-7.49058-5.32631-9.50722-8.89587-4.39689-7.78367.7811-18.62515,8.17832-23.48719,8.297-5.453,19.21043-6.3084,29.76792-6.4205q1.64582-.0174,3.29361-.01731h0a314.02871,314.02871,0,0,1,56.71293,5.18566c6.22094,1.14773,12.73264,2.55374,17.96542,5.96586,5.20173,3.392,8.36342,8.73345,8.055,13.60852-.45034,7.11681-7.99465,12.43456-14.86441,13.82486-6.54794,1.32408-13.35024.42928-20.55165-.51835-1.58986-.209-3.23363-.42536-4.85919-.61331-17.66645-2.042-50.854,4.25195-52.258,4.52094l-1.393.26667-5.40485,6.95527A2.59378,2.59378,0,0,1,779.90822,524.19052Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#fff" />
+                                <path
+                                    d="M779.90843,525.19077l-.13477-.002a3.64984,3.64984,0,0,1-2.94238-1.66406,28.9536,28.9536,0,0,0-6.09326-6.59766c-1.46241-1.16895-2.99512-2.25781-4.477-3.31152-3.94678-2.80664-7.67237-5.45606-9.79786-9.21973-4.668-8.26367.73291-19.71,8.49952-24.81543,8.51074-5.59375,19.5957-6.46973,30.30615-6.584q1.65161-.01758,3.30469-.01758a314.98765,314.98765,0,0,1,56.894,5.20215c6.32031,1.166,12.94189,2.59765,18.33057,6.11132,5.498,3.58594,8.8374,9.28125,8.50683,14.50977-.48193,7.61328-8.43066,13.27734-15.66455,14.74219-6.71338,1.35742-13.5957.45215-20.87988-.50782-1.58545-.208-3.22364-.42285-4.84424-.61132-17.561-2.02539-50.55811,4.24218-51.95459,4.51074l-1.02295.19531-5.17383,6.65723A3.59312,3.59312,0,0,1,779.90843,525.19077Zm18.665-50.21191q-1.64283,0-3.28321.01758c-10.40625.11035-21.14941.94531-29.229,6.25585-7.02783,4.61915-11.98291,14.85547-7.85693,22.15918,1.90673,3.376,5.45605,5.90039,9.21337,8.57227,1.50684,1.07129,3.0625,2.17773,4.56836,3.38086a30.95994,30.95994,0,0,1,6.51709,7.0625,1.66536,1.66536,0,0,0,1.33643.76269l.06885.001a1.58975,1.58975,0,0,0,1.27734-.62891l5.63672-7.25292,1.76269-.3379c1.40772-.2705,34.69825-6.60058,52.561-4.53222,1.63086.18847,3.27978.40527,4.875.61523,7.11475.9375,13.835,1.82227,20.22266.5293,6.50537-1.31641,13.646-6.28809,14.06494-12.9082.28564-4.52051-2.69873-9.50879-7.60352-12.707-5.07861-3.31152-11.47949-4.6914-17.60058-5.82031A313.0181,313.0181,0,0,0,798.57347,474.97886Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#ccc" />
+                                <path
+                                    d="M858.57885,489.47227h-74.67a1.62466,1.62466,0,0,1,0-3.24931h74.67a1.62466,1.62466,0,0,1,0,3.24931Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#ccc" />
+                                <path
+                                    d="M858.57885,499.44459h-74.67a1.62466,1.62466,0,1,1-.00339-3.24931h74.67342a1.62466,1.62466,0,0,1,0,3.24931Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#ccc" />
+                                <path
+                                    d="M792.61051,509.41668h-8.70169a1.62466,1.62466,0,0,1,0-3.24931h8.70169a1.62466,1.62466,0,0,1,0,3.24931Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#ccc" />
+                                <circle cx="505.85792" cy="388.34558" r="10.81761" fill="#fff" />
+                                <path
+                                    d="M779.83036,542.56961A10.94968,10.94968,0,1,1,790.78,531.61987,10.96216,10.96216,0,0,1,779.83036,542.56961Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#ccc" />
+                                <path
+                                    d="M779.02044,535.94323c-.02307,0-.04613-.00075-.06919-.00188a1.41466,1.41466,0,0,1-1.04865-.54485l-1.80781-2.32417a1.4152,1.4152,0,0,1,.24805-1.98631l.06506-.05062a1.41507,1.41507,0,0,1,1.98668.24824,1.03227,1.03227,0,0,0,1.56332.07612l3.67056-3.87511a1.41732,1.41732,0,0,1,2.00112-.05437l.06018.05737a1.415,1.415,0,0,1,.054,2.00093l-5.69624,6.01254A1.41374,1.41374,0,0,1,779.02044,535.94323Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#fff" />
+                                <path
+                                    d="M438.8077,477.69409a7.22487,7.22487,0,0,0-1.29031.1217l-7.08172-44.83143,7.0946-43.159a10.87013,10.87013,0,0,0-21.1015-5.00554v0a85.75783,85.75783,0,0,0-3.90085,26.29975l.24744,29.43344,18.87931,45.20373a7.2062,7.2062,0,1,0,7.153-8.0627Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#ffb8b8" />
+                                <path
+                                    d="M408.74306,391.56791a17.09523,17.09523,0,1,1,34.19045,0l-11.112,39.197-19.29664-.95881Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#2f2e41" />
+                                <polygon
+                                    points="175.317 592.125 186.35 592.124 191.599 549.567 175.315 549.568 175.317 592.125"
+                                    fill="#ffb8b8" />
+                                <path
+                                    d="M479.57266,747.83512l-16.57959-11.45v-7.47l-1.88037.11-11.81983.71-3.74023.22-2.12988,25.54-.06983.85H451.183l.15967-.85,1.24023-6.54,3.16992,6.54.41016.85h20.75977a4.67909,4.67909,0,0,0,4.66992-4.66A4.67073,4.67073,0,0,0,479.57266,747.83512Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#2f2e41" />
+                                <polygon
+                                    points="109.146 566.692 117.913 573.391 147.924 542.764 134.985 532.877 109.146 566.692"
+                                    fill="#ffb8b8" />
+                                <path
+                                    d="M399.63017,738.23554,393.40885,719.071l4.53562-5.93537-1.56085-1.05434-9.82272-6.61261-3.10542-2.09621-17.1997,18.99992-.57161.633,6.2215,4.75427.643-.57846,4.95639-4.44338-1.45224,7.12114-.19023.92445,16.495,12.60493a4.67907,4.67907,0,0,0,6.54-.86721A4.67074,4.67074,0,0,0,399.63017,738.23554Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#2f2e41" />
+                                <path
+                                    d="M427.8779,526.12421l11.03,33.85s3.92,36.12,8.11,44.12a18.39489,18.39489,0,0,1,1.6,5.13995c.12.6.21,1.23005.29,1.86005.16,1.25.27,2.54.34,3.84a102.51024,102.51024,0,0,1-.71,16.54c-1.98,1.72-3.43,17.23-4.44,36.36q-.165,2.985-.31,6.07c-.2,4.15-.38,8.41-.54,12.69-1.15,29.74-.50994,23.38-.50994,23.38,27.96,5.12994,26.81-4.12006,26.81-4.12006s9.6-42.88995,12.08-62.43c.3-2.28.48-3.74.52-4.16a23.7356,23.7356,0,0,1,1.13-6.08,19.23621,19.23621,0,0,0,1.45-2.43.0098.0098,0,0,0,.01-.01,36.08013,36.08013,0,0,0,3.28-13.66,46.74165,46.74165,0,0,0,.02-6.15,183.91841,183.91841,0,0,1,3.03-35.75c1.75-8.05.61005-23.61-.94-36.94-.63-5.5-1.34-10.62-1.93-14.67-.03-.17-.05-.34-.07-.51-.76-5.09-1.32-8.37-1.32-8.37s2.55-8.74.66-11.97c-.87-1.45-.75-4.87006-.38-8.25.46-4.12006,1.32-7.96,1.32-7.96l-51.93-9.15c-1.09,1.81-2.06,3.56-3.01,5.25C416.29794,514.34424,427.8779,526.12421,427.8779,526.12421Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#2f2e41" />
+                                <path
+                                    d="M413.03623,381.32164a10.10206,10.10206,0,0,1,7.27766-6.41168,22.67719,22.67719,0,0,1,7.54555-.82471c7.44627.29332,12.69432-13.71665,20.06761-12.63651,0,0,6.93987-2.4767,12.36985,2.06165,4.93284,4.12283,8.33337,15.33606,9.59931,14.69815a4.12273,4.12273,0,0,1,1.81932.00109,20.42424,20.42424,0,0,1,17.54018,21.51924l-.5367,9.095s3.79335,5.71066-1.7112,15.79211l3.19552,35.56332s5.32365,49.54415-2.67541,56.59493-37.46469-23.69108-37.46469-23.69108-22.63691-3.608-21.29679-7.79307S437.1367,469.498,437.1367,469.498a3.60807,3.60807,0,0,0-1.13388-3.60787c-1.7112-1.09273.20612-3.56673.35045-3.79348-.165.16484-1.46382,1.5256-2.45336-1.34011s2.06164-6.47359,2.06164-6.47359l-8.61765-18.55477-6.78275-14.65824-.82471-1.69057-5.71079-11.79253-.13238-.2739a29.20629,29.20629,0,0,1-1.88106-20.17607A22.51151,22.51151,0,0,0,413.03623,381.32164Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#176e38" />
+                                <path
+                                    d="M395.10794,684.57422c20.51,19.68,24.64,11.31,24.64,11.31s11.09-12.77,24.35-28.05c4.76-5.48,9.79-11.28,14.69-16.93,6.77-7.81,13.28-15.33,18.46-21.31,5.73005-6.63,9.81006-11.37,10.77-12.51a46.74165,46.74165,0,0,0,.02-6.15,183.91841,183.91841,0,0,1,3.03-35.75c1.75-8.05.61005-23.61-.94-36.94-2.32,4.83-5,10.56-7.22,15.85-2.48,5.88995-4.41,11.22-4.71,14.12-.95,8.93-13.8,23.69-13.8,23.69l-.15.03c-2.11.56-8.06,7.48-15.62994,17.3C427.9379,636.0542,395.10794,684.57422,395.10794,684.57422Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#2f2e41" />
+                                <path
+                                    d="M563.195,371.88968a7.22664,7.22664,0,0,0,.26759,1.26811l-43.73571,12.13239L476.04112,383.148a10.87013,10.87013,0,0,0-2.5742,21.53374h0a85.75777,85.75777,0,0,0,26.57271.88571l29.2145-3.59192,42.76441-23.89583a7.2062,7.2062,0,1,0-8.82361-6.19006Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#ffb8b8" />
+                                <path
+                                    d="M481.045,411.55053a17.09523,17.09523,0,1,1-3.88689-33.9688l40.20608,6.5839,1.24111,19.28054Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#2f2e41" />
+                                <path
+                                    d="M474.03838,346.45821a22.75479,22.75479,0,1,1,1.15624-19.38543c.10414.26042.19792.52084.29163.79168A22.72373,22.72373,0,0,1,474.03838,346.45821Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#ffb6b6" />
+                                <path
+                                    d="M477.30917,327.86446c-.97917-2.73959-.55205-1.31251-1.54165-4.04167a6.811,6.811,0,0,1-.28127,4.04167H448.39246v-15.75c7.93757-3.14586,15.69794-5.82295,20.38545,0a15.75068,15.75068,0,0,1,15.75,15.75Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#2f2e41" />
+                                <path
+                                    d="M467.705,371.64573c-.02086-.29163-.05208-.59376-.09378-.88539a30.67565,30.67565,0,0,0-1.76042-6.25c-.78126-2.1979-1.57293-4.4063-2.36455-6.6042a18.908,18.908,0,0,1-.88545,12c-4.57294-3.56248-1.68744-11.70833-7.66666-11.70833-14.375,0-29.16671-11.65627-29.16671-26.0417,0-14.37507,6.16666-25.125,20.54167-25.125,14.38549,0,26.05218,6.58329,26.33339,20.95836C454.93417,332.15613,471.04874,370.18743,467.705,371.64573Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#2f2e41" />
+                                <circle cx="153.5913" cy="170.01183" r="16.66669" fill="#2f2e41" />
+                                <path
+                                    d="M273.97243,755.5357a1.18647,1.18647,0,0,0,1.19006,1.19h280.29a1.19,1.19,0,0,0,0-2.38h-280.29A1.18651,1.18651,0,0,0,273.97243,755.5357Z"
+                                    transform="translate(-273.97243 -143.2743)" fill="#ccc" />
+                            </svg>
+                        </div>
+                        <div class="col-12 col-md-7">
+                            <div class="row mt-2 mb-3">
+                                <div class="col-md-6">
+                                    <div class="form-group p-0">
+                                        <label for="station_codes">Station Codes</label>
+                                        <div class="input-group">
+                                            <!-- <span class="input-group-text" id="pre_product_list"><i
+                                                    class="fas fa-droplet"></i></span> -->
+                                            <select class="selectpicker show-tick form-control" name="station_codes"
+                                                data-size="8" id="station_codes" aria-label="station_codes"
+                                                data-live-search="true" data-container=".page-category"
+                                                aria-describedby="pre_station_codes" data-style="btn-success-dark">
+                                                <option value="" selected disabled>Choose station code...</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group p-0">
+                                        <label for="central_area">Centeral Area</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_central_area"><i
+                                                    class="fas fa-map"></i></span>
+                                            <select class="selectpicker show-tick form-control" name="central_area"
+                                                data-size="8" id="central_area" aria-label="central_area"
+                                                data-live-search="true" data-container=".page-category"
+                                                aria-describedby="pre_central_area" data-style="border-gray">
+                                                <option value="" selected disabled>Choose central area...</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-2 mb-3">
+                                <div class="col-md-6">
+                                    <div class="form-group p-0">
+                                        <label for="station_name">Station | Name</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_station_name"><i
+                                                    class="fas fa-pen"></i></span>
+                                            <input type="text" class="form-control" placeholder="Type a station name"
+                                                aria-label="station_name" aria-describedby="pre_station_name"
+                                                id="station_name" readonly>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group p-0">
+                                        <label for="governorate">Governorate</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_governorate"><i
+                                                    class="fas fa-map-location-dot"></i></span>
+                                            <select class="selectpicker show-tick form-control" name="governorate"
+                                                data-size="8" id="governorate" aria-label="governorate"
+                                                data-live-search="true" data-container=".page-category"
+                                                aria-describedby="pre_governorate" data-style="border-gray" disabled>
+                                                <option value="" selected disabled>Choose governorate...</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-2 mb-3">
+                                <div class="col-md-6">
+                                    <div class="form-group p-0">
+                                        <label for="fusion_ip">Fusion | IP</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_fusion_ip"><i
+                                                    class="fas fa-wifi"></i></span>
+                                            <input type="text" class="form-control" placeholder="Type a fusion ip"
+                                                readonly aria-label="fusion_ip" aria-describedby="pre_fusion_ip"
+                                                id="fusion_ip">
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group p-0">
+                                        <label for="long">Longitude</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_long"><i
+                                                    class="fas fa-location-dot"></i></span>
+                                            <input type="text" class="form-control" placeholder="Type a longitude"
+                                                aria-label="long" aria-describedby="pre_long" id="long">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-2 mb-3">
+                                <div class="col-md-6">
+                                    <div class="form-group p-0">
+                                        <label for="fusion_port">Fusion | Port</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_fusion_port"><i
+                                                    class="fas fa-ethernet"></i></span>
+                                            <input type="text" class="form-control" placeholder="Type a fusion port"
+                                                aria-label="fusion_port" aria-describedby="pre_fusion_port"
+                                                id="fusion_port" readonly>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group p-0">
+                                        <label for="lat">Latitude</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_lat"><i
+                                                    class="fas fa-location-dot"></i></span>
+                                            <input type="text" class="form-control" placeholder="Type a latitude"
+                                                aria-label="lat" aria-describedby="pre_lat" id="lat">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-2 mb-5">
+                                <div class="col-md-6">
+                                    <div class="form-group p-0">
+                                        <label for="billing_mode">Billing Mode</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_billing_mode"><i
+                                                    class="fas fa-signs-post"></i></span>
+                                            <select class="selectpicker show-tick form-control" name="billing_mode"
+                                                data-size="8" id="billing_mode" aria-label="billing_mode"
+                                                data-live-search="true" data-container=".page-category"
+                                                aria-describedby="pre_billing_mode" data-style="border-gray">
+                                                <option value="" selected disabled>Choose billing mode...</option>
+                                                <option value="PrePaid">PrePaid</option>
+                                                <option value="PostPaid">PostPaid</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group p-0">
+                                        <label for="payment_methods">Payment Methods</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_payment_methods"><i
+                                                    class="fas fa-credit-card"></i></span>
+                                            <select class="selectpicker show-tick form-control" name="payment_methods" multiple
+                                                title="Choose payment Method..." data-size="5" data-actions-box="true"
+                                                data-selected-text-format="count" id="payment_methods"
+                                                aria-label="payment_methods" data-live-search="true"
+                                                data-container=".page-category" aria-describedby="pre_payment_methods"
+                                                data-style="border-gray">
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 d-flex justify-content-end align-items-center">
+                                    <input type="hidden" value="{{csrf_token}}" id="csrfToken">
+                                    <button class="btn btn-danger btn-border me-4 px-3" id="resetStation">Reset <i
+                                            class="fas fa-rotate ms-2"></i></button>
+                                    <button class="btn btn-success-dark px-3" id="submitStation">Submit <i
+                                            class="fas fa-plus ms-2"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="line-add-file" role="tabpanel" aria-labelledby="line-add-file-tab">
+                    <div class="row">
+                        <div class="col-12 col-md-6">
+                            <div class="row mt-2 mb-3">
+                                <div class="col-md-9">
+                                    <input type="file" class="my-pond mb-0" name="filepond" id="fileInput" />
+                                </div>
+                                <div class="col-md-3">
+                                    <!-- <input type="hidden" value="{{csrf_token}}" id="csrfToken"> -->
+                                    <!-- <button class="btn btn-success-dark px-3" id="submitFusion">Submit <i
+                                            class="fas fa-plus ms-2"></i></button> -->
+                                    <button class="btn btn-success-dark px-3 w-100 h-100" data-bs-toggle="modal" data-bs-target="#submitStationFileModal" style="border-radius: 10px;"
+                                        id="confirmStationFile" disabled>
+                                        <i class="fas fa-window-restore ms-2 d-block mb-1"></i>
+                                        Confirm
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="row mt-2 mb-3">
+                                <div class="col-md-12">
+                                    <div class="card-body text-white" id="xmlViewer">
+                                        <!-- preview of excel file -->
+                                        <div class="row preview">
+                                            <div class="col-12 d-flex justify-content-center align-items-center">
+                                                <h3 class="text-white">XML File Preview</h3>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-12">
+                                    <div class="modal fade" id="submitStationFileModal" tabindex="-1" aria-labelledby="submitStationFileModalLabel" aria-hidden="true">
+                                        <div class="modal-dialog modal-dialog-centered modal-md">
+                                            <div class="modal-content">
+                                                <div class="modal-header">
+                                                    <h1 class="modal-title fs-5" id="exampleModalLabel">Station Confirmation</h1>
+                                                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                                                </div>
+                                                <div class="modal-body p-4">
+                                                    <div class="row mt-2 mb-3">
+                                                        <div class="col-md-6">
+                                                            <div class="form-group p-0">
+                                                                <label for="uf_station_code">Station | Code</label>
+                                                                <div class="input-group">
+                                                                    <span class="input-group-text" id="pre_uf_station_code"><i
+                                                                            class="fas fa-hashtag"></i></span>
+                                                                    <input type="number" min="0" class="form-control"
+                                                                        placeholder="Type a station code" aria-label="uf_station_code"
+                                                                        aria-describedby="pre_uf_station_code" id="uf_station_code" readonly>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="form-group p-0">
+                                                                <label for="uf_central_area">Centeral Area</label>
+                                                                <div class="input-group">
+                                                                    <span class="input-group-text" id="pre_uf_central_area"><i
+                                                                            class="fas fa-map"></i></span>
+                                                                    <select class="selectpicker show-tick form-control" name="uf_central_area"
+                                                                        data-size="8" id="uf_central_area" aria-label="uf_central_area"
+                                                                        data-live-search="true" data-container=".page-category"
+                                                                        aria-describedby="pre_uf_central_area" data-style="border-gray">
+                                                                        <option value="" selected disabled>Choose central area...</option>
+                                                                    </select>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row mt-2 mb-3">
+                                                        <div class="col-md-6">
+                                                            <div class="form-group p-0">
+                                                                <label for="uf_station_name">Station | Name</label>
+                                                                <div class="input-group">
+                                                                    <span class="input-group-text" id="pre_uf_station_name"><i
+                                                                            class="fas fa-pen"></i></span>
+                                                                    <input type="text" class="form-control" placeholder="Type a station name"
+                                                                        aria-label="uf_station_name" aria-describedby="pre_uf_station_name"
+                                                                        id="uf_station_name" readonly>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="form-group p-0">
+                                                                <label for="uf_governorate">Governorate</label>
+                                                                <div class="input-group">
+                                                                    <span class="input-group-text" id="pre_uf_governorate"><i
+                                                                            class="fas fa-map-location-dot"></i></span>
+                                                                    <select class="selectpicker show-tick form-control" name="uf_governorate"
+                                                                        data-size="8" id="uf_governorate" aria-label="uf_governorate"
+                                                                        data-live-search="true" data-container=".page-category"
+                                                                        aria-describedby="pre_uf_governorate" data-style="border-gray" disabled>
+                                                                        <option value="" selected disabled>Choose governorate...</option>
+                                                                    </select>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row mt-2 mb-3">
+                                                        <div class="col-md-6">
+                                                            <div class="form-group p-0">
+                                                                <label for="uf_fusion_ip">Fusion | IP</label>
+                                                                <div class="input-group">
+                                                                    <span class="input-group-text" id="pre_uf_fusion_ip"><i
+                                                                            class="fas fa-wifi"></i></span>
+                                                                    <input type="text" class="form-control" placeholder="Type a fusion ip"
+                                                                        readonly aria-label="uf_fusion_ip" aria-describedby="pre_uf_fusion_ip"
+                                                                        id="uf_fusion_ip">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="form-group p-0">
+                                                                <label for="uf_long">Longitude</label>
+                                                                <div class="input-group">
+                                                                    <span class="input-group-text" id="pre_uf_long"><i
+                                                                            class="fas fa-location-dot"></i></span>
+                                                                    <input type="text" class="form-control" placeholder="Type a longitude"
+                                                                        aria-label="uf_long" aria-describedby="pre_uf_long" id="uf_long">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row mt-2 mb-3">
+                                                        <div class="col-md-6">
+                                                            <div class="form-group p-0">
+                                                                <label for="uf_fusion_port">Fusion | Port</label>
+                                                                <div class="input-group">
+                                                                    <span class="input-group-text" id="pre_uf_fusion_port"><i
+                                                                            class="fas fa-ethernet"></i></span>
+                                                                    <input type="text" class="form-control" placeholder="Type a fusion port"
+                                                                        aria-label="uf_fusion_port" aria-describedby="pre_uf_fusion_port"
+                                                                        id="uf_fusion_port" readonly>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="form-group p-0">
+                                                                <label for="uf_lat">Latitude</label>
+                                                                <div class="input-group">
+                                                                    <span class="input-group-text" id="pre_uf_lat"><i
+                                                                            class="fas fa-location-dot"></i></span>
+                                                                    <input type="text" class="form-control" placeholder="Type a latitude"
+                                                                        aria-label="uf_lat" aria-describedby="pre_uf_lat" id="uf_lat">
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row mt-2">
+                                                        <div class="col-md-6">
+                                                            <div class="form-group p-0">
+                                                                <label for="uf_billing_mode">Billing Mode</label>
+                                                                <div class="input-group">
+                                                                    <span class="input-group-text" id="pre_uf_billing_mode"><i
+                                                                            class="fas fa-signs-post"></i></span>
+                                                                    <select class="selectpicker show-tick form-control" name="uf_billing_mode"
+                                                                        data-size="8" id="uf_billing_mode" aria-label="uf_billing_mode"
+                                                                        data-live-search="true" data-container=".page-category"
+                                                                        aria-describedby="pre_uf_billing_mode" data-style="border-gray">
+                                                                        <option value="" selected disabled>Choose billing mode...</option>
+                                                                        <option value="PrePaid">PrePaid</option>
+                                                                        <option value="PostPaid">PostPaid</option>
+                                                                    </select>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <div class="col-md-6">
+                                                            <div class="form-group p-0">
+                                                                <label for="uf_payment_methods">Payment Methods</label>
+                                                                <div class="input-group">
+                                                                    <span class="input-group-text" id="pre_uf_payment_methods"><i
+                                                                            class="fas fa-credit-card"></i></span>
+                                                                    <select class="selectpicker show-tick form-control" name="uf_payment_methods" multiple
+                                                                        title="Choose payment Method..." data-size="5" data-actions-box="true"
+                                                                        data-selected-text-format="count" id="uf_payment_methods"
+                                                                        aria-label="uf_payment_methods" data-live-search="true"
+                                                                        data-container=".page-category" aria-describedby="pre_uf_payment_methods"
+                                                                        data-style="border-gray">
+                                                                    </select>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="modal-footer">
+                                                    <button type="button" id="skipStation" class="btn btn-danger btn-border me-4 px-3" data-bs-dismiss="modal">Skip <i class="fas fa-forward ms-2"></i></button>
+                                                    <button type="button" id="saveStationChanges" class="btn btn-success-dark px-3">Save changes <i class="fas fa-check ms-2"></i></button>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 d-flex justify-content-center align-items-start">
+                            <svg xmlns="http://www.w3.org/2000/svg" data-name="Layer 1" style="width: 100%;height: 100%;" viewBox="0 0 782.39009 634.12253"
+                                xmlns:xlink="http://www.w3.org/1999/xlink">
+                                <polygon
+                                    points="782.009 634.123 524.27 634.123 524.27 632.017 782.39 632.017 782.009 634.123"
+                                    fill="#3f3d56" />
+                                <circle cx="6.81265" cy="6.81404" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="41.30169" cy="6.81404" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="75.79073" cy="6.81404" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="110.27977" cy="6.81404" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="144.76881" cy="6.81404" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="179.25785" cy="6.81404" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="213.74689" cy="6.81404" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="248.23593" cy="6.81404" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="282.72497" cy="6.81404" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="317.21401" cy="6.81404" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="6.81265" cy="41.73599" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="41.30169" cy="41.73599" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="75.79073" cy="41.73599" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="110.27977" cy="41.73599" r="6.81334" fill="#176e38" />
+                                <circle cx="144.76881" cy="41.73599" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="179.25785" cy="41.73599" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="213.74689" cy="41.73599" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="248.23593" cy="41.73599" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="282.72497" cy="41.73599" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="317.21401" cy="41.73599" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="6.81265" cy="76.65794" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="41.30169" cy="76.65794" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="75.79073" cy="76.65794" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="110.27977" cy="76.65794" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="144.76881" cy="76.65794" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="179.25785" cy="76.65794" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="213.74689" cy="76.65794" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="248.23593" cy="76.65794" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="282.72497" cy="76.65794" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="317.21401" cy="76.65794" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="6.81265" cy="111.57988" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="41.30169" cy="111.57988" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="75.79073" cy="111.57988" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="110.27977" cy="111.57988" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="144.76881" cy="111.57988" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="179.25785" cy="111.57988" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="213.74689" cy="111.57988" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="248.23593" cy="111.57988" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="282.72497" cy="111.57988" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="317.21401" cy="111.57988" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="6.81265" cy="146.50183" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="41.30169" cy="146.50183" r="6.81334" fill="#176e38" />
+                                <circle cx="75.79073" cy="146.50183" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="110.27977" cy="146.50183" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="144.76881" cy="146.50183" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="179.25785" cy="146.50183" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="213.74689" cy="146.50183" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="248.23593" cy="146.50183" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="282.72497" cy="146.50183" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="317.21401" cy="146.50183" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="6.81265" cy="181.42378" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="41.30169" cy="181.42378" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="75.79073" cy="181.42378" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="110.27977" cy="181.42378" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="144.76881" cy="181.42378" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="179.25785" cy="181.42378" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="213.74689" cy="181.42378" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="248.23593" cy="181.42378" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="282.72497" cy="181.42378" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="317.21401" cy="181.42378" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="6.81265" cy="216.34573" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="41.30169" cy="216.34573" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="75.79073" cy="216.34573" r="6.81334" fill="#176e38" />
+                                <circle cx="110.27977" cy="216.34573" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="144.76881" cy="216.34573" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="179.25785" cy="216.34573" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="213.74689" cy="216.34573" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="248.23593" cy="216.34573" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="282.72497" cy="216.34573" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="317.21401" cy="216.34573" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="6.81265" cy="251.26768" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="41.30169" cy="251.26768" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="75.79073" cy="251.26768" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="110.27977" cy="251.26768" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="144.76881" cy="251.26768" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="179.25785" cy="251.26768" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="213.74689" cy="251.26768" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="248.23593" cy="251.26768" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="282.72497" cy="251.26768" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="317.21401" cy="251.26768" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="6.81265" cy="286.18963" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="41.30169" cy="286.18963" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="75.79073" cy="286.18963" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="110.27977" cy="286.18963" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="144.76881" cy="286.18963" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="179.25785" cy="286.18963" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="213.74689" cy="286.18963" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="248.23593" cy="286.18963" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="282.72497" cy="286.18963" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="317.21401" cy="286.18963" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="6.81265" cy="321.11157" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="41.30169" cy="321.11157" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="75.79073" cy="321.11157" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="110.27977" cy="321.11157" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="144.76881" cy="321.11157" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="179.25785" cy="321.11157" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="213.74689" cy="321.11157" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="248.23593" cy="321.11157" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="282.72497" cy="321.11157" r="6.81334" fill="#e6e6e6" />
+                                <circle cx="317.21401" cy="321.11157" r="6.81334" fill="#e6e6e6" />
+                                <path
+                                    d="M609.20925,193.8305a8.614,8.614,0,0,1,8.614,8.614V547.00388a8.614,8.614,0,0,1-8.614,8.614H361.98784a8.614,8.614,0,0,1-8.614-8.614V202.44449a8.614,8.614,0,0,1,8.614-8.614H609.20925"
+                                    transform="translate(-208.80496 -132.93873)" fill="#e6e6e6" />
+                                <path d="M362.99057,546.001H608.20632V203.44727H362.99057Z"
+                                    transform="translate(-208.80496 -132.93873)" fill="#fff" />
+                                <path
+                                    d="M553.64892,257.64283a1.72279,1.72279,0,0,1,1.72279,1.7228v3.4456a1.72279,1.72279,0,0,1-1.72279,1.72279H417.548a1.72278,1.72278,0,0,1-1.72279-1.72279v-3.4456a1.72278,1.72278,0,0,1,1.72279-1.7228h136.101"
+                                    transform="translate(-208.80496 -132.93873)" fill="#e6e6e6" />
+                                <path
+                                    d="M553.64892,274.0094a1.7228,1.7228,0,0,1,1.72279,1.7228v3.4456a1.72279,1.72279,0,0,1-1.72279,1.72279H417.548a1.72278,1.72278,0,0,1-1.72279-1.72279v-3.4456a1.72279,1.72279,0,0,1,1.72279-1.7228h136.101"
+                                    transform="translate(-208.80496 -132.93873)" fill="#e6e6e6" />
+                                <path
+                                    d="M553.64892,290.376a1.7228,1.7228,0,0,1,1.72279,1.72279v3.4456a1.7228,1.7228,0,0,1-1.72279,1.72279H417.548a1.72279,1.72279,0,0,1-1.72279-1.72279v-3.4456A1.72279,1.72279,0,0,1,417.548,290.376h136.101"
+                                    transform="translate(-208.80496 -132.93873)" fill="#176e38" />
+                                <path
+                                    d="M553.64892,307.10073a1.72279,1.72279,0,0,1,1.72279,1.72279v3.4456a1.72279,1.72279,0,0,1-1.72279,1.72279H417.548a1.72278,1.72278,0,0,1-1.72279-1.72279v-3.4456a1.72278,1.72278,0,0,1,1.72279-1.72279h136.101"
+                                    transform="translate(-208.80496 -132.93873)" fill="#e6e6e6" />
+                                <path
+                                    d="M553.64892,323.4673a1.72279,1.72279,0,0,1,1.72279,1.72279v3.4456a1.72279,1.72279,0,0,1-1.72279,1.7228H417.548a1.72278,1.72278,0,0,1-1.72279-1.7228v-3.4456a1.72278,1.72278,0,0,1,1.72279-1.72279h136.101"
+                                    transform="translate(-208.80496 -132.93873)" fill="#e6e6e6" />
+                                <path
+                                    d="M553.64892,339.83387a1.7228,1.7228,0,0,1,1.72279,1.72279v3.4456a1.72281,1.72281,0,0,1-1.72279,1.7228H417.548a1.7228,1.7228,0,0,1-1.72279-1.7228v-3.4456a1.72279,1.72279,0,0,1,1.72279-1.72279h136.101"
+                                    transform="translate(-208.80496 -132.93873)" fill="#e6e6e6" />
+                                <path
+                                    d="M418.41724,394.89a2.002,2.002,0,0,0-2,2v92.91552a2.0023,2.0023,0,0,0,2,2H552.5481a2.00229,2.00229,0,0,0,2-2V396.89a2.002,2.002,0,0,0-2-2Z"
+                                    transform="translate(-208.80496 -132.93873)" fill="#176e38" />
+                                <polygon
+                                    points="277.241 161.182 275.833 160.808 306.56 45.221 484.785 45.221 484.785 46.678 307.679 46.678 277.241 161.182"
+                                    fill="#3f3d56" />
+                                <path
+                                    d="M708.15259,194.17916a15.29091,15.29091,0,1,1,15.2909-15.29091A15.30831,15.30831,0,0,1,708.15259,194.17916Zm0-29.12554a13.83463,13.83463,0,1,0,13.83462,13.83463A13.85037,13.85037,0,0,0,708.15259,165.05362Z"
+                                    transform="translate(-208.80496 -132.93873)" fill="#3f3d56" />
+                                <circle cx="499.34763" cy="45.94952" r="5.82511" fill="#176e38" />
+                                <polygon
+                                    points="272.477 356.941 273.884 357.317 242.937 472.845 64.712 472.504 64.715 471.047 241.82 471.387 272.477 356.941"
+                                    fill="#3f3d56" />
+                                <path
+                                    d="M258.98467,589.39543A15.29091,15.29091,0,1,1,243.66449,604.657,15.30832,15.30832,0,0,1,258.98467,589.39543Zm-.05582,29.12548a13.83463,13.83463,0,1,0-13.80809-13.86111A13.85036,13.85036,0,0,0,258.92885,618.52091Z"
+                                    transform="translate(-208.80496 -132.93873)" fill="#3f3d56" />
+                                <circle cx="50.15041" cy="471.74758" r="5.82511" fill="#176e38" />
+                                <polygon
+                                    points="616.828 600.594 606.551 600.594 608.386 543.702 635.548 545.17 616.828 600.594"
+                                    fill="#ffb8b8" />
+                                <path
+                                    d="M827.0356,766.22887c-3.10207,1.41577-5.70046-10.05467-8.31711-7.48324-7.31912,7.19262-14.8815,8.75887-24.65094,5.61857l-.22627-.03823a4.57524,4.57524,0,0,1-2.88382-5.96221h0a4.57524,4.57524,0,0,1,3.17428-2.83216l7.78388-1.946,12.22181-21.49353,12.47673-.84288h0a29.80836,29.80836,0,0,1,5.51307,25.42887C830.995,761.29929,829.24714,765.21954,827.0356,766.22887Z"
+                                    transform="translate(-208.80496 -132.93873)" fill="#2f2e41" />
+                                <polygon
+                                    points="714.467 593.074 704.91 596.854 685.691 543.275 711.489 534.65 714.467 593.074"
+                                    fill="#ffb8b8" />
+                                <path
+                                    d="M936.60125,755.901c-2.36392,2.45747-8.999-7.25324-10.48647-3.89965-4.16062,9.38044-10.61684,13.61835-20.8565,14.2914l-.22447.04767a4.57523,4.57523,0,0,1-4.87458-4.48361h0a4.57524,4.57524,0,0,1,1.91009-3.80114l6.52254-4.67249L912.0516,728.901l11.29216-5.37276h0a29.80835,29.80835,0,0,1,14.47942,21.6187C938.47,749.86063,938.28653,754.149,936.60125,755.901Z"
+                                    transform="translate(-208.80496 -132.93873)" fill="#2f2e41" />
+                                <path
+                                    d="M892.07129,451.2996l-15.77836,4.05729a8.25773,8.25773,0,0,1-10.30815-7.68019v0a8.25773,8.25773,0,0,1,8.51788-8.57081l13.8982.44833,26.78129-9.75184L889.869,410.92478l2.93635-26.42715,49.3313,39.604a8.19471,8.19471,0,0,1,3.04373,5.80637h0a8.19474,8.19474,0,0,1-6.00855,8.48733C927.61284,447.82846,910.77292,450.71754,892.07129,451.2996Z"
+                                    transform="translate(-208.80496 -132.93873)" fill="#ffb8b8" />
+                                <circle cx="647.29605" cy="193.56598" r="25.69306" fill="#ffb8b8" />
+                                <path
+                                    d="M887.66677,361.74092l-34.50212,13.94766a46.63067,46.63067,0,0,0-8.075-30.83168l28.62941-6.60679C873.34677,346.99393,878.075,354.80983,887.66677,361.74092Z"
+                                    transform="translate(-208.80496 -132.93873)" fill="#ffb8b8" />
+                                <path
+                                    d="M893.90651,421.56905c-27.81248,2.226-43.02531-1.4673-66.43492-15.04879l8.809-20.55445h0a17.00141,17.00141,0,0,1,7.00343-16.27794l9.1465-6.47877,27.89532-8.075,1.2513.06256A15.2693,15.2693,0,0,1,896.039,369.27584C902.09918,387.38638,902.13847,404.89273,893.90651,421.56905Z"
+                                    transform="translate(-208.80496 -132.93873)" fill="#176e38" />
+                                <path
+                                    d="M888.40086,464.51318l-59.4611-6.60679-4.40452-19.08628c-9.763-14.73785-5.50172-28.23741,5.8727-41.1089,20.73295,13.306,39.9782,19.05585,67.536,14.68175C890.61535,430.21634,883.847,447.73282,888.40086,464.51318Z"
+                                    transform="translate(-208.80496 -132.93873)" fill="#2f2e41" />
+                                <path
+                                    d="M934.64837,686.94171l-47.34865-2.56931L871.88389,561.77978,859.4044,683.63832,803.2467,681.069c17.13051-80.11107,29.03118-156.16275,25.69306-226.099l58.727,5.13861C907.57,481.09432,917.45251,514.59373,923.27,554.4389S933.77635,640.475,934.64837,686.94171Z"
+                                    transform="translate(-208.80496 -132.93873)" fill="#2f2e41" />
+                                <circle cx="675.58002" cy="161.34488" r="8.83132" fill="#2f2e41" />
+                                <path
+                                    d="M875.28507,292.12157a8.82437,8.82437,0,0,1,8.82714-8.25412c-.18236-.02313-.36309-.05126-.549-.06321a8.83132,8.83132,0,0,0-1.13325,17.62625c.18595.01195.36879.0072.55261.00761A8.82436,8.82436,0,0,1,875.28507,292.12157Z"
+                                    transform="translate(-208.80496 -132.93873)" fill="#2f2e41" />
+                                <path
+                                    d="M875.23523,295.89278c-7.87608-6.53374-30.4669,1.77036-31.92466,6.16308-10.65074,1.45149-18.71465,7.66553-18.71465,18.71459v.00006c6.33219,2.59406,13.53384,2.27438,21.31879,0,12.40986,10.11331,13.26059,22.82682,5.71348,37.4293l9.285.18568,11.50907-16.82092.55038,17.06213,21.28338-.42689V333.7487a51.12092,51.12092,0,0,0-5.45822-23.42036C885.48113,303.88488,880.33405,300.12257,875.23523,295.89278Z"
+                                    transform="translate(-208.80496 -132.93873)" fill="#2f2e41" />
+                                <ellipse cx="646.6112" cy="200.24128" rx="4.22316" ry="5.91243" fill="#ffb8b8" />
+                                <path
+                                    d="M823.11342,559.92824a1.483,1.483,0,0,1,1.483,1.483v59.31928a1.483,1.483,0,0,1-1.483,1.483h-42.5616a1.483,1.483,0,0,1-1.483-1.483V561.41123a1.483,1.483,0,0,1,1.483-1.483h42.5616"
+                                    transform="translate(-208.80496 -132.93873)" fill="#176e38" />
+                                <path
+                                    d="M828.93976,537.92193l1.43732,24.91342a10.8188,10.8188,0,0,1-12.37492,11.3268h0c-6.32954-.93081-6.47336-7.121-4.92171-13.32762l5.91167-23.64668c14.50235-51.99824,18.41745-103.03575,17.68369-152.8119A12.4975,12.4975,0,0,1,849.50966,371.662h0A12.4912,12.4912,0,0,1,861.631,384.58919C859.57812,443.03942,851.05293,496.1186,828.93976,537.92193Z"
+                                    transform="translate(-208.80496 -132.93873)" fill="#ffb8b8" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="line-edit" role="tabpanel" aria-labelledby="line-edit-tab">
+                    <div class="row">
+                        <div class="col-12 col-md-6">
+                            <div class="row mt-2 mb-4">
+                                <div class="col-md-12">
+                                    <div class="form-group p-0">
+                                        <label for="station_edit_list">Station List</label>
+                                        <div class="input-group">
+                                            <!-- <span class="input-group-text" id="pre_product_list"><i
+                                                    class="fas fa-droplet"></i></span> -->
+                                            <select class="selectpicker show-tick form-control" name="station_edit_list"
+                                                data-size="8" id="station_edit_list" aria-label="station_edit_list"
+                                                data-live-search="true" data-container=".page-category"
+                                                aria-describedby="pre_station_edit_list" data-style="btn-success-dark">
+                                                <option value="" selected disabled>Choose Station...</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <div class="form-group p-0">
+                                        <label for="e_central_area">Centeral Area</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_e_central_area"><i
+                                                    class="fas fa-map"></i></span>
+                                            <select class="selectpicker show-tick form-control" name="e_central_area"
+                                                data-size="8" id="e_central_area" aria-label="e_central_area"
+                                                data-live-search="true" data-container=".page-category"
+                                                aria-describedby="pre_e_central_area" data-style="border-gray" disabled>
+                                                <option value="" selected disabled>Choose central area...</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group p-0">
+                                        <label for="e_governorate">Governorate</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_e_governorate"><i
+                                                    class="fas fa-map-location-dot"></i></span>
+                                            <select class="selectpicker show-tick form-control" name="e_governorate"
+                                                data-size="8" id="e_governorate" aria-label="e_governorate"
+                                                data-live-search="true" data-container=".page-category"
+                                                aria-describedby="pre_e_governorate" data-style="border-gray" disabled>
+                                                <option value="" selected disabled>Choose governorate...</option>
+                                            </select>
+                                            <input type="hidden" class="form-control" id="cur_gov">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3">
+                                <div class="col-md-6">
+                                    <div class="form-group p-0">
+                                        <label for="e_long">Longitude</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_e_long"><i
+                                                    class="fas fa-location-dot"></i></span>
+                                            <input type="text" class="form-control" placeholder="Type a longitude"
+                                                aria-label="e_long" aria-describedby="pre_e_long" id="e_long" disabled>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group p-0">
+                                        <label for="e_lat">Latitude</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_e_lat"><i
+                                                    class="fas fa-location-dot"></i></span>
+                                            <input type="text" class="form-control" placeholder="Type a latitude"
+                                                aria-label="e_lat" aria-describedby="pre_e_lat" id="e_lat" disabled>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-5">
+                                <div class="col-md-6">
+                                    <div class="form-group p-0">
+                                        <label for="e_billing_mode">Billing Mode</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_e_billing_mode"><i
+                                                    class="fas fa-signs-post"></i></span>
+                                            <select class="selectpicker show-tick form-control" name="e_billing_mode"
+                                                data-size="8" id="e_billing_mode" aria-label="e_billing_mode"
+                                                data-live-search="true" data-container=".page-category" disabled
+                                                aria-describedby="pre_e_billing_mode" data-style="border-gray">
+                                                <option value="" selected disabled>Choose billing mode...</option>
+                                                <option value="PrePaid">PrePaid</option>
+                                                <option value="PostPaid">PostPaid</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group p-0">
+                                        <label for="e_payment_methods">Payment Methods</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_e_payment_methods"><i
+                                                    class="fas fa-credit-card"></i></span>
+                                            <select class="selectpicker show-tick form-control" name="e_payment_methods" multiple
+                                                title="Choose payment Method..." data-size="5" data-actions-box="true"
+                                                data-selected-text-format="name" id="e_payment_methods"
+                                                aria-label="e_payment_methods" data-live-search="true" disabled
+                                                data-container=".page-category" aria-describedby="pre_e_payment_methods"
+                                                data-style="border-gray">
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-md-12 d-flex justify-content-end align-items-center">
+                                    <button class="btn btn-danger btn-border me-4 px-3" id="resetEditStation">Reset <i
+                                            class="fas fa-rotate ms-2"></i></button>
+                                    <button class="btn btn-success-dark px-3" id="submitEditStation">Submit <i
+                                            class="fas fa-pen ms-2"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" data-name="Layer 1"
+                                style="width: 100%;height: 100%;" viewBox="0 0 722.11262 558.1509"
+                                xmlns:xlink="http://www.w3.org/1999/xlink">
+                                <path
+                                    d="M892.0771,705.04148h-585.082a68.4964,68.4964,0,0,1-66.89649-83.21289l26.13379-118.78711H932.83979l26.13379,118.78711a68.49639,68.49639,0,0,1-66.89648,83.21289Zm-624.23731-200-25.78808,117.2168a66.49673,66.49673,0,0,0,64.94336,80.7832h585.082a66.49674,66.49674,0,0,0,64.94336-80.7832l-25.78809-117.2168Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#f2f2f2" />
+                                <path
+                                    d="M817.7855,249.41514l30.69046-4.5739-4.84758-21.34916-18.4,9.26659-37.961-14.30669a7.71684,7.71684,0,1,0-5.0485,10.199Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#ffb6b6" />
+                                <path
+                                    d="M880.164,233.45546c-2.37275,8.99484-57.04774,19.14085-57.02046,17.19492.07752-5.53051,3.5933-17.135,1.58543-20.14555-1.14827-1.72168,14.31267-6.121,14.31267-6.121s8.53341-3.28453,19.59642-7.29317a19.72107,19.72107,0,0,1,18.85049,2.60441S882.5367,224.46062,880.164,233.45546Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#176e38" />
+                                <path d="M351.24671,608.03678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M412.24671,608.03678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M473.24671,608.03678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M534.24671,608.03678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M595.24671,608.03678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M656.24671,608.03678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M717.24671,608.03678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M778.24671,608.03678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M839.24671,608.03678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M351.24671,541.03678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M412.24671,541.03678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M473.24671,541.03678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#176e38" />
+                                <path d="M534.24671,541.03678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M595.24671,541.03678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M656.24671,541.03678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M717.24671,541.03678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M778.24671,541.03678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M839.24671,541.03678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M379.74671,575.53678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M440.74671,575.53678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M501.74671,575.53678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M562.74671,575.53678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M623.74671,575.53678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M684.74671,575.53678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M745.74671,575.53678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M806.74671,575.53678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M867.74671,575.53678h-19a16,16,0,0,0,0,32h19a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path
+                                    d="M797.37855,504.03678H402.61488a23.64479,23.64479,0,0,1-23.61817-23.61816l.02588-.22559c13.96582-60.42773,13.96045-136.18164-.0166-238.40234l-.00928-.13574a23.64512,23.64512,0,0,1,23.61817-23.61817H797.37855A23.64511,23.64511,0,0,1,820.99671,241.655l-.022.209a566.87235,566.87235,0,0,0,0,238.3457l.022.209A23.64478,23.64478,0,0,1,797.37855,504.03678Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#fff" />
+                                <path
+                                    d="M797.37855,504.03678H402.61488a23.64479,23.64479,0,0,1-23.61817-23.61816l.02588-.22559c13.96582-60.42773,13.96045-136.18164-.0166-238.40234l-.00928-.13574a23.64512,23.64512,0,0,1,23.61817-23.61817H797.37855A23.64511,23.64511,0,0,1,820.99671,241.655l-.022.209a566.87235,566.87235,0,0,0,0,238.3457l.022.209A23.64478,23.64478,0,0,1,797.37855,504.03678ZM380.9972,480.53092a21.64307,21.64307,0,0,0,21.61768,21.50586H797.37855a21.64279,21.64279,0,0,0,21.61767-21.51367,568.84463,568.84463,0,0,1,0-238.97266,21.64279,21.64279,0,0,0-21.61767-21.51367H402.61488a21.64308,21.64308,0,0,0-21.61817,21.55078C394.98939,343.95622,394.99036,419.89274,380.9972,480.53092Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M755.99671,288.53678h-319a6.5,6.5,0,0,1,0-13h319a6.5,6.5,0,0,1,0,13Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M755.99671,320.03678h-319a6.5,6.5,0,0,1,0-13h319a6.5,6.5,0,0,1,0,13Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M755.99671,351.53678h-319a6.5,6.5,0,0,1,0-13h319a6.5,6.5,0,0,1,0,13Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M755.99671,383.03678h-319a6.5,6.5,0,0,1,0-13h319a6.5,6.5,0,0,1,0,13Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M755.99671,414.53678h-319a6.5,6.5,0,0,1,0-13h319a6.5,6.5,0,0,1,0,13Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M579.99671,446.03678h-143a6.5,6.5,0,0,1,0-13h143a6.5,6.5,0,0,1,0,13Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#176e38" />
+                                <path
+                                    d="M598.17835,495.53678H571.85511a2.65765,2.65765,0,0,1-2.06885-1.01953,3.174,3.174,0,0,1-.60058-2.65234l12.3872-56.0459a2.69956,2.69956,0,0,1,5.32032-.08106l13.936,56.04493a3.1748,3.1748,0,0,1-.55762,2.7041A2.65706,2.65706,0,0,1,598.17835,495.53678Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                                <path d="M928.99671,516.53678h-658a13.5,13.5,0,0,1,0-27h658a13.5,13.5,0,0,1,0,27Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#f2f2f2" />
+                                <polygon
+                                    points="607.193 311.693 597.591 311.692 593.024 274.657 607.195 274.658 607.193 311.693"
+                                    fill="#ffb6b6" />
+                                <path
+                                    d="M848.12137,492.03678l-30.95975-.00114v-.39159a12.051,12.051,0,0,1,12.0504-12.05021h.00076l5.65521-4.29034,10.55135,4.291,2.7026.0001Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#2f2e41" />
+                                <polygon
+                                    points="693.95 299.209 685.357 303.492 664.747 272.384 677.431 266.063 693.95 299.209"
+                                    fill="#ffb6b6" />
+                                <path
+                                    d="M938.77356,477.48361l-27.709,13.81-.17469-.35047a12.051,12.051,0,0,1,5.40937-16.16039l.00069-.00034,3.14742-6.36255,11.3575-.86655,2.41883-1.20552Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#2f2e41" />
+                                <path
+                                    d="M841.41862,314.52925l52.94493,1.85308,3.95881,7.35208s4.14634,30.07924,2.02286,32.20272-3.18522,2.12348-2.12348,5.83957,3.80663,39.22214,3.80663,39.22214,21.87145,45.36626,22.93319,48.02061,2.12348,1.59261,1.06174,2.65435A39.09813,39.09813,0,0,0,923.369,454.859H906.0645s-9.31724-23.50265-17.846-32.59349a51.63525,51.63525,0,0,1-13.61219-29.178l-7.175-33.96517L852.036,411.14763s-2.65436,51.49442-2.12349,54.14877l.53087,2.65435-20.39562.22781s-2.12348-4.47477-1.06174-6.06738.998-1.15789-.29729-3.76417-.76445-7.02253-.76445-7.02253,7.65474-104.41215,7.65474-106.00476a5.29511,5.29511,0,0,0-.441-2.38825V340.7697l2.03361-7.66Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#2f2e41" />
+                                <path
+                                    d="M864.24632,218.46691c-3.44619,2.04877-5.50772,5.81313-6.69112,9.64368a91.38867,91.38867,0,0,0-3.9272,21.83492l-1.24993,22.18655a91.3502,91.3502,0,0,1-11.627,40.78356,7.12994,7.12994,0,0,0,4.45968,10.32456c19.18914,5.03527,55.533-1.28668,55.533-1.28668s1.548-.516,0-2.064-5.02085-9.28825-5.02085-9.28825l4.12808-27.117,5.16009-54.69713c-6.19215-7.74017-18.64533-12.30294-18.64533-12.30294l-3.21775-5.79194-16.08872,1.28709Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#176e38" />
+                                <circle cx="635.97946" cy="20.8342" r="15.4554" fill="#ffb8b8" />
+                                <path
+                                    d="M893.50263,190.95324a26.87734,26.87734,0,0,1-3.67594,8.807,5.99486,5.99486,0,0,1-2.00508,2.27656,2.19153,2.19153,0,0,1-2.78481-.34811l-.376-.30633a7.97635,7.97635,0,0,0,1.9494-1.69177,2.71626,2.71626,0,0,0,.52216-2.42975,1.67252,1.67252,0,0,0-2.04685-1.093c-.9051.35507-1.45508,1.66393-2.40191,1.46205-.76585-.16712-.926-1.17659-.926-1.97027.02783-4.1494-1.97724-10.04623-3.52977-9.86521a12.51866,12.51866,0,0,1-4.62973-.61963,12.12965,12.12965,0,0,0-4.63675-.5918c-.11138.01394-.22279.03484-.34114.05571a10.267,10.267,0,0,0-1.03036-2.24873,12.01386,12.01386,0,0,1-.12532,2.54809,23.83181,23.83181,0,0,1-3.857,1.21836c-1.43418.20192-4.588,4.49053-4.73418,4.05191a10.2676,10.2676,0,0,0-1.03037-2.24872,12.01386,12.01386,0,0,1-.12531,2.54809c-.007.0348-.007.06267-.01394.09748-.69621-.926-1.12088-2.05382-.88419-1.19053-2.33227-5.2772-1.42722-9.05759,2.2418-13.50635a7.05517,7.05517,0,0,1,2.75-2.207,3.46792,3.46792,0,0,1,3.38359.33421,11.38389,11.38389,0,0,1,11.29242-2.40888c3.82216,1.32977,6.76713,2.10952,7.35192,6.11966a8.50874,8.50874,0,0,1,8.15257,3.96834A12.84965,12.84965,0,0,1,893.50263,190.95324Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#2f2e41" />
+                                <path
+                                    d="M909.99671,291.38527l.02514-31.02941-21.83183,1.63,6.43726,19.57017-19.77475,35.42138a7.71685,7.71685,0,1,0,9.33816,6.5043Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#ffb6b6" />
+                                <path
+                                    d="M903.45817,227.33035c8.54385,3.67964,10.47463,59.25452,8.55424,58.93915-5.458-.89632-16.41325-6.09313-19.68811-4.55362-1.87284.88042-3.93214-15.06177-3.93214-15.06177s-1.98355-8.926-4.30831-20.4609a19.721,19.721,0,0,1,5.36941-18.25633S894.91432,223.65073,903.45817,227.33035Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#176e38" />
+                                <path
+                                    d="M375.81748,570.22737a5.23881,5.23881,0,0,1,.34211-8.02572l-5.8656-17.66857,9.34295,2.51,4.1377,16.39356a5.26714,5.26714,0,0,1-7.95716,6.79069Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#ffb6b6" />
+                                <path
+                                    d="M392.75058,474.23094c1.55025.88871,10.72239-1.31335,12.51367-.68693-.98881,6.03322,4.38179,3.76921-1.45026,11.69239s-17.57849,31.679-20.24693,40.55766-.02734,21.391-.427,25.599a43.66668,43.66668,0,0,0,.036,7.32415c-3.151-.03982-6.25679.61406-9.457.19641-3.41282-9.657-5.70752-23.40286-7.26568-30.99974s-1.61516-4.38419-.90051-8.18286.88769-1.03827.137-4.67233,2.28537-8.2,5.09062-10.80348c1.20952-3.47889,2.77265-6.72266,3.97008-10.16523C383.52546,486.4351,384.1024,482.01317,392.75058,474.23094Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#3f3d56" />
+                                <path
+                                    d="M474.88381,559.02692a5.23879,5.23879,0,0,1-5.97865-5.36516l-17.36876-6.70149,7.87608-5.61769,15.28618,7.2251a5.26715,5.26715,0,0,1,.18515,10.45924Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#ffb6b6" />
+                                <path
+                                    d="M411.53417,484.94c1.67143-.632,5.80107-9.11275,7.4232-10.09752,4.02934,4.598,5.69494-.98721,8.1051,8.55116s13.28449,33.70588,18.443,41.40914,16.49713,13.61695,19.49177,16.6a43.66635,43.66635,0,0,0,5.67736,4.62732c-2.03347,2.40735-3.50266,5.22071-5.85913,7.42595-9.62465-3.50308-21.69532-10.46818-28.55069-14.0937s-4.4113-1.53959-6.88976-4.50569-.23737-1.34524-3.52012-3.07542-4.87812-6.9762-5.10508-10.79665c-1.91706-3.14492-3.42783-6.4134-5.32453-9.52591C415.09278,499.81889,412.04562,496.563,411.53417,484.94Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#3f3d56" />
+                                <polygon
+                                    points="186.123 366.39 194.791 405.071 139.247 401.616 154.351 363.627 186.123 366.39"
+                                    fill="#ffb6b6" />
+                                <polygon
+                                    points="176.874 544.917 183.113 544.916 186.081 520.851 176.873 520.851 176.874 544.917"
+                                    fill="#ffb6b6" />
+                                <path
+                                    d="M413.24084,712.87544l9.86294-.58869v4.22572l9.377,6.47607a2.63953,2.63953,0,0,1-1.49987,4.81163h-11.7422l-2.024-4.17987-.79025,4.17987h-4.42727Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#2f2e41" />
+                                <polygon
+                                    points="117.905 541.813 124.002 543.135 132.005 520.246 123.006 518.294 117.905 541.813"
+                                    fill="#ffb6b6" />
+                                <path
+                                    d="M354.97208,709.39342l9.76355,1.51568-.89587,4.12965,7.79087,8.31682a2.63954,2.63954,0,0,1-2.48586,4.38428l-11.47529-2.48939-1.09179-4.51394-1.65844,3.91732-4.32664-.93859Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#2f2e41" />
+                                <path
+                                    d="M434.68851,608.453c-4.37873,24.06477-5.4734,34.45515-5.4734,34.45515s3.28406,3.82832,1.09467,6.01771,0,6.562,0,6.562l-4.923,53.05259-3.96291-.64217-9.5464-1.535-3.44307-.5565,2.18938-49.76853s-2.18938-4.37873-1.09467-5.47345c1.09467-1.09467-1.09471-7.65667-1.09471-7.65667l-2.73365-51.95791-16.95847,56.88094s1.64506,2.18939,0,3.82836c-1.639,1.639-4.91694,9.846-4.91694,9.846l-10.08457,35.28686-.8562,2.99661-5.25938-.9846-5.72416-1.07634-1.0519-.19567-1.87136-.35471-1.20475-.22628-.40977-.07338-1.98144-.37308.59935-2.66026.31186-1.40045,8.53123-37.8921.1957-.87452.20795-.92346s-1.09471-2.73364.54426-4.37873a4.27375,4.27375,0,0,0,1.09471-3.82836,1.49325,1.49325,0,0,1-.14677-.18346,2.27029,2.27029,0,0,1-.3914-.89288,2.96057,2.96057,0,0,1,1.08855-2.752,4.66973,4.66973,0,0,0,.77669-1.113c1.66345-3.14953,2.50128-9.82161,2.50128-9.82161s1.48-52.84464,6.32348-60.9172c.25689-.422,5.39871-8.523,5.66779-8.68811,5.46733-3.27793,48.06278,1.24967,48.06278,1.24967s2.57993,6.93083,2.69613,7.65247C434.07529,573.13556,438.40067,588.03921,434.68851,608.453Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#2f2e41" />
+                                <path
+                                    d="M421.7457,481.16455s.92165-4.78429-7.93483-13.64077c-4.68873-1.56291-12.81266-.652-15.62908,0-13.02424,17.192-10.69228,14.15858-14.08253,23.7643a13.52866,13.52866,0,0,0-.928,6.83773c1.5629,7.81454,4.10025,47.92846,3.57928,50.01234s-4.16776,4.68872-.521,4.68872,50.67527-.82322,49.63333-2.38613S421.7457,481.16455,421.7457,481.16455Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#3f3d56" />
+                                <circle cx="168.57659" cy="278.54491" r="14.93754" fill="#ffb6b6" />
+                                <path
+                                    d="M394.40092,455.22963c-.08162,1.81151-1.21709,3.37347-2.09351,4.95938a19.78854,19.78854,0,0,0-.18369,18.45966c1.21928,2.31278,2.90747,4.37677,3.8749,6.80567a7.73112,7.73112,0,0,1-.06058,6.52172c-2.61823-2.51922-3.89582-1.189-6.869-3.388,1.16921,3.27673.17249,3.38345,1.34621,6.65666q-7.56916,2.16111-15.14392,4.33382a18.25213,18.25213,0,0,0,5.22148-21.48155c-1.846-3.95845-5.14554-7.22129-6.34675-11.4272a12.39871,12.39871,0,0,1,17.04247-14.71269C392.88618,451.472,394.4831,453.44685,394.40092,455.22963Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#2f2e41" />
+                                <path
+                                    d="M413.16307,432.8393c-2.0088-4.38928-7.309-3.4962-12.10128-2.91722a14.894,14.894,0,0,0-11.15917,8.28094,20.35278,20.35278,0,0,0-1.10354,14.1278,15.47841,15.47841,0,0,0,4.88706,8.23865c2.53091,2.03537,14.42859,6.84906,15.419,2.70413-1.23813,5.40754-4.45963,8.48642-.77251,12.63124,1.90974-5.73678,9.9854-11.18566,11.89514-16.92244.28747-.86355-.89305-11.01274-.60558-11.87629.606-1.82026,1.21278-3.64358,1.65064-5.51142.55-2.34638.76172-5.03695-.69576-6.95627s-5.12912-1.994-5.86577.30066"
+                                    transform="translate(-238.47977 -171.03678)" fill="#2f2e41" />
+                                <path
+                                    d="M410.75815,451.10681l-.63851-4.06484c.43393-5.05554-.27442-13.097,3.04343-14.20267l2.029,2.029C413.90857,435.29624,411.46749,442.85627,410.75815,451.10681Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#ff6584" />
+                                <path
+                                    d="M556.26874,727.99768a1.18647,1.18647,0,0,1-1.19006,1.19h-280.29a1.19,1.19,0,1,1,0-2.38h280.29A1.18651,1.18651,0,0,1,556.26874,727.99768Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#ccc" />
+                                <path d="M702.99671,654.04148h-206a16,16,0,0,0,0,32h206a16,16,0,0,0,0-32Z"
+                                    transform="translate(-238.47977 -171.03678)" fill="#e6e6e6" />
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="line-delete" role="tabpanel" aria-labelledby="line-delete-tab">
+                    <div class="row">
+                        <div class="col-12 col-md-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" data-name="Layer 1"
+                                style="width: 100%;height: 100%;" viewBox="0 0 920.30414 515.08657"
+                                xmlns:xlink="http://www.w3.org/1999/xlink">
+                                <path id="a935b196-91fc-4d65-bd04-49275a33d175-338" data-name="Path 1"
+                                    d="M333.52692,705.58229h-140.6s-2.85-41.8,14.012-42.275,14.962,18.525,36.1-7.6,46.787-24.7,50.112-9.262-6.412,27.787,11.4,23.987S348.01392,676.60726,333.52692,705.58229Z"
+                                    transform="translate(-139.84793 -192.45672)" fill="#e6e6e6" />
+                                <path id="af9a6d89-7824-4af5-a475-6980c18ad0f3-339" data-name="Path 2"
+                                    d="M260.85394,705.5923l-.475-.019c1.107-27.52,6.87-45.2,11.511-55.19,5.038-10.844,9.893-15.234,9.942-15.277l.316.355c-.048.043-4.846,4.389-9.844,15.16C267.68893,660.56526,261.95694,678.1753,260.85394,705.5923Z"
+                                    transform="translate(-139.84793 -192.45672)" fill="#fff" />
+                                <path id="ae138407-70d7-43ff-b006-9d3240c337f6-340" data-name="Path 3"
+                                    d="M311.73993,705.6483l-.456-.133a73.682,73.682,0,0,1,18.551-30.863l.319.352A73.183,73.183,0,0,0,311.73993,705.6483Z"
+                                    transform="translate(-139.84793 -192.45672)" fill="#fff" />
+                                <path id="a7d931fe-d47e-4aa5-ae01-a0d26a3448cc-341" data-name="Path 4"
+                                    d="M215.07292,705.61531l-.471-.065a51.73206,51.73206,0,0,0-4.653-30.238,41.63309,41.63309,0,0,0-7.34-10.71606l.329-.343a42.15523,42.15523,0,0,1,7.441,10.848A52.20594,52.20594,0,0,1,215.07292,705.61531Z"
+                                    transform="translate(-139.84793 -192.45672)" fill="#fff" />
+                                <path id="b274f1e0-b558-44b1-a0b2-dcd77bbddb14-342" data-name="Path 5"
+                                    d="M352.60792,706.21727h-174.845l-.04-.592c-.1-1.473-2.331-36.228,8.93-48.629a12.33392,12.33392,0,0,1,9.013-4.325c7.34-.209,11.953,2.541,15.674,4.747,7.013,4.16,11.645,6.909,28.49-13.91,18.247-22.553,37.936-27.406,49.254-24.708,7.313,1.744,12.353,6.671,13.828,13.52,1.4,6.485.952,12.578.594,17.475-.383,5.239-.685,9.376,1.467,11.252,1.8,1.565,5.381,1.707,11.281.448,12-2.56,28.748-.37,37.153,10.491,4.522,5.843,8.085,16.463-.623,33.88Zm-173.652-1.271h172.865c6.489-13.165,6.692-24.287.581-32.182-7.711-9.963-23.888-12.585-35.883-10.026-6.411,1.368-10.23,1.142-12.381-.732-2.631-2.292-2.308-6.71-1.9-12.3.352-4.815.789-10.808-.569-17.115-1.368-6.351-6.063-10.926-12.881-12.551-10.957-2.614-30.1,2.177-47.971,24.27-17.534,21.672-22.817,18.54-30.126,14.2-3.767-2.234-8.043-4.767-14.99-4.57a11.10885,11.10885,0,0,0-8.108,3.909c-10.118,11.146-8.884,42.398-8.636,47.097Z"
+                                    transform="translate(-139.84793 -192.45672)" fill="#2f2e41" />
+                                <path id="bca7d782-7e31-494e-97b0-f49b8df7894d-343" data-name="Path 8"
+                                    d="M923.90791,706.92328h-172.216l-.033-.965-8.223-235.18h188.727Zm-170.284-2h168.352l8.117-232.145h-184.587Z"
+                                    transform="translate(-139.84793 -192.45672)" fill="#3f3d56" />
+                                <g id="e7d5632f-8461-4dcf-9cd9-df8e3f64d5e2" data-name="Group 1">
+                                    <rect id="ad932c98-7027-4b28-8e73-a76d8a4136e0" data-name="Rectangle 17"
+                                        x="639.82597" y="321.89657" width="13.099" height="162.097" fill="#3f3d56" />
+                                    <rect id="ae1e5d8b-7977-4a56-a24c-fbb057f76b38" data-name="Rectangle 18"
+                                        x="691.40202" y="321.89657" width="13.099" height="162.097" fill="#3f3d56" />
+                                    <rect id="bffa0855-fc38-45cc-9e39-6daa1d3e4103" data-name="Rectangle 19"
+                                        x="742.97801" y="321.89657" width="13.099" height="162.097" fill="#3f3d56" />
+                                </g>
+                                <path
+                                    d="M1041.59738,539.83884l-.8457-.53418L826.83762,404.12156l18.55566-29.36182.84571.53418,213.91308,135.18262Zm-212-136.33935,211.377,133.57959,16.418-25.97949-211.376-133.58106Z"
+                                    transform="translate(-139.84793 -192.45672)" fill="#3f3d56" />
+                                <path id="b31113e7-cae2-4653-b248-af5e4acb0a6c-344" data-name="Path 10"
+                                    d="M989.9499,393.22629a38.459,38.459,0,0,0-58.62,38.07l10.2,6.446a30.344,30.344,0,1,1,28.98,18.321l10.2,6.446a38.459,38.459,0,0,0,9.249-69.283Z"
+                                    transform="translate(-139.84793 -192.45672)" fill="#3f3d56" />
+                                <rect id="bbfb7505-c422-4cd7-b125-b9dee40ff3b1" data-name="Rectangle 21" y="513.08657"
+                                    width="909" height="2" fill="#3f3d56" />
+                                <g id="b91459ce-423d-4e92-a857-d0ba85dc07c7" data-name="Group 6">
+                                    <path id="bc369f15-2cd9-428d-9eec-3a8fd8cc1bba-345" data-name="Path 111"
+                                        d="M536.88489,691.89628h-14.564l-6.932-56.174h21.5Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#feb8b8" />
+                                    <path id="fafca8b8-1a63-4513-a3fa-e64917847011-346" data-name="Path 112"
+                                        d="M494.23393,705.41828h45.771v-17.684h-28.332a17.439,17.439,0,0,0-17.439,17.439h0Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#2f2e41" />
+                                    <path id="a38ea43e-f1b1-406e-84c8-61e7480f01b4-347" data-name="Path 113"
+                                        d="M531.766,604.85129l10.046,10.545,45.452-33.727-14.826-15.563Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#feb8b8" />
+                                    <path id="b5ba90e2-8a51-4a77-95c4-5b486c8770ec-348" data-name="Path 114"
+                                        d="M552.16123,620.2275l-19.54908-20.51237-12.80321,12.202,31.582,33.1382.17738-.169a17.4414,17.4414,0,0,0,.59292-24.65874Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#2f2e41" />
+                                    <path id="b1536285-e66e-494f-8c4f-a2304265e4c3-349" data-name="Path 115"
+                                        d="M430.39593,450.95329a11.94591,11.94591,0,0,1,5.715-17.4l57.179-145.727,22.288,13.345-63.518,139.8a12.01,12.01,0,0,1-21.664,9.982Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#feb8b8" />
+                                    <path id="acd6249e-4699-4411-813c-091b3a750afe-350" data-name="Path 116"
+                                        d="M647.42792,461.3983a11.94507,11.94507,0,0,1-10.727-14.85l-84.354-131.869,23.891-10.2,75.836,133.523a12.01,12.01,0,0,1-4.646,23.4Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#feb8b8" />
+                                    <path id="ece4d731-f277-435f-bbc1-e3b70679d22f-351" data-name="Path 117"
+                                        d="M493.8529,436.36129l14.931,221.913,35.682-3.148,7.34595-163.722,19.94,70.314,43.028,3.148-17.031-139Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#2f2e41" />
+                                    <path id="b91f5bf0-a8c5-41a2-a26e-8e2fd84207c6-352" data-name="Path 118"
+                                        d="M578.04889,551.2243l-6.3,10.495-44.073,30.434,31.484,16.792s60.869-33.583,55.622-44.078Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#2f2e41" />
+                                    <path id="b0b7866d-f3ba-460a-97cc-8103175b89de-353" data-name="Path 119"
+                                        d="M462.60693,346.57728l12.421-35a62.4941,62.4941,0,0,1,32.332-35.668h0a89.42706,89.42706,0,0,1,52.484-2.873l4.52,1.122a87.36364,87.36364,0,0,1,33.128,16c7.654,6.034,14.54,13.674,15.153,21.892a.24435.24435,0,0,0,.015.051c2.12,9.292,3.169,57.567,3.169,57.567h-18.7l2.958,65.067-.239-.471s-107.856,20.411-107.856,9.916v-67.168l-2.211-24.32Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#ccc" />
+                                    <circle id="bd3b9138-8795-4826-98b2-48d72249760b" data-name="Ellipse 12"
+                                        cx="423.432" cy="41.59257" r="29.889" fill="#feb8b8" />
+                                    <path id="e83e2647-99b5-4c80-ac3e-9e5d1f9bc81d-354" data-name="Path 120"
+                                        d="M567.757,220.64529l23.208.93c2.92-.009,6.108-.112,8.332-2,3.35-2.849,2.789-8.225.995-12.241-5-11.182-16.153-15.188-28.4-14.859s-25.08,4.48-31.675,14.8-8.377,23.352-5.893,35.344a38.534,38.534,0,0,1,31.508-21.97Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#2f2e41" />
+                                </g>
+                                <g id="ff061cc6-72bd-494d-9c36-32e4a4020cd7" data-name="Group 4">
+                                    <path id="bc404282-8d4f-43f7-bc12-02f97785eba1-355" data-name="Path 81"
+                                        d="M705.57123,513.00138l-84.00157-58.87289a3.60743,3.60743,0,0,1-.882-5.01481L686.619,355.0409a3.60743,3.60743,0,0,1,5.01481-.882l84.00156,58.87289a3.60742,3.60742,0,0,1,.882,5.01481l-65.92963,94.07033A3.60742,3.60742,0,0,1,705.57123,513.00138Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#176e38" />
+                                    <path id="ae4af9f3-88ec-4cab-9b9e-a4fc234f7062-356" data-name="Path 82"
+                                        d="M724.46214,449.12032l-49.29069-34.54561a5.30063,5.30063,0,1,1,6.08441-8.6814l49.29069,34.54561a5.30063,5.30063,0,0,1-6.08441,8.6814Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#fff" />
+                                    <path id="fe48f3fd-992f-41c2-af3b-c30882e26a16-357" data-name="Path 83"
+                                        d="M713.14975,465.26118l-49.29069-34.54561a5.30063,5.30063,0,1,1,6.0844-8.6814l49.29069,34.54561a5.30063,5.30063,0,0,1-6.0844,8.6814Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#fff" />
+                                    <path id="e216638f-22ba-49ea-a46c-300c78c4e875-358" data-name="Path 84"
+                                        d="M701.71568,481.57565,652.425,447.03a5.30063,5.30063,0,1,1,6.0844-8.68141l49.29069,34.54561a5.30063,5.30063,0,0,1-6.0844,8.68141Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#fff" />
+                                    <path id="ee43e3d8-5f22-4b53-a964-043fec166479-359" data-name="Path 85"
+                                        d="M724.32359,417.19028l-19.09171-13.38052a5.30063,5.30063,0,1,1,6.0844-8.6814L730.408,408.50887a5.30063,5.30063,0,0,1-6.08441,8.68141Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#fff" />
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="col-12 col-md-6 d-flex justify-content-center align-items-start flex-column">
+                            <div class="row mt-2 mb-5 w-100">
+                                <div class="col-md-12">
+                                    <div class="form-group p-0">
+                                        <label for="station_list">Stations List</label>
+                                        <div class="input-group">
+                                            <!-- <span class="input-group-text" id="pre_product_list"><i
+                                                    class="fas fa-droplet"></i></span> -->
+                                            <select class="selectpicker form-control" name="station_list" multiple
+                                                title="Choose station name..." data-size="5" data-actions-box="true"
+                                                data-selected-text-format="count" id="station_list"
+                                                aria-label="station_list" data-live-search="true"
+                                                data-container=".page-category" aria-describedby="pre_station_list"
+                                                data-style="btn-success-dark">
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row w-100">
+                                <div class="col-md-12 d-flex justify-content-end align-items-center">
+                                    <button class="btn btn-danger btn-border me-4 px-3" id="resetDeleteStation">Reset <i
+                                            class="fas fa-rotate ms-2"></i></button>
+                                    <button class="btn btn-success-dark px-3" id="submitDeleteStation">Submit <i
+                                            class="fas fa-trash ms-2"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script type="text/javascript" src="{% static 'js/adminpanal/AdminStation.js' %}"></script>
+{% endblock %}

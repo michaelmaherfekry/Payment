@@ -1,0 +1,465 @@
+{% extends "base.html" %}
+{% load static %}
+{% block MerchantDashboard %}
+<div class="container">
+    <div class="page-inner">
+        <!-- <div class="page-header d-flex justify-content-md-center justify-content-lg-start align-items-center">
+            <h3 class="fw-bold mb-3">Dashboard | Shifts</h3>
+        </div> -->
+        <div class="page-category">
+            <div class="row">
+                <div class="col-12 col-md-12 col-lg-12">
+                    <div class="row row-card-no-pd" style="width: 100%;height: 500px;">
+                        <div class="col-12 col-md-12">
+                            <div id="map" style="width: 100%;height: 100%;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row mt-2">
+                <div class="col-12 col-md-12 col-lg-5">
+                    <div class="row">
+                        <div class="col-12 col-md-12 col-lg-12">
+                            <div class="form-group p-0">
+                                <div class="input-icon">
+                                    <input type="text"
+                                        class="form-control text-white bg-green-dark station-search-input"
+                                        id="station_search" placeholder="Search for...">
+                                    <span class="input-icon-addon">
+                                        <i class="fa fa-search text-white" style="font-size: 24px;"></i>
+                                    </span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row mt-4 stations-parent">
+                        <div class="col-12 col-md-12 col-lg-12" id="stations_row">
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-12 col-lg-3">
+                    <div class="row row-card-no-pd skew-shadow bg-gray-light w-100 pb-0" style="z-index: 1;">
+                        <div class="col-12 col-md-12 d-flex justify-content-center align-items-center flex-column">
+                            <div class="row w-100 mb-4">
+                                <div class="col-sm-6 col-md-12">
+                                    <label class="fab-btn" id="refresh_dashboard">
+                                        <i class="fas fa-rotate-right"></i>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="row w-100 mb-4">
+                                <div class="col-sm-6 col-md-12">
+                                    <div class="card card-stats bg-red-light card-box-shadow card-round">
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <span class="card-title text-white"
+                                                        style="font-size: 16px;">TIPS</span>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div
+                                                    class="col-12 col-md-12 col-lg-8 d-flex justify-content-center justify-content-lg-end align-items-end">
+                                                    <h1 class="card-title text-white m-0 count-up-float"
+                                                        style="font-size: 24px;" id="st_total_tips">0</h1>
+                                                </div>
+                                                <div
+                                                    class="col-12 col-md-12 col-lg-4 d-flex justify-content-end align-items-end">
+                                                    <h1 class="card-title text-white m-0" style="font-size: 16px;">EGP
+                                                    </h1>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row w-100 mb-4">
+                                <div class="col-sm-6 col-md-12">
+                                    <div class="card card-stats bg-green-dark card-box-shadow card-round">
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <span class="card-title text-white"
+                                                        style="font-size: 16px;">AMOUNT</span>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div
+                                                    class="col-12 col-md-12 col-lg-8 d-flex justify-content-center justify-content-lg-end align-items-end">
+                                                    <h1 class="card-title text-white m-0 count-up-float"
+                                                        style="font-size: 24px;" id="st_total_amount">0</h1>
+                                                </div>
+                                                <div
+                                                    class="col-12 col-md-12 col-lg-4 d-flex justify-content-end align-items-end">
+                                                    <h1 class="card-title text-white m-0" style="font-size: 16px;">EGP
+                                                    </h1>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row w-100 mb-4">
+                                <div class="col-sm-6 col-md-12">
+                                    <div class="card card-stats bg-gray-light card-box-shadow card-round">
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <span class="card-title" style="font-size: 16px;">TRX NO.</span>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div
+                                                    class="col-12 col-md-12 col-lg-8 d-flex justify-content-center justify-content-lg-end align-items-end">
+                                                    <h1 class="card-title m-0 count-up" style="font-size: 24px;"
+                                                        id="st_total_trx">0</h1>
+                                                </div>
+                                                <div
+                                                    class="col-12 col-md-12 col-lg-4 d-flex justify-content-end align-items-end">
+                                                    <h1 class="card-title m-0" style="font-size: 16px;">TRX
+                                                    </h1>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row w-100 mb-4">
+                                <div class="col-sm-6 col-md-12">
+                                    <div class="card card-stats bg-gray-light card-box-shadow card-round">
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <span class="card-title" style="font-size: 16px;">TOTAL</span>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div
+                                                    class="col-12 col-md-12 col-lg-8 d-flex justify-content-center justify-content-lg-end align-items-end">
+                                                    <h1 class="card-title m-0 count-up-float" style="font-size: 24px;"
+                                                        id="st_total">0</h1>
+                                                </div>
+                                                <div
+                                                    class="col-12 col-md-12 col-lg-4 d-flex justify-content-end align-items-end">
+                                                    <h1 class="card-title m-0" style="font-size: 16px;">EGP
+                                                    </h1>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-12 col-lg-4">
+                    <div class="row row-card-no-pd bg-gray-light w-100 pb-0" style="height: 530px;">
+                        <div class="col-12 col-md-12 d-flex justify-content-center align-items-center mb-5">
+                            <div id="stationPieChart"></div>
+                        </div>
+                        <div class="col-12 col-md-12 d-flex justify-content-center align-items-center mb-5">
+                            <div id="POSPieChart"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row row-card-no-pd skew-shadow p-4 mt-2 d-none" style="z-index: 1;" id="shifts">
+                <div class="col-12 col-md-12">
+                    <div class="row mb-3">
+                        <div
+                            class="col-12 col-md-12 col-lg-3 d-flex justify-content-center justify-content-lg-start justify-content-md-center align-items-center">
+                            <h4 class="fw-bold" style="color: #2a2f5b;">STATION #<span id="station_num">000</span></h4>
+                        </div>
+                        <div
+                            class="col-12 col-md-12 col-lg-7 d-flex justify-content-center justify-content-lg-start justify-content-md-center align-items-center">
+                            <h4 class="fw-bold" style="color: #2a2f5b;">SHIFT #<span id="shift_num">000</span></h4>
+                        </div>
+                        <div
+                            class="col-12 col-md-12 col-lg-2 d-flex justify-content-center justify-content-md-evenly align-items-center">
+                            <button class="btn btn-success-dark me-2" id="previous_shift"><i class="fas fa-arrow-left"
+                                    style="scale: 1.5;"></i></button>
+                            <button class="btn btn-success-dark" id="next_shift"><i class="fas fa-arrow-right"
+                                    style="scale: 1.5;"></i></button>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-12 col-lg-3" style="border-right: 3px solid #ffffff;">
+                            <div class="row mb-4">
+                                <div class="col-sm-6 col-md-12">
+                                    <div class="card card-stats bg-gray-light card-box-shadow card-round">
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-12 col-md-6 col-lg-6">
+                                                    <span class="card-title" style="font-size: 16px;">START</span>
+                                                </div>
+                                                <div
+                                                    class="col-12 col-md-6 col-lg-6 d-flex justify-content-center justify-content-md-end justify-content-lg-end align-items-center">
+                                                    <span class="card-title" id="start_date"
+                                                        style="font-size: 16px;">**-**-****</span>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-12 d-flex justify-content-center align-items-center">
+                                                    <h1 class="card-title m-0" id="start_time" style="font-size: 32px;">
+                                                        **:**:**</h1>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-4">
+                                <div class="col-sm-6 col-md-12">
+                                    <div class="card card-stats bg-gray-light card-box-shadow card-round">
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-12 col-md-6 col-lg-6">
+                                                    <span class="card-title" style="font-size: 16px;">END</span>
+                                                </div>
+                                                <div
+                                                    class="col-12 col-md-6 col-lg-6 d-flex justify-content-center justify-content-md-end justify-content-lg-end align-items-center">
+                                                    <span class="card-title" id="end_date"
+                                                        style="font-size: 16px;">**-**-****</span>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-12 d-flex justify-content-center align-items-center">
+                                                    <h1 class="card-title m-0" id="end_time" style="font-size: 32px;">
+                                                        **:**:**</h1>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-4">
+                                <div class="col-sm-6 col-md-12">
+                                    <div class="card card-stats bg-red-light card-box-shadow card-round">
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <span class="card-title text-white"
+                                                        style="font-size: 16px;">TIPS</span>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div
+                                                    class="col-12 col-md-12 col-lg-8 d-flex justify-content-center justify-content-lg-end align-items-end">
+                                                    <h1 class="card-title text-white m-0 count-up-float"
+                                                        style="font-size: 24px;" id="total_tips">0</h1>
+                                                </div>
+                                                <div
+                                                    class="col-12 col-md-12 col-lg-4 d-flex justify-content-end align-items-end">
+                                                    <h1 class="card-title text-white m-0" style="font-size: 16px;">EGP
+                                                    </h1>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-4">
+                                <div class="col-sm-6 col-md-12">
+                                    <div class="card card-stats bg-green-dark card-box-shadow card-round">
+                                        <div class="card-body">
+                                            <div class="row">
+                                                <div class="col-12">
+                                                    <span class="card-title text-white"
+                                                        style="font-size: 16px;">AMOUNT</span>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div
+                                                    class="col-12 col-md-12 col-lg-8 d-flex justify-content-center justify-content-lg-end align-items-end">
+                                                    <h1 class="card-title text-white m-0 count-up-float"
+                                                        style="font-size: 24px;" id="total_amount">0</h1>
+                                                </div>
+                                                <div
+                                                    class="col-12 col-md-12 col-lg-4 d-flex justify-content-end align-items-end">
+                                                    <h1 class="card-title text-white m-0" style="font-size: 16px;">EGP
+                                                    </h1>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-12 col-lg-9">
+                            <div class="row mb-5">
+                                <div class="col-12 col-md-6 col-lg-2 d-flex justify-content-center align-items-center">
+                                    <i class="fa-regular fa-address-card" style="font-size: 70px;color: #2a2f5b;"></i>
+                                </div>
+                                <div class="col-12 col-md-6 col-lg-4">
+                                    <div class="row">
+                                        <div class="col-12">
+                                            <p class="fw-bold m-0" style="font-size: 20px;color: #2a2f5b;"
+                                                id="supervisor_name">Supervisor Name</p>
+                                        </div>
+                                        <div class="col-12">
+                                            <p class="fw-bold m-0 text-muted" style="font-size: 16px;"
+                                                id="supervisor_type">@Supervisor</p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-12 col-lg-3">
+                                    <div class="row">
+                                        <div class="col-12 col-md-12 d-flex justify-content-center align-items-center">
+                                            <p class="fw-bold m-0" style="font-size: 20px;color: #2a2f5b;"><span
+                                                    class="count-up" id="total_transactions">0</span> TRX</p>
+                                        </div>
+                                        <div class="col-12 col-md-12 d-flex justify-content-center align-items-center">
+                                            <p class="fw-bold m-0 text-muted" style="font-size: 16px;">
+                                                <i class="fas fa-wallet me-2"></i>
+                                                <span class="count-up me-2" id="total_cash">0</span>
+                                                <i class="fas fa-credit-card me-2"></i>
+                                                <span class="count-up" id="total_bank">0</span>
+                                                <i class="fas fa-car-side me-2"></i>
+                                                <span class="count-up" id="total_fleet">0</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-12 col-lg-3">
+                                    <div class="row">
+                                        <div class="col-12 col-md-12 d-flex justify-content-center align-items-center">
+                                            <p class="fw-bold m-0" style="font-size: 20px;color: #2a2f5b;">Status</p>
+                                        </div>
+                                        <div class="col-12 col-md-12 d-flex justify-content-center align-items-center">
+                                            <p class="fw-bold m-0 text-muted" style="font-size: 16px;" id="status"></p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row scrollable-container" id="pumps_container"
+                                style="overflow: auto;max-height: 390px;">
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="row row-card-no-pd skew-shadow p-4 mt-2" style="z-index: 1;" id="shifts_placeholder"
+                aria-hidden="true">
+                <div class="col-12 col-md-12">
+                    <div class="row mb-3">
+                        <div
+                            class="col-12 placeholder-glow col-md-12 col-lg-10 d-flex justify-content-center justify-content-lg-start justify-content-md-center align-items-center">
+                            <span class="placeholder bg-blue-dark col-3 rounded"></span>
+                        </div>
+                        <div
+                            class="col-12 placeholder-glow col-md-12 col-lg-2 d-flex justify-content-center justify-content-md-evenly align-items-center">
+                            <span class="placeholder bg-green-dark col-3 rounded" style="height: 40px;"></span>
+                            <span class="placeholder bg-green-dark col-3 rounded" style="height: 40px;"></span>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-12 col-lg-3" style="border-right: 3px solid #ffffff;">
+                            <div class="row mb-4">
+                                <div class="col-sm-6 col-md-12 placeholder-glow">
+                                    <span class="placeholder col-12 rounded" style="height: 90px;"></span>
+                                </div>
+                            </div>
+                            <div class="row mb-4">
+                                <div class="col-sm-6 col-md-12 placeholder-glow">
+                                    <span class="placeholder col-12 rounded" style="height: 90px;"></span>
+                                </div>
+                            </div>
+                            <div class="row mb-4">
+                                <div class="col-sm-6 col-md-12 placeholder-glow">
+                                    <span class="placeholder bg-red-light col-12 rounded" style="height: 90px;"></span>
+                                </div>
+                            </div>
+                            <div class="row mb-4">
+                                <div class="col-sm-6 col-md-12 placeholder-glow">
+                                    <span class="placeholder bg-green-dark col-12 rounded" style="height: 90px;"></span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-12 col-lg-9">
+                            <div class="row mb-5">
+                                <div
+                                    class="col-12 placeholder-glow col-md-6 col-lg-2 d-flex justify-content-center align-items-center">
+                                    <span class="placeholder col-12 rounded" style="height: 60px;"></span>
+                                </div>
+                                <div class="col-12 col-md-6 col-lg-4">
+                                    <div class="row">
+                                        <div class="col-12 placeholder-glow">
+                                            <span class="placeholder bg-blue-dark col-6 rounded"></span>
+                                        </div>
+                                        <div class="col-12 placeholder-glow">
+                                            <span class="placeholder bg-blue-dark col-4 rounded"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-lg-3">
+                                    <div class="row">
+                                        <div class="col-12 text-center placeholder-glow">
+                                            <span class="placeholder bg-blue-dark col-6 rounded"></span>
+                                        </div>
+                                        <div class="col-12 text-center placeholder-glow">
+                                            <span class="placeholder bg-blue-dark col-10 rounded"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="col-12 col-md-6 col-lg-3">
+                                    <div class="row">
+                                        <div class="col-12 text-center placeholder-glow">
+                                            <span class="placeholder bg-blue-dark col-6 rounded"></span>
+                                        </div>
+                                        <div class="col-12 text-center placeholder-glow">
+                                            <span class="placeholder bg-blue-dark col-10 rounded"></span>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row">
+                                <div class="col-12 col-md-12">
+                                    <div class="row row-card-no-pd p-4">
+                                        <div class="col-12 col-md-12">
+                                            <div class="row mb-3">
+                                                <div
+                                                    class="col-12 placeholder-glow col-md-12 d-flex justify-content-lg-start justify-content-md-center align-items-center">
+                                                    <span class="placeholder bg-blue-dark col-3 rounded"></span>
+                                                </div>
+                                            </div>
+                                            <div class="row">
+                                                <div class="col-12 col-md-12 col-lg-4">
+                                                    <div class="row mb-4">
+                                                        <div class="col-sm-6 col-md-12 placeholder-glow">
+                                                            <span class="placeholder bg-red-light col-12 rounded"
+                                                                style="height: 80px;"></span>
+                                                        </div>
+                                                    </div>
+                                                    <div class="row mb-4">
+                                                        <div class="col-sm-6 col-md-12 placeholder-glow">
+                                                            <span class="placeholder bg-green-dark col-12 rounded"
+                                                                style="height: 80px;"></span>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                                <div class="col-12 col-md-12 col-lg-4 placeholder-glow">
+                                                    <span class="placeholder bg-blue-dark col-12 rounded"
+                                                        style="height: 180px;"></span>
+                                                </div>
+                                                <div class="col-12 col-md-12 col-lg-4 placeholder-glow">
+                                                    <span class="placeholder bg-blue-dark col-12 rounded"
+                                                        style="height: 180px;"></span>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<!-- <label class="fab-btn" id="refresh_dashboard">
+    <i class="fas fa-rotate-right"></i>
+</label> -->
+<script type="text/javascript" src="{% static 'js/merchantpanal/MerchantDashboard.js' %}"></script>
+{% endblock %}

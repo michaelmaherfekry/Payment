@@ -1,0 +1,901 @@
+{% extends "base.html" %}
+{% load static %}
+{% block FleetHoliday %}
+<div class="container">
+    <div class="page-inner">
+        <!-- <div class="page-header">
+        </div> -->
+        <div class="page-category">
+            <ul class="nav nav-tabs nav-line nav-color-secondary" id="line-tab" role="tablist">
+                <li class="nav-item">
+                    <a class="nav-link active" id="line-view-tab" data-bs-toggle="pill" href="#line-view" role="tab"
+                        aria-controls="pills-view" aria-selected="true"><i class="fas fa-eye me-2"></i> Report</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="line-add-tab" data-bs-toggle="pill" href="#line-add" role="tab"
+                        aria-controls="pills-add" aria-selected="false"><i class="fas fa-plus me-2"></i> New</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="line-edit-tab" data-bs-toggle="pill" href="#line-edit" role="tab"
+                        aria-controls="pills-edit" aria-selected="false"><i class="fas fa-pen me-2"></i> Edit</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" id="line-delete-tab" data-bs-toggle="pill" href="#line-delete" role="tab"
+                        aria-controls="pills-delete" aria-selected="false"><i class="fas fa-xmark me-2"></i> Delete</a>
+                </li>
+            </ul>
+            <div class="tab-content card p-5 mt-3 mb-3" id="line-tabContent">
+                <div class="tab-pane fade show active" id="line-view" role="tabpanel" aria-labelledby="line-view-tab">
+                    <div class="row">
+                        <div class="col-12 col-md-12">
+                            <ul class="nav nav-pills nav-secondary justify-content-end" id="pills-tab" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-filter-tab" data-bs-toggle="pill" href="#pills-filter"
+                                        role="tab" aria-controls="pills-filter" aria-selected="false">
+                                        <i class="fas fa-filter"></i>
+                                    </a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-sort-tab" data-bs-toggle="pill" href="#pills-sort"
+                                        role="tab" aria-controls="pills-sort" aria-selected="false" tabindex="-1">
+                                        <i class="fas fa-sort"></i>
+                                    </a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-count-tab" data-bs-toggle="pill" href="#pills-count"
+                                        role="tab" aria-controls="pills-count" aria-selected="false" tabindex="-1">
+                                        <i class="fas fa-list-ol"></i>
+                                    </a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-refresh-tab" data-bs-toggle="pill"
+                                        href="#pills-refresh" role="tab" aria-controls="pills-refresh"
+                                        aria-selected="false" tabindex="-1">
+                                        <i class="fas fa-rotate"></i>
+                                    </a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-download-tab" data-bs-toggle="pill"
+                                        href="#pills-download" role="tab" aria-controls="pills-download"
+                                        aria-selected="false" tabindex="-1">
+                                        <i class="fas fa-download"></i>
+                                    </a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-print-tab" data-bs-toggle="pill" href="#pills-print"
+                                        role="tab" aria-controls="pills-print" aria-selected="false" tabindex="-1">
+                                        <i class="fas fa-print"></i>
+                                    </a>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <a class="nav-link" id="pills-language-tab" data-bs-toggle="pill"
+                                        href="#pills-language" role="tab" aria-controls="pills-language"
+                                        aria-selected="false" tabindex="-1">
+                                        <i class="fas fa-language"></i>
+                                    </a>
+                                </li>
+                            </ul>
+                            <div class="tab-content mt-2 mb-3" id="pills-tabContent">
+                                <div class="tab-pane fade" id="pills-filter" role="tabpanel"
+                                    aria-labelledby="pills-filter-tab">
+                                    <div class="row">
+                                        <div class="col-12 col-md-2 mb-2">
+                                            <div class="form-group p-0">
+                                                <label for="filter_field">Filter-Field</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_filter_field"><i
+                                                            class="fas fa-filter"></i></span>
+                                                    <select class="form-select form-control" name="filter_field"
+                                                        id="filter_field" aria-label="filter_field"
+                                                        aria-describedby="pre_filter_field">
+                                                        <option value="" selected disabled>On</option>
+                                                        <option value="id">ID</option>
+                                                        <option value="name">Name</option>
+                                                        <option value="holiday_from">Holiday From</option>
+                                                        <option value="holiday_to">Holiday To</option>
+                                                        <option value="timestamp">Created At</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-3 mb-2">
+                                            <div class="form-group p-0">
+                                                <label for="filter_type">Filter-Type</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_filter_type"><i
+                                                            class="fas fa-gear"></i></span>
+                                                    <select class="form-select form-control" name="filter_type"
+                                                        id="filter_type" aria-label="filter_type"
+                                                        aria-describedby="pre_filter_type">
+                                                        <option value="" selected disabled>Condition</option>
+                                                        <option value="=">&#61; Equal</option>
+                                                        <option value="<">&lt; Less Than</option>
+                                                        <option value="<=">&#8804; Less Than Equal</option>
+                                                        <option value=">">&gt; Greater Than</option>
+                                                        <option value=">=">&#8805; Greater Than Equal</option>
+                                                        <option value="!=">&#8800; Not Equal</option>
+                                                        <option value="like">&#37; Like</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-3 mb-2">
+                                            <div class="form-group p-0">
+                                                <label for="filter_value">Filter-Value</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_filter_value"><i
+                                                            class="fas fa-hashtag"></i></span>
+                                                    <input type="text" class="form-control"
+                                                        placeholder="Value to filter" aria-label="filter_value"
+                                                        aria-describedby="pre_filter_value" id="filter_value">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-end align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="filter_add">Add
+                                                Filter</button>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-end align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="filter_clear">Clear
+                                                Filter</button>
+                                        </div>
+                                    </div>
+                                    <div id="filters_container" class="mt-3"></div>
+                                </div>
+                                <div class="tab-pane fade" id="pills-sort" role="tabpanel"
+                                    aria-labelledby="pills-sort-tab">
+                                    <div class="row">
+                                        <div class="col-12 col-md-3 mb-2">
+                                            <div class="form-group p-0">
+                                                <label for="sort_field">Sort-Field</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_sort_field"><i
+                                                            class="fas fa-filter"></i></span>
+                                                    <select class="form-select form-control" name="sort_field"
+                                                        id="sort_field" aria-label="sort_field"
+                                                        aria-describedby="pre_sort_field">
+                                                        <option value="" selected disabled>On</option>
+                                                        <option value="id">ID</option>
+                                                        <option value="name">Name</option>
+                                                        <option value="holiday_from">Holiday From</option>
+                                                        <option value="holiday_to">Holiday To</option>
+                                                        <option value="timestamp">Created At</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-3 mb-2">
+                                            <div class="form-group p-0">
+                                                <label for="sort_direction">Sort-Type</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_sort_direction"><i
+                                                            class="fas fa-gear"></i></span>
+                                                    <select class="form-select form-control" name="filter_type"
+                                                        id="sort_direction" aria-label="sort_direction"
+                                                        aria-describedby="pre_sort_direction">
+                                                        <option value="" selected disabled>Condition</option>
+                                                        <option value="asc" selected>&uarr; asc</option>
+                                                        <option value="desc">&darr; desc</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-end align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="sort_trigger">Trigger
+                                                Sort</button>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-end align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="sort_reset">Clear
+                                                Sort</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="pills-count" role="tabpanel"
+                                    aria-labelledby="pills-count-tab">
+                                    <div class="row">
+                                        <div class="col-12 col-md-2 d-flex justify-content-start align-items-end mb-2">
+                                            <h4>Selected:</h4>
+                                        </div>
+                                        <div class="col-12 col-md-2 d-flex justify-content-start align-items-end mb-2">
+                                            <h4 id="select_stats"></h4>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-end align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="select_all">Select
+                                                All</button>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-end align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="deselect_all">Deselect
+                                                All</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="pills-refresh" role="tabpanel"
+                                    aria-labelledby="pills-refresh-tab">
+                                    <div class="row">
+                                        <div class="col-12 col-md-3 mb-2 d-flex justify-content-start align-items-end">
+                                            <div class="form-group p-0">
+                                                <label for="row_delete">Row-Delete</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_row_delete"><i
+                                                            class="fas fa-trash"></i></span>
+                                                    <input type="number" min="0" class="form-control"
+                                                        placeholder="ID to delete" aria-label="row_delete"
+                                                        aria-describedby="pre_row_delete" id="row_delete">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-start align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="del_row">Remove Row</button>
+                                        </div>
+                                        <div class="col-12 col-md-3 mb-2">
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-end align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="clear">Empty the
+                                                table</button>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-end align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="reset">Reset</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="pills-download" role="tabpanel"
+                                    aria-labelledby="pills-download-tab">
+                                    <div class="row">
+                                        <div class="col-12 col-md-3 mb-2 d-flex justify-content-start align-items-end">
+                                            <div class="form-group p-0">
+                                                <label for="file_name">File-Name</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_file_name"><i
+                                                            class="fas fa-font"></i></span>
+                                                    <input type="text" class="form-control"
+                                                        placeholder="Type a file name" aria-label="file_name"
+                                                        aria-describedby="pre_file_name" id="file_name">
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-3 mb-2 d-flex justify-content-start align-items-end">
+                                            <div class="form-group p-0 w-100">
+                                                <label for="download_type">Download-Type</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_download_type"><i
+                                                            class="fas fa-gear"></i></span>
+                                                    <select class="form-select form-control" name="download_type"
+                                                        id="download_type" aria-label="download_type"
+                                                        aria-describedby="pre_download_type">
+                                                        <option value="" selected disabled>Type</option>
+                                                        <option value="csv">CSV</option>
+                                                        <option value="json">JSON</option>
+                                                        <option value="xlsx">XLSX</option>
+                                                        <option value="pdf">PDF</option>
+                                                        <option value="html">HTML</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-start align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="download_btn">Download <i
+                                                    class="fas fa-download ms-2"></i></button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="pills-print" role="tabpanel"
+                                    aria-labelledby="pills-print-tab">
+                                    <div class="row">
+                                        <div class="col-12 col-md-3 mb-2">
+                                            <div class="form-group p-0">
+                                                <label for="print_range">Print-Range</label>
+                                                <div class="input-group">
+                                                    <span class="input-group-text" id="pre_print_range"><i
+                                                            class="fas fa-print"></i></span>
+                                                    <select class="form-select form-control" name="print_range"
+                                                        id="print_range" aria-label="print_range"
+                                                        aria-describedby="pre_print_range">
+                                                        <option value="" selected disabled>Range</option>
+                                                        <option value="visible">Visible</option>
+                                                        <option value="active">Active</option>
+                                                        <option value="selected">Selected</option>
+                                                        <option value="all">All</option>
+                                                    </select>
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <div class="col-12 col-md-3 mb-2 d-flex justify-content-start align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="print_table">Print
+                                                Table</button>
+                                        </div>
+                                    </div>
+                                </div>
+                                <div class="tab-pane fade" id="pills-language" role="tabpanel"
+                                    aria-labelledby="pills-language-tab">
+                                    <div class="row">
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-start align-items-end">
+                                            <button class="btn btn-success-dark w-100" id="lang_arabic">Arabic</button>
+                                        </div>
+                                        <div class="col-12 col-md-2 mb-2 d-flex justify-content-start align-items-end">
+                                            <button class="btn btn-success-dark w-100"
+                                                id="lang_default">Default</button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="row">
+                        <div class="col-12 col-md-12">
+                            <div id="holidays_table"></div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="line-add" role="tabpanel" aria-labelledby="line-add-tab">
+                    <div class="row">
+                        <div class="col-12 col-md-6 d-flex justify-content-start align-items-center flex-column">
+                            <div class="row w-100">
+                                <div class="col-12 col-md-12 d-flex justify-content-center align-items-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 998.28223 772.77325" xmlns:xlink="http://www.w3.org/1999/xlink" role="img"
+                                        artist="Katerina Limpitsouni" source="https://undraw.co/">
+                                        <title>special_event</title>
+                                        <path
+                                            d="M544.29639,239.33176a368.02149,368.02149,0,0,1-120.72217-20.26465C371.522,201.07,328.87939,176.24631,296.832,145.28537,236.21094,86.71945,186.51074,77.89328,155.49854,80.79953c-33.57032,3.14746-53.11084,20.33789-53.3042,20.51123L100.85889,99.822c.19726-.17724,20.14062-17.75781,54.32324-21.00146,20.04541-1.90088,41.00781,1.41113,62.30664,9.84717,26.56055,10.52,53.72314,29.085,80.73291,55.17919,31.83643,30.75733,74.231,55.4292,126.00586,73.32959,95.04736,32.86133,202.16943,24.90528,293.89892-21.8291,30.3711-15.47461,60.38868-26.03711,89.21778-31.394,36.35351-6.75684,70.83008-5.18848,102.47949,4.6582,69.54883,21.63721,117.05371,20.48975,144.6582,15.71924,29.78418-5.148,43.29786-15.45068,43.43067-15.5542l1.22851,1.57862c-.55957.435-14.0459,10.71386-44.31933,15.94628-27.82227,4.80957-75.667,5.97461-145.5918-15.78076-70.80078-22.02441-142.50879,2.312-190.19531,26.60793A383.87963,383.87963,0,0,1,573.398,238.21359Q558.79492,239.33127,544.29639,239.33176Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#3f3d56" />
+                                        <circle cx="439.40025" cy="180.26772" r="20.26772" fill="#176e38" />
+                                        <circle cx="753.40025" cy="99.26772" r="20.26772" fill="#176e38" />
+                                        <circle cx="100.40025" cy="20.26772" r="20.26772" fill="#176e38" />
+                                        <path
+                                            d="M685.60267,548.09582v195.827h30.79041V565.33845H839.55473v178.5844h30.79042V352.26879H839.55473c-10.20308,0-25.86395,53.13887-25.86395,106.53483,0,40.24749,4.70035,74.74,11.384,89.2922Zm153.95206,0h-.29948c.10058-.219.1998-.45013.29948-.67813Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#3f3d56" />
+                                        <path
+                                            d="M799.7041,255.34171H799.704c-25.27389,0-45.76244,22.73778-45.76244,50.78624v35.63588h10.96l6.34519-13.20338-1.58632,13.20338h70.44643l5.76836-12.00307-1.44208,12.00307h7.93151V313.78328C852.36466,281.50693,828.78772,255.34171,799.7041,255.34171Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#2f2e41" />
+                                        <path
+                                            d="M747.26839,488.16759l-28.09776,11.94155-97.63969,79.37615a28.738,28.738,0,0,0-6.322,15.45377c-.70244,9.13177-30.20508,56.89795-19.66842,63.21995s48.46862,25.288,50.576,12.644,13.34644-66.73217,13.34644-66.73217l94.12747-84.29326Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#2f2e41" />
+                                        <path
+                                            d="M636.9847,660.26634l-11.94154,35.12219s12.644,13.34643,6.322,24.58554v38.63441h-9.83421l-2.80978-20.37087s-11.20122,20.11351-16.85865,20.37087c-11.86.53951-35.34608,4.75815-36.04853-1.56385s17.785-12.485,17.785-12.485l19.66843-54.08818,8.42932-33.01486Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#2f2e41" />
+                                        <path
+                                            d="M820.32255,479.03582s6.322,61.81506-11.94155,73.05416-99.04458,47.06374-99.04458,47.06374,34.41975,32.31242,27.39531,40.0393-38.63441,28.8002-42.84908,24.58554-51.2784-54.79062-45.65885-70.94683,83.59082-68.8395,83.59082-68.8395l9.13177-33.01486,2.80978-26.69287,29.50264-18.966Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#2f2e41" />
+                                        <circle cx="687.28129" cy="242.21767" r="29.2837" fill="#ffb9b9" />
+                                        <path
+                                            d="M810.83956,317.825s-1.40489,26.69286,20.37087,35.12219-54.08818,63.21995-54.08818,63.21995V355.05448s9.83422-10.53666,0-26.69286Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#ffb9b9" />
+                                        <path
+                                            d="M857.55207,443.21119l-5.61955,27.39531L835.07387,564.734s14.04888,40.0393-4.91711,39.33686-9.83421-43.55152-9.83421-43.55152l9.83421-77.97127V452.343Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#ffb9b9" />
+                                        <path
+                                            d="M736.73173,429.86475l-6.322,24.58554-28.8002,69.54194s-19.66843,33.01486-3.51222,32.31242,16.15621-32.31242,16.15621-32.31242l33.01486-56.19551v-31.61Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#ffb9b9" />
+                                        <path
+                                            d="M731.81462,634.97836l23.18065,21.77576s16.15621-3.51222,22.4782,15.45376,10.53666,30.90753,10.53666,30.90753l-8.42932,4.91711L769.04415,693.2812s-6.322,26.69287-12.644,28.8002-37.932,16.15621-35.12219,0l15.45376-22.47821s2.10733-25.288-4.21466-27.39531-23.18065-23.18064-23.18065-23.18064Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#2f2e41" />
+                                        <path
+                                            d="M821.43611,500.81158s-66.02973-23.88309-70.24439-21.77576a31.67707,31.67707,0,0,1-9.8941,2.568l.05989-9.59241s21.77576-7.72688,33.7173-2.80977,48.46863,26.69287,48.46863,26.69287Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#3f3d56" />
+                                        <path
+                                            d="M781.33692,402.11822s18.966-21.77576,24.58553-35.12219A34.4852,34.4852,0,0,1,824.15359,349.069s42.179,9.49774,41.47659,26.35639-26.69287,42.84908-26.69287,42.84908,3.51222,93.425-15.45376,92.02014a40.68115,40.68115,0,0,1-8.42933-16.85865c-2.10733-9.83421-67.43461-20.37087-67.43461-20.37087s-5.61955,9.83421-6.322,5.61955,5.61955-107.47391,5.61955-107.47391L780.41458,349.069Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#d0cde1" />
+                                        <path
+                                            d="M860.21924,368.63947l.47037.264a9.69114,9.69114,0,0,1,4.94846,8.45269l-.00721,52.13043a9.76765,9.76765,0,0,0,3.47464,7.4341c2.70588,2.30158,5.21508,5.61814.0369,7.3442-8.42933,2.80978-41.44419,16.85865-42.14663,11.94155s-2.10734-10.53666,0-10.53666c1.64977,0,11.47944-50.371,19.37772-71.90771A9.69273,9.69273,0,0,1,860.21924,368.63947Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#d0cde1" />
+                                        <path
+                                            d="M756.40016,368.75214l-9.83422,2.80977-11.2391,48.46863s-13.34643,2.80977-9.13177,7.72688,21.77576,17.5611,21.77576,17.5611Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#d0cde1" />
+                                        <path
+                                            d="M812.71353,269.33164a24.00019,24.00019,0,0,0-18.93688-9.66364h-.89845c-17.32278,0-31.36559,15.67512-31.36559,35.01138v.00008h5.8044l.9374-7.13514,1.37441,7.13514h34.4256l2.88421-6.03646-.72107,6.03646h6.7725q4.74044,23.54219-13.62243,47.08437h11.53679l5.76836-12.07292-1.44207,12.07292h21.99194l4.32629-27.76778C841.54894,293.20055,829.46615,275.56639,812.71353,269.33164Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#2f2e41" />
+                                        <path
+                                            d="M224.39386,593.34171c7.38992-16.08983,12.58694-54.22709,12.58694-98.72739,0-59.03812-17.31569-117.792-28.5969-117.792H174.34V809.86109H208.3839V612.40631H344.55961V809.86109h34.04393V593.34171Zm-16.01-.74978c.11021.25209.21993.50767.33113.74978h-.33113Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#3f3d56" />
+                                        <path d="M366.29212,514.34171s41,17,28,27-40-12-39-15-4-10-4-10Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#9f616a" />
+                                        <path
+                                            d="M330.29212,380.34171l13,12,3,35,10,37s17,35,14,42,3,9,3,9l-23,9s-25-28-25-34S330.29212,380.34171,330.29212,380.34171Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#575a88" />
+                                        <path
+                                            d="M330.29212,380.34171l13,12,3,35,10,37s17,35,14,42,3,9,3,9l-23,9s-25-28-25-34S330.29212,380.34171,330.29212,380.34171Z"
+                                            transform="translate(-100.85889 -63.61338)" opacity="0.1" />
+                                        <path d="M453.29212,740.34171s-5,23-6,25,19,9,19,9l24-17s-10-22-10-26Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#575a88" />
+                                        <path
+                                            d="M322.29212,516.34171l7,8s145,18,148,46,24,160,12,164-43,19-43,11-20-118-16-138c0,0-173-22-177-47s4-36,4-36Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#2f2e41" />
+                                        <path
+                                            d="M322.29212,516.34171l7,8s145,18,148,46,24,160,12,164-43,19-43,11-20-118-16-138c0,0-173-22-177-47s4-36,4-36Z"
+                                            transform="translate(-100.85889 -63.61338)" opacity="0.1" />
+                                        <path
+                                            d="M451.29212,763.34171s-4-9-6-6-9,38-2,38,71,16,80,14,26,1,24-9-12-11-12-11-37-22-39-33-13-5-13-5v7S462.29212,774.34171,451.29212,763.34171Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#2f2e41" />
+                                        <path
+                                            d="M261.29212,304.34171s7,34-8,37,19,23,19,23l22,12,16-16s-14.5-29.5-3.5-51.5S261.29212,304.34171,261.29212,304.34171Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#9f616a" />
+                                        <path
+                                            d="M310.29212,360.34171l-16,16-22-12s-34-20-19-23c9.65-1.93,10.18994-16.69,9.36-26.97a92.99156,92.99156,0,0,0-1.36-10.03s56.5-17.5,45.5,4.5a38.36144,38.36144,0,0,0-3.43994,10.76C299.98206,339.37168,310.29212,360.34171,310.29212,360.34171Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#9f616a" />
+                                        <polygon
+                                            points="265.433 705.728 265.433 728.728 303.433 728.728 306.433 719.728 302.433 695.728 265.433 705.728"
+                                            fill="#575a88" />
+                                        <path
+                                            d="M209.29212,536.34171s0,59,24,61,110,13,110,13,5,98,14,130,1,34,9,36,42-5,41-12-5-184-5-184,9-38-111-56Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#2f2e41" />
+                                        <path
+                                            d="M369.29212,785.34171s-6-13-7-9-13,39-1,42,50,19,75,18,28-2,28-2,7-10-2-16-46-41-48-45-17-7-17,0S376.29212,794.34171,369.29212,785.34171Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#2f2e41" />
+                                        <path
+                                            d="M306.79212,308.84171a38.36144,38.36144,0,0,0-3.43994,10.76c-4.98,3.01-8.31006,2.24-14.56006,2.24-9.27,0-13.01-11.85-19-18-.47-5.71-8.5.5-8.5.5S317.79212,286.84171,306.79212,308.84171Z"
+                                            transform="translate(-100.85889 -63.61338)" opacity="0.1" />
+                                        <circle cx="185.43324" cy="224.72833" r="33" fill="#9f616a" />
+                                        <path
+                                            d="M343.29212,392.34171s-5,36-8,49-7,73-9,81-14,10-38,7a45.10278,45.10278,0,0,0-4.54-.34c-14.78-.47-31.68994,5.06-47.34,9.4-9,2.5-17.59,4.6-25.12,4.94-11.4.52-14.74-12.12-14.35-25.8.37-12.73,3.98-26.38,7.35-31.2,6.07007-8.68.1-86.61,2.34009-112.31v-.01c.33985-3.92.86987-6.62,1.65991-7.68,6-8,45-28,49.37-27.19,4.36.81,41.63,24.19,41.63,24.19,9,0,8.71-9.76,8.71-9.76s6.29,11.76,18.29,14.76S343.29212,392.34171,343.29212,392.34171Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#575a88" />
+                                        <path
+                                            d="M276.44482,521.98446s64.416,2.05106,53.13165,9.70415-61.28435,14.6531-62.28435,4.6531S276.44482,521.98446,276.44482,521.98446Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#9f616a" />
+                                        <path
+                                            d="M283.75208,529.00168c.21,3.84-10.11987,12.49-13.46,18.34-1.85,3.24-16.16992-1.03-33.88-8.94a347.39653,347.39653,0,0,1-39.47-20.86c.37-12.73,3.98-26.38,7.35-31.2,6.07007-8.68.1-86.61,2.34009-112.31v-.01a11.08754,11.08754,0,0,1,1.65991-.68h12c41,19-6,101-6,101s62,51,68,53A1.79787,1.79787,0,0,1,283.75208,529.00168Z"
+                                            transform="translate(-100.85889 -63.61338)" opacity="0.1" />
+                                        <path
+                                            d="M220.29212,367.34171h-12s-11,3-20,23-42,82-13,106,91,52,95,45,18-18,12-20-68-53-68-53S261.29212,386.34171,220.29212,367.34171Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#575a88" />
+                                        <path
+                                            d="M281.21528,272.986s1.4482-20.04751,19.31387-11.87327,16.69989-14.35666,11.301-18.33813-5.22793-4.96676-24.97392-2.30289-58.08172,7.17725-45.68608,46.8805,23.622,29.48955,23.622,29.48955-9.853-35.72772.13044-28.921l9.98341,6.80673,5.26829-1.11587Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#2f2e41" />
+                                        <path
+                                            d="M1018.39424,561.65954c0-18.04985-134.1295-32.68217-299.58656-32.68217s-299.58657,14.63232-299.58657,32.68217c0,6.99563,20.15906,13.47711,54.47029,18.79315V804.05231h16.34108V582.75813c54.95435,7.08431,137.04185,11.58358,228.7752,11.58358,92.49143,0,175.1821-4.57349,230.13695-11.75928V804.05231h16.34108v-223.814C998.76379,574.96269,1018.39424,568.56166,1018.39424,561.65954Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#3f3d56" />
+                                        <ellipse cx="655.48109" cy="483.72833" rx="61" ry="15" fill="#f2f2f2" />
+                                        <ellipse cx="655.48109" cy="483.72833" rx="50" ry="12.29508" fill="#d0cde1" />
+                                        <ellipse cx="428.48109" cy="495.72833" rx="61" ry="15" fill="#f2f2f2" />
+                                        <ellipse cx="428.48109" cy="495.72833" rx="50" ry="12.29508" fill="#d0cde1" />
+                                        <ellipse cx="654.06147" cy="478.07756" rx="29.08039" ry="4.59164" fill="#9f616a" />
+                                        <ellipse cx="638.56469" cy="471.38142" rx="9.18328" ry="4.97428" fill="#176e38" />
+                                        <ellipse cx="635.12096" cy="471.38142" rx="9.18328" ry="4.97428" fill="#176e38" />
+                                        <ellipse cx="675.29781" cy="472.52933" rx="9.18328" ry="4.97428" fill="#176e38" />
+                                        <ellipse cx="654.25279" cy="471.38142" rx="9.18328" ry="4.97428" fill="#176e38" />
+                                        <ellipse cx="669.9409" cy="471.38142" rx="9.18328" ry="4.97428" fill="#176e38" />
+                                        <path
+                                            d="M782.66152,531.93371q-24.89544,8.44813-55.865,0v-.775A22.82,22.82,0,0,1,748.466,508.35424a143.33168,143.33168,0,0,1,14.7743.01892A20.62039,20.62039,0,0,1,782.66152,529.01Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#3f3d56" />
+                                        <path
+                                            d="M774.51333,553.0198a183.55732,183.55732,0,0,1-36.89012,0,11.78631,11.78631,0,0,1-10.63532-11.71149h58.16077A11.78632,11.78632,0,0,1,774.51333,553.0198Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#3f3d56" />
+                                        <path d="M747.07631,515.48033a10.94342,10.94342,0,0,1-8.418,0,10.94342,10.94342,0,0,1,8.418,0Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#d0cde1" />
+                                        <path d="M755.49432,518.92406a10.94342,10.94342,0,0,1-8.418,0,10.94342,10.94342,0,0,1,8.418,0Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#d0cde1" />
+                                        <path d="M756.25959,512.80187a10.94343,10.94343,0,0,1-8.418,0,10.94342,10.94342,0,0,1,8.418,0Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#d0cde1" />
+                                        <path d="M771.94769,512.80187a10.9434,10.9434,0,0,1-8.418,0,10.9434,10.9434,0,0,1,8.418,0Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#d0cde1" />
+                                        <path d="M767.73869,516.2456a10.94342,10.94342,0,0,1-8.418,0,10.94342,10.94342,0,0,1,8.418,0Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#d0cde1" />
+                                        <ellipse cx="428.06147" cy="490.07756" rx="29.08039" ry="4.59164" fill="#9f616a" />
+                                        <ellipse cx="412.56469" cy="483.38142" rx="9.18328" ry="4.97428" fill="#176e38" />
+                                        <ellipse cx="409.12096" cy="483.38142" rx="9.18328" ry="4.97428" fill="#176e38" />
+                                        <ellipse cx="449.29781" cy="484.52933" rx="9.18328" ry="4.97428" fill="#176e38" />
+                                        <ellipse cx="428.25279" cy="483.38142" rx="9.18328" ry="4.97428" fill="#176e38" />
+                                        <ellipse cx="443.9409" cy="483.38142" rx="9.18328" ry="4.97428" fill="#176e38" />
+                                        <path
+                                            d="M556.66152,543.93371q-24.89544,8.44813-55.865,0v-.775A22.82,22.82,0,0,1,522.466,520.35424a143.33168,143.33168,0,0,1,14.7743.01892A20.62039,20.62039,0,0,1,556.66152,541.01Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#3f3d56" />
+                                        <path
+                                            d="M548.51333,565.0198a183.55732,183.55732,0,0,1-36.89012,0,11.78631,11.78631,0,0,1-10.63532-11.71149h58.16077A11.78632,11.78632,0,0,1,548.51333,565.0198Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#3f3d56" />
+                                        <path d="M521.07631,527.48033a10.94342,10.94342,0,0,1-8.418,0,10.94342,10.94342,0,0,1,8.418,0Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#d0cde1" />
+                                        <path d="M529.49432,530.92406a10.94342,10.94342,0,0,1-8.418,0,10.94343,10.94343,0,0,1,8.418,0Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#d0cde1" />
+                                        <path d="M530.25959,524.80187a10.94343,10.94343,0,0,1-8.418,0,10.94343,10.94343,0,0,1,8.418,0Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#d0cde1" />
+                                        <path d="M545.94769,524.80187a10.9434,10.9434,0,0,1-8.418,0,10.9434,10.9434,0,0,1,8.418,0Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#d0cde1" />
+                                        <path d="M541.73869,528.2456a10.94342,10.94342,0,0,1-8.418,0,10.94343,10.94343,0,0,1,8.418,0Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#d0cde1" />
+                                        <path
+                                            d="M808.817,543.27735l.14051,3.09747.17923,4.01748s-18.45167,1.04279-22.16874,4.9706a2.26385,2.26385,0,0,0-.23714.27264L779.34,554.0177l-.01832-3.64094s.10193-.05675.30015-.16369c.04532-.02342.10195-.05349.15861-.08355A67.26989,67.26989,0,0,1,808.817,543.27735Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#176e38" />
+                                        <path
+                                            d="M808.817,543.27735l.14051,3.09747c-8.18223.253-23.66719,5.13043-23.66719,5.13043l-5.66853-1.29218A67.0834,67.0834,0,0,1,808.817,543.27735Z"
+                                            transform="translate(-100.85889 -63.61338)" opacity="0.1" />
+                                        <path
+                                            d="M779.78042,550.12952l5.50992,1.37573,1.67768,3.85765a2.26385,2.26385,0,0,0-.23714.27264L779.34,554.0177l-.01832-3.64094s.10193-.05675.30015-.16369C779.66713,550.18965,779.72376,550.15958,779.78042,550.12952Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#fff" opacity="0.1" />
+                                        <path
+                                            d="M585.817,556.27735l.14051,3.09747.17923,4.01748s-18.45167,1.04279-22.16874,4.9706a2.26385,2.26385,0,0,0-.23714.27264L556.34,567.0177l-.01832-3.64094s.10193-.05675.30015-.16369c.04532-.02342.10195-.05349.15861-.08355A67.26989,67.26989,0,0,1,585.817,556.27735Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#176e38" />
+                                        <path
+                                            d="M585.817,556.27735l.14051,3.09747c-8.18223.253-23.66719,5.13043-23.66719,5.13043l-5.66853-1.29218A67.0834,67.0834,0,0,1,585.817,556.27735Z"
+                                            transform="translate(-100.85889 -63.61338)" opacity="0.1" />
+                                        <path
+                                            d="M556.78042,563.12952l5.50992,1.37573,1.67768,3.85765a2.26385,2.26385,0,0,0-.23714.27264L556.34,567.0177l-.01832-3.64094s.10193-.05675.30015-.16369C556.66713,563.18965,556.72376,563.15958,556.78042,563.12952Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#fff" opacity="0.1" />
+                                        <path
+                                            d="M919.94545,450.49708a18.45726,18.45726,0,0,0-5.44763-3.76373V407.87717a1.71788,1.71788,0,0,0-1.71788-1.71788h-9.61909a1.71788,1.71788,0,0,0-1.71788,1.71788V445.988a17.4383,17.4383,0,0,0-11.9485,16.54609v83.35185a7.63819,7.63819,0,0,0,7.6382,7.63819h20.60452a7.60279,7.60279,0,0,0,7.60279-7.60278V463.51651A18.35464,18.35464,0,0,0,919.94545,450.49708Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#3f3d56" />
+                                        <rect x="788.63559" y="411.13916" width="35.8455" height="47.35147" fill="#176e38" />
+                                        <path
+                                            d="M915.27226,408.81451h-.77444v-.93734a1.71788,1.71788,0,0,0-1.71788-1.71788h-9.61909a1.71788,1.71788,0,0,0-1.71788,1.71788v.93734h-.77444v3.98284h.77444v20.3567h13.05485v-20.3567h.77444Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#176e38" />
+                                        <path
+                                            d="M632.93406,484.22331c-.94871-2.02464-1.69746-3.45672-1.95955-3.94957-16.09007,3.97066-26.82534.61532-28.51827.02189-.8278,1.56345-5.99633,11.557-8.08531,21.13828-1.88708,8.64229-.79179,14.436,3.25557,17.2203l.11993.08543.02632.01758c4.46767,2.94386,8.72955,5.5511,12.666,7.74853q.79567.44281,1.50019.82295l.05026.02729.03538.04487a23.96531,23.96531,0,0,1,1.50688,2.12608A8.36148,8.36148,0,0,1,615.06,533.66v42.924l-.27115.00572c-10.26339.20924-16.61609,1.9492-16.61609,3.441,0,1.63668,7.61765,3.4605,18.54836,3.4605s18.54824-1.82382,18.54824-3.4605c0-1.46966-6.24516-3.19991-16.33436-3.43294l-.27223-.00647.25368-39.70518a17.51045,17.51045,0,0,1,1.82635-7.74692c.20374-.40473.42269-.79836.6507-1.16928.18314-.29844.37718-.58966.57661-.86459l.03656-.05053.05479-.03q.75813-.414,1.61-.89726l.06665-.03624c3.72562-2.10414,7.73986-4.57138,11.93249-7.3349,3.7433-2.46778,5.04665-7.45549,3.87381-14.8242C638.42692,496.90632,635.33281,489.33646,632.93406,484.22331Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#d0cde1" />
+                                        <path
+                                            d="M633.89551,517.85664c-4.39567,2.89726-8.02471,5.0702-10.8,6.63581H623.093a63.20229,63.20229,0,0,0-12.14161.341c-2.845-1.588-6.68312-3.86549-11.40485-6.97681-.0448-.02987-.0896-.05974-.1344-.0921v-.00249c-4.331-2.97941-4.438-9.28916-3.0292-15.74079,3.58425-.39825,9.29913-.224,16.97786,2.51893,9.09253,3.24821,18.61067,1.41129,24.12642-.25887C638.39324,509.97378,637.84066,515.25557,633.89551,517.85664Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#176e38" />
+                                        <circle cx="506.90154" cy="434.82862" r="1.24453" fill="#176e38" />
+                                        <circle cx="503.41686" cy="446.27828" r="1.24453" fill="#fff" />
+                                        <circle cx="509.8884" cy="437.81549" r="0.74672" fill="#176e38" />
+                                        <circle cx="512.87527" cy="452.00311" r="0.74672" fill="#fff" />
+                                        <circle cx="507.64825" cy="452.74983" r="0.74672" fill="#fff" />
+                                        <circle cx="522.83149" cy="427.85927" r="0.74672" fill="#176e38" />
+                                        <path
+                                            d="M691.31249,443.75759c-.94871-2.02465-1.69746-3.45673-1.95955-3.94958-16.09007,3.97066-26.82534.61532-28.51827.02189-.8278,1.56345-5.99633,11.557-8.08531,21.13828-1.88708,8.6423-.79179,14.436,3.25556,17.22031l.11994.08542.02632.01758c4.46767,2.94386,8.72955,5.5511,12.666,7.74853q.79568.44281,1.50019.82295l.05026.02729.03538.04487a23.96539,23.96539,0,0,1,1.50688,2.12609,8.36142,8.36142,0,0,1,1.52855,4.13309v42.924l-.27115.00571c-10.26339.20925-16.61609,1.9492-16.61609,3.441,0,1.63669,7.61765,3.4605,18.54836,3.4605s18.54824-1.82381,18.54824-3.4605c0-1.46966-6.24516-3.19991-16.33436-3.43294l-.27224-.00647.25369-39.70518a17.51031,17.51031,0,0,1,1.82635-7.74692c.20374-.40473.42269-.79836.6507-1.16928.18314-.29844.37718-.58966.57661-.86458l.03656-.05054.05479-.03q.75813-.414,1.61-.89727l.06665-.03624c3.72562-2.10414,7.73985-4.57138,11.93249-7.3349,3.7433-2.46778,5.04665-7.45548,3.87381-14.8242C696.80535,456.4406,693.71124,448.87073,691.31249,443.75759Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#d0cde1" />
+                                        <path
+                                            d="M692.27394,477.39091c-4.39567,2.89726-8.02471,5.0702-10.8,6.63581h-.00249a63.20229,63.20229,0,0,0-12.14161.341c-2.845-1.588-6.68312-3.86549-11.40485-6.97681-.0448-.02987-.0896-.05974-.13441-.0921v-.00249c-4.331-2.9794-4.438-9.28916-3.02919-15.74078,3.58425-.39826,9.29913-.224,16.97786,2.51892,9.09253,3.24821,18.61067,1.41129,24.12642-.25887C696.77167,469.50806,696.21909,474.78984,692.27394,477.39091Z"
+                                            transform="translate(-100.85889 -63.61338)" fill="#176e38" />
+                                        <circle cx="565.27997" cy="394.3629" r="1.24453" fill="#176e38" />
+                                        <circle cx="561.79529" cy="405.81255" r="1.24453" fill="#fff" />
+                                        <circle cx="568.26683" cy="397.34976" r="0.74672" fill="#176e38" />
+                                        <circle cx="571.2537" cy="411.53738" r="0.74672" fill="#fff" />
+                                        <circle cx="566.02668" cy="412.2841" r="0.74672" fill="#fff" />
+                                        <circle cx="581.20992" cy="387.39354" r="0.74672" fill="#176e38" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-6 d-flex justify-content-center align-items-center flex-column">
+                            <div class="row mb-3 w-100">
+                                <div class="col-md-12">
+                                    <div class="form-group p-0">
+                                        <label for="name">Holiday | Name</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_name"><i
+                                                    class="fas fa-mug-hot"></i></span>
+                                            <input type="text" class="form-control" placeholder="Type a name"
+                                                aria-label="name" aria-describedby="pre_name" id="name">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3 w-100">
+                                <div class="col-md-12">
+                                    <div class="form-group p-0">
+                                        <label for="holiday_from">Holiday | From</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_holiday_from"><i
+                                                    class="fas fa-mug-hot"></i></span>
+                                            <input type="date" class="form-control" placeholder="Type a Date"
+                                                aria-label="holiday_from" aria-describedby="pre_holiday_from" id="holiday_from">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-5 w-100">
+                                <div class="col-md-12">
+                                    <div class="form-group p-0">
+                                        <label for="holiday_to">Holiday | To</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_holiday_to"><i
+                                                    class="fas fa-mug-hot"></i></span>
+                                            <input type="date" class="form-control" placeholder="Type a Date"
+                                                aria-label="holiday_to" aria-describedby="pre_holiday_to" id="holiday_to">
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row w-100">
+                                <div class="col-md-12 d-flex justify-content-end align-items-center">
+                                    <button class="btn btn-danger btn-border me-4 px-4" id="resetHoliday">Reset <i
+                                            class="fas fa-rotate ms-2"></i></button>
+                                    <button class="btn btn-success-dark px-4" id="submitHoliday">Submit <i
+                                            class="fas fa-user-plus ms-2"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="line-edit" role="tabpanel" aria-labelledby="line-edit-tab">
+                    <div class="row">
+                        <div class="col-12 col-md-8 d-flex justify-content-center align-items-center flex-column">
+                            <div class="row mt-2 mb-3 w-100">
+                                <div class="col-md-12">
+                                    <div class="form-group p-0">
+                                        <label for="holidays_edit_list">Holidays List</label>
+                                        <div class="input-group">
+                                            <!-- <span class="input-group-text" id="pre_product_list"><i
+                                                    class="fas fa-droplet"></i></span> -->
+                                            <select class="selectpicker show-tick form-control" name="holidays_edit_list"
+                                                data-size="8" id="holidays_edit_list" aria-label="holidays_edit_list"
+                                                data-live-search="true" data-container=".page-category"
+                                                aria-describedby="pre_holidays_edit_list" data-style="btn-success-dark">
+                                                <option value="" selected disabled>Choose holiday to edit...</option>
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3 w-100">
+                                <div class="col-md-12">
+                                    <div class="form-group p-0">
+                                        <label for="e_name">Holiday | Name</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_e_name"><i
+                                                    class="fas fa-mug-hot"></i></span>
+                                            <input type="text" class="form-control" placeholder="Type a name"
+                                                aria-label="e_name" aria-describedby="pre_e_name" id="e_name"
+                                                disabled>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-3 w-100">
+                                <div class="col-md-12">
+                                    <div class="form-group p-0">
+                                        <label for="e_holiday_from">Holiday | From</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_e_holiday_from"><i
+                                                    class="fas fa-mug-hot"></i></span>
+                                            <input type="date" class="form-control" placeholder="Type a Date"
+                                                aria-label="e_holiday_from" aria-describedby="pre_e_holiday_from" id="e_holiday_from"
+                                                disabled>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mb-5 w-100">
+                                <div class="col-md-12">
+                                    <div class="form-group p-0">
+                                        <label for="e_holiday_to">Holiday | To</label>
+                                        <div class="input-group">
+                                            <span class="input-group-text" id="pre_e_holiday_to"><i
+                                                    class="fas fa-mug-hot"></i></span>
+                                            <input type="date" class="form-control" placeholder="Type a Date"
+                                                aria-label="e_holiday_to" aria-describedby="pre_e_holiday_to" id="e_holiday_to"
+                                                disabled>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row mt-2 w-100">
+                                <div class="col-md-12 d-flex justify-content-end align-items-center">
+                                    <button class="btn btn-danger btn-border me-4 px-4" id="resetEditHoliday">Reset <i
+                                            class="fas fa-rotate ms-2"></i></button>
+                                    <button class="btn btn-success-dark px-4" id="submitEditHoliday">Submit <i
+                                            class="fas fa-user-plus ms-2"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-12 col-md-4 d-flex justify-content-between align-items-center flex-column">
+                            <div class="row w-100">
+                                <div class="col-12 col-md-12 d-flex justify-content-center align-items-center">
+                                    <svg xmlns="http://www.w3.org/2000/svg"
+                                        viewBox="0 0 538.0218 520.24984" xmlns:xlink="http://www.w3.org/1999/xlink"
+                                        role="img" artist="Katerina Limpitsouni" source="https://undraw.co/">
+                                        <path
+                                            d="M821.82762,687.5884a2.80741,2.80741,0,0,1-2.03464-4.86593l.19237-.76476q-.038-.09189-.07644-.18358a7.53909,7.53909,0,0,0-13.90673.05167c-2.27452,5.4781-5.17038,10.96553-5.88341,16.75771a22.30362,22.30362,0,0,0,.39153,7.67061,89.41943,89.41943,0,0,1-8.13413-37.13874,86.307,86.307,0,0,1,.53535-9.6283q.44349-3.93128,1.23055-7.80653a90.45559,90.45559,0,0,1,17.93812-38.3373A24.07278,24.07278,0,0,0,822.092,602.9559a18.3625,18.3625,0,0,0,1.67-5.01791c-.48738.06393-1.83778-7.35909-1.47017-7.81452-.67924-1.03071-1.895-1.54307-2.63681-2.54885-3.68943-5.0021-8.77253-4.12872-11.42612,2.66876-5.6687,2.861-5.72357,7.60577-2.24528,12.16916,2.2129,2.90325,2.51695,6.83168,4.45862,9.93984-.19981.25572-.40756.50344-.6073.75916a91.04046,91.04046,0,0,0-9.50223,15.05378,37.84589,37.84589,0,0,0-2.25945-17.5787c-2.16269-5.21725-6.21632-9.61123-9.786-14.12153-4.2878-5.41757-13.08033-3.05324-13.83575,3.81439q-.011.09973-.02142.19941.79533.44867,1.55706.95247a3.808,3.808,0,0,1-1.53532,6.92992l-.07765.012a37.88961,37.88961,0,0,0,.99876,5.66515c-4.57949,17.71009,5.30731,24.16047,19.42432,24.45023.31163.15979.61531.31958.92694.47145a92.92537,92.92537,0,0,0-5.00193,23.5393,88.13663,88.13663,0,0,0,.06393,14.23066l-.024-.16777a23.28922,23.28922,0,0,0-7.95036-13.44764c-6.11822-5.02589-14.76211-6.87666-21.36259-10.9165a4.37072,4.37072,0,0,0-6.69422,4.252q.01327.0882.027.17642a25.5799,25.5799,0,0,1,2.86849,1.38225q.79532.44877,1.55706.95247a3.8081,3.8081,0,0,1-1.53533,6.93l-.07772.01193c-.05591.008-.10387.016-.15972.024a37.92271,37.92271,0,0,0,6.97545,10.92264c2.86344,15.46022,15.162,16.927,28.31753,12.42488h.008a92.89716,92.89716,0,0,0,6.24043,18.21781H821.269c.08-.24769.15184-.50341.22379-.75113a25.329,25.329,0,0,1-6.16856-.36745c1.654-2.02957,3.308-4.07513,4.962-6.10463a1.384,1.384,0,0,0,.10388-.11987c.839-1.03867,1.68595-2.06945,2.52491-3.10816l.00045-.00126a37.10118,37.10118,0,0,0-1.08711-9.45127Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#f2f2f2" />
+                                        <path
+                                            d="M784.68188,489.35329c5.90814-21.45223,16.9292-39.72273,34.72329-53.77843a4.89248,4.89248,0,0,1,6.75634-1.45469l40.61465,26.2238a4.89245,4.89245,0,0,1,1.45468,6.75632l-34.72329,53.77843a4.89246,4.89246,0,0,1-6.75632,1.45471l-40.61465-26.22379A4.89247,4.89247,0,0,1,784.68188,489.35329Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#f2f2f2" />
+                                        <path
+                                            d="M798.28516,475.12149c1.52248-11.3345,10.89894-22.92117,22.32328-34.57366a4.58185,4.58185,0,0,1,6.32752-1.36236l34.90487,22.53714a4.58206,4.58206,0,0,1,1.36257,6.32764l-30.899,47.85549a4.58205,4.58205,0,0,1-6.32771,1.36224l-21.62285-13.96129A20.40975,20.40975,0,0,1,798.28516,475.12149Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#fff" />
+                                        <path
+                                            d="M801.39977,521.3357c-5.15377-21.64585-4.29431-42.9657,4.53083-63.85372a4.89248,4.89248,0,0,1,5.22058-4.52878l48.22374,3.42179a4.89246,4.89246,0,0,1,4.52876,5.22056l-4.53084,63.85372a4.89247,4.89247,0,0,1-5.22054,4.5288l-48.22374-3.42179A4.89248,4.89248,0,0,1,801.39977,521.3357Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#f2f2f2" />
+                                        <path
+                                            d="M806.46733,502.31169c-4.12451-10.66664-1.48736-25.33683,2.91283-41.051a4.58187,4.58187,0,0,1,4.88923-4.24135l41.44424,2.94074a4.58205,4.58205,0,0,1,4.24158,4.88924l-4.03183,56.82112a4.582,4.582,0,0,1-4.88945,4.24133l-25.67385-1.82172A20.40974,20.40974,0,0,1,806.46733,502.31169Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#fff" />
+                                        <path
+                                            d="M805.558,387.709l-20.65947-76.46688A12.785,12.785,0,0,0,769.3901,302.229l0,0a12.785,12.785,0,0,0-9.02253,16.21244l23.89523,78.77245,12.50192,48.47714a11.15676,11.15676,0,1,0,14.30444.63831Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#ffb6b6" />
+                                        <path
+                                            d="M656.56436,400.93746l21.18655-76.32252a12.785,12.785,0,0,0-8.75169-15.65748l0,0a12.785,12.785,0,0,0-16.02429,9.35261l-19.57713,79.95509L619.454,446.34739a11.15677,11.15677,0,1,0,11.983,7.83792Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#ffb6b6" />
+                                        <polygon
+                                            points="446.816 504.239 433.315 504.238 426.893 452.165 446.818 452.166 446.816 504.239"
+                                            fill="#ffb6b6" />
+                                        <path
+                                            d="M778.28,708.19791l-41.5155-.00158v-.525a16.15988,16.15988,0,0,1,16.159-16.15874h.001l7.58332-5.75307,14.14881,5.754,3.62405.00009Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#2f2e41" />
+                                        <polygon
+                                            points="351.81 504.375 338.519 502.004 341.337 449.611 360.953 453.11 351.81 504.375"
+                                            fill="#ffb6b6" />
+                                        <path
+                                            d="M680.79465,708.19791,639.924,700.90914l.09215-.51682a16.15988,16.15988,0,0,1,18.74445-13.07148l.001.00018,8.47541-4.33265,12.91914,8.14819,3.56777.63621Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#2f2e41" />
+                                        <path
+                                            d="M684.1149,454.68878S671.533,472.51,672.04585,478.49051s4.95628,1.20962.51287,5.98048-7.03249,1.57014-4.84927,7.46428,3.07191,2.07745,2.18322,5.89414.88869,149.80512.88869,149.80512h23.13691s13.04781-84.65063,11.39607-88.60269-1.61387-2.23155.14456-6.43141,3.41329-9.19612,3.41329-9.19612l18.288-51.46886,14.107,72.46739L757.87262,650.515h22.17212s3.79668-126.62986,5.47535-128.20763-.32961-5.12377-2.43586-7.16746-1.6864-4.11877-1.00764-8.32918,3.54219-6.55872,3.4435-9.20125,6.12208-44.62614-3.65343-51.30535S684.1149,454.68878,684.1149,454.68878Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#2f2e41" />
+                                        <path
+                                            d="M761.47653,277.1745l-25.88066-6.70645L723.515,253.80572l-28.6905,3.527-6.10734,22.72759L668.29182,291.9164c36.61419.21884,16.89656,106.2934,22.27807,113.13715,4.37946,5.56948-21.85839,18.81883-13.63532,27.27064s5.18276,5.06989,3.27462,14.27147-15.81778,18.93956,0,18.84293,111.265-1.46016,108.538-12.36842-2.68412-8.13825-6.79619-14.97738-6.87956-3.01732-5.49582-13.10942-3.1106-17.89788.02026-22.3639c4.80557-6.85486-.03728-56.33733-4.56872-55.01654Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#176e38" />
+                                        <path
+                                            d="M754.08714,277.52823s18.9315-8.04275,25.74916,6.9561c2.17752,4.79055,4.011,16.82332,5.77769,14.155s.06211,3.18135,1.15575,3.18859c.97613.00645,2.47689-1.57243,1.34256,3.86689a10.77325,10.77325,0,0,0,3.14761,9.9166l-32.90372,19.70629Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#176e38" />
+                                        <path
+                                            d="M682.95747,291.16355s-18.93151-8.04275-25.74917,6.95611c-1.9174,4.21827-1.44033,13.5912-5.17412,12.53891s-1.08315,2.9125-1.57576,4.28986c-.54906,1.53518,1.848,5.87959-1.51854,4.35932s-3.15519,9.939-3.15519,9.939L678.68842,348.953Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#176e38" />
+                                        <path
+                                            d="M691.93342,268.70032l-5.45413,9.54473s-14.99885,8.18119-14.99885,9.54472,2.72706,12.49726,0,21.24749,5.20554,25.20618,6.81766,38.74793c6.81766,57.26836-13.4564,78.07668-17.72592,114.53672l43.268,12.63683s7.1827-95.8123,7.1827-117.62882S691.93342,268.70032,691.93342,268.70032Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#2f2e41" />
+                                        <path
+                                            d="M731.47586,264.60972l11.14636,6.33981s14.58658,3.21609,14.76075,4.56845.226,15.72546,4.04844,24.05567,2.76922,12.7597,13.06359,37.38552c5.25977,12.58224,17.33492,113.25015,17.33492,113.25015L750.5305,468.26941s-19.36232-94.11-22.149-115.74779S731.47586,264.60972,731.47586,264.60972Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#2f2e41" />
+                                        <circle cx="372.61606" cy="33.54069" r="28.19388" fill="#ffb6b6" />
+                                        <path
+                                            d="M722.15989,245.32132c-6.6646-5.20939,2.44572-28.12577-8.56-23.23433,0,0-13.45145-8.56-16.154-2.93489-3.1293,6.51338-14.25851,3.55856-21.09433,1.25958a16.60841,16.60841,0,0,0,1.13726-3.90093,31.22909,31.22909,0,0,1-3.9987,2.67807,8.11676,8.11676,0,0,1-2.44572-2.00551,4.96705,4.96705,0,0,1-.62367-5.63736c1.13725-1.74868,3.48512-2.28674,4.86695-3.8398a1.672,1.672,0,0,0,.2295-1.5362,4.39444,4.39444,0,0,1,3.93738-5.50333,1.58022,1.58022,0,0,0,.749-.16313,17.13328,17.13328,0,0,0,3.19165-2.51909c-1.60195.07337.357-9.73249,16.23961-7.87522,3.9987-.14673,6.08693,4.26336,10.0245,4.9604,9.54473-5.45413,18.06454,2.41348,22.21006,9.934C736.01491,212.52422,740.50278,236.7613,722.15989,245.32132Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#2f2e41" />
+                                        <path
+                                            d="M601.85909,204.87508h-252.73a18.15513,18.15513,0,0,0-18.14,18.13V450.73513a18.16363,18.16363,0,0,0,18.14,18.14h252.73a18.15509,18.15509,0,0,0,18.13-18.13995V223.00508A18.14658,18.14658,0,0,0,601.85909,204.87508Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#fff" />
+                                        <path d="M486.3832,257.1428h-27a5,5,0,1,1,0-10h27a5,5,0,0,1,0,10Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#176e38" />
+                                        <path d="M844.3832,486.87508h-27a5,5,0,0,1,0-10h27a5,5,0,0,1,0,10Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#176e38" />
+                                        <path d="M556.3832,361.87508h-167a5,5,0,0,1,0-10h167a5,5,0,0,1,0,10Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#e6e6e6" />
+                                        <path d="M556.3832,394.87508h-167a5,5,0,0,1,0-10h167a5,5,0,0,1,0,10Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#e6e6e6" />
+                                        <path d="M556.3832,427.87508h-167a5,5,0,0,1,0-10h167a5,5,0,0,1,0,10Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#e6e6e6" />
+                                        <path
+                                            d="M522.24911,272.145h-98.73a18.15514,18.15514,0,0,0-18.14,18.13v29.73a18.16365,18.16365,0,0,0,18.14,18.14h98.73a18.15509,18.15509,0,0,0,18.13-18.14v-29.73A18.14657,18.14657,0,0,0,522.24911,272.145Zm16.13,47.86a16.14,16.14,0,0,1-16.13995,16.14H451.36633a43.98722,43.98722,0,0,1-43.98722-43.98722V290.275a16.15571,16.15571,0,0,1,16.14-16.13h98.73a16.14718,16.14718,0,0,1,16.13,16.13Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#e6e6e6" />
+                                        <circle cx="143" cy="109" r="17" fill="#e6e6e6" />
+                                        <polygon
+                                            points="182.11 148.27 106 148 130 142 132.99 132.13 156 132 162.89 141.76 180.29 146.27 181.87 146.68 182.11 148.27"
+                                            fill="#e6e6e6" />
+                                        <path
+                                            d="M464.32753,309.72917c3.648-2.8515-1.33872-15.39537,4.68555-12.71791,0,0,7.363-4.68555,8.84232-1.60649,1.7129,3.56527,7.80476,1.94787,11.54653.68946a9.09074,9.09074,0,0,1-.62251-2.13527,17.09573,17.09573,0,0,0,2.18879,1.46591,4.44311,4.44311,0,0,0,1.33873-1.09777,2.71885,2.71885,0,0,0,.34138-3.08576c-.6225-.95719-1.90767-1.25171-2.66405-2.10181a.91524.91524,0,0,1-.12562-.84088,2.40541,2.40541,0,0,0-2.15523-3.01239.86493.86493,0,0,1-.41-.0893,9.37792,9.37792,0,0,1-1.747-1.37889c.87687.04017-.19541-5.32733-8.88917-4.3107-2.1888-.08032-3.33184,2.33366-5.48718,2.7152-5.22455-2.98546-9.8881,1.32108-12.15725,5.43765S454.28707,305.04362,464.32753,309.72917Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#e6e6e6" />
+                                        <path
+                                            d="M601.85909,204.87508h-252.73a18.15513,18.15513,0,0,0-18.14,18.13V450.73513a18.16363,18.16363,0,0,0,18.14,18.14h252.73a18.15509,18.15509,0,0,0,18.13-18.13995V223.00508A18.14658,18.14658,0,0,0,601.85909,204.87508Zm16.13,245.86005a16.14,16.14,0,0,1-16.14,16.14H463.18989A130.20079,130.20079,0,0,1,332.9891,336.67429V223.00508a16.15571,16.15571,0,0,1,16.14-16.13h252.73a16.14719,16.14719,0,0,1,16.13,16.13Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#e6e6e6" />
+                                        <path
+                                            d="M865.89621,709.81761l-315.3575.30731a1.19069,1.19069,0,0,1,0-2.38135l315.3575-.30731a1.19069,1.19069,0,0,1,0,2.38135Z"
+                                            transform="translate(-330.9891 -189.87508)" fill="#cacaca" />
+                                    </svg>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="tab-pane fade" id="line-delete" role="tabpanel" aria-labelledby="line-delete-tab">
+                    <div class="row">
+                        <div class="col-12 col-md-6">
+                            <svg xmlns="http://www.w3.org/2000/svg" data-name="Layer 1"
+                                style="width: 100%;height: 100%;" viewBox="0 0 920.30414 515.08657"
+                                xmlns:xlink="http://www.w3.org/1999/xlink">
+                                <path id="a935b196-91fc-4d65-bd04-49275a33d175-338" data-name="Path 1"
+                                    d="M333.52692,705.58229h-140.6s-2.85-41.8,14.012-42.275,14.962,18.525,36.1-7.6,46.787-24.7,50.112-9.262-6.412,27.787,11.4,23.987S348.01392,676.60726,333.52692,705.58229Z"
+                                    transform="translate(-139.84793 -192.45672)" fill="#e6e6e6" />
+                                <path id="af9a6d89-7824-4af5-a475-6980c18ad0f3-339" data-name="Path 2"
+                                    d="M260.85394,705.5923l-.475-.019c1.107-27.52,6.87-45.2,11.511-55.19,5.038-10.844,9.893-15.234,9.942-15.277l.316.355c-.048.043-4.846,4.389-9.844,15.16C267.68893,660.56526,261.95694,678.1753,260.85394,705.5923Z"
+                                    transform="translate(-139.84793 -192.45672)" fill="#fff" />
+                                <path id="ae138407-70d7-43ff-b006-9d3240c337f6-340" data-name="Path 3"
+                                    d="M311.73993,705.6483l-.456-.133a73.682,73.682,0,0,1,18.551-30.863l.319.352A73.183,73.183,0,0,0,311.73993,705.6483Z"
+                                    transform="translate(-139.84793 -192.45672)" fill="#fff" />
+                                <path id="a7d931fe-d47e-4aa5-ae01-a0d26a3448cc-341" data-name="Path 4"
+                                    d="M215.07292,705.61531l-.471-.065a51.73206,51.73206,0,0,0-4.653-30.238,41.63309,41.63309,0,0,0-7.34-10.71606l.329-.343a42.15523,42.15523,0,0,1,7.441,10.848A52.20594,52.20594,0,0,1,215.07292,705.61531Z"
+                                    transform="translate(-139.84793 -192.45672)" fill="#fff" />
+                                <path id="b274f1e0-b558-44b1-a0b2-dcd77bbddb14-342" data-name="Path 5"
+                                    d="M352.60792,706.21727h-174.845l-.04-.592c-.1-1.473-2.331-36.228,8.93-48.629a12.33392,12.33392,0,0,1,9.013-4.325c7.34-.209,11.953,2.541,15.674,4.747,7.013,4.16,11.645,6.909,28.49-13.91,18.247-22.553,37.936-27.406,49.254-24.708,7.313,1.744,12.353,6.671,13.828,13.52,1.4,6.485.952,12.578.594,17.475-.383,5.239-.685,9.376,1.467,11.252,1.8,1.565,5.381,1.707,11.281.448,12-2.56,28.748-.37,37.153,10.491,4.522,5.843,8.085,16.463-.623,33.88Zm-173.652-1.271h172.865c6.489-13.165,6.692-24.287.581-32.182-7.711-9.963-23.888-12.585-35.883-10.026-6.411,1.368-10.23,1.142-12.381-.732-2.631-2.292-2.308-6.71-1.9-12.3.352-4.815.789-10.808-.569-17.115-1.368-6.351-6.063-10.926-12.881-12.551-10.957-2.614-30.1,2.177-47.971,24.27-17.534,21.672-22.817,18.54-30.126,14.2-3.767-2.234-8.043-4.767-14.99-4.57a11.10885,11.10885,0,0,0-8.108,3.909c-10.118,11.146-8.884,42.398-8.636,47.097Z"
+                                    transform="translate(-139.84793 -192.45672)" fill="#2f2e41" />
+                                <path id="bca7d782-7e31-494e-97b0-f49b8df7894d-343" data-name="Path 8"
+                                    d="M923.90791,706.92328h-172.216l-.033-.965-8.223-235.18h188.727Zm-170.284-2h168.352l8.117-232.145h-184.587Z"
+                                    transform="translate(-139.84793 -192.45672)" fill="#3f3d56" />
+                                <g id="e7d5632f-8461-4dcf-9cd9-df8e3f64d5e2" data-name="Group 1">
+                                    <rect id="ad932c98-7027-4b28-8e73-a76d8a4136e0" data-name="Rectangle 17"
+                                        x="639.82597" y="321.89657" width="13.099" height="162.097" fill="#3f3d56" />
+                                    <rect id="ae1e5d8b-7977-4a56-a24c-fbb057f76b38" data-name="Rectangle 18"
+                                        x="691.40202" y="321.89657" width="13.099" height="162.097" fill="#3f3d56" />
+                                    <rect id="bffa0855-fc38-45cc-9e39-6daa1d3e4103" data-name="Rectangle 19"
+                                        x="742.97801" y="321.89657" width="13.099" height="162.097" fill="#3f3d56" />
+                                </g>
+                                <path
+                                    d="M1041.59738,539.83884l-.8457-.53418L826.83762,404.12156l18.55566-29.36182.84571.53418,213.91308,135.18262Zm-212-136.33935,211.377,133.57959,16.418-25.97949-211.376-133.58106Z"
+                                    transform="translate(-139.84793 -192.45672)" fill="#3f3d56" />
+                                <path id="b31113e7-cae2-4653-b248-af5e4acb0a6c-344" data-name="Path 10"
+                                    d="M989.9499,393.22629a38.459,38.459,0,0,0-58.62,38.07l10.2,6.446a30.344,30.344,0,1,1,28.98,18.321l10.2,6.446a38.459,38.459,0,0,0,9.249-69.283Z"
+                                    transform="translate(-139.84793 -192.45672)" fill="#3f3d56" />
+                                <rect id="bbfb7505-c422-4cd7-b125-b9dee40ff3b1" data-name="Rectangle 21" y="513.08657"
+                                    width="909" height="2" fill="#3f3d56" />
+                                <g id="b91459ce-423d-4e92-a857-d0ba85dc07c7" data-name="Group 6">
+                                    <path id="bc369f15-2cd9-428d-9eec-3a8fd8cc1bba-345" data-name="Path 111"
+                                        d="M536.88489,691.89628h-14.564l-6.932-56.174h21.5Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#feb8b8" />
+                                    <path id="fafca8b8-1a63-4513-a3fa-e64917847011-346" data-name="Path 112"
+                                        d="M494.23393,705.41828h45.771v-17.684h-28.332a17.439,17.439,0,0,0-17.439,17.439h0Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#2f2e41" />
+                                    <path id="a38ea43e-f1b1-406e-84c8-61e7480f01b4-347" data-name="Path 113"
+                                        d="M531.766,604.85129l10.046,10.545,45.452-33.727-14.826-15.563Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#feb8b8" />
+                                    <path id="b5ba90e2-8a51-4a77-95c4-5b486c8770ec-348" data-name="Path 114"
+                                        d="M552.16123,620.2275l-19.54908-20.51237-12.80321,12.202,31.582,33.1382.17738-.169a17.4414,17.4414,0,0,0,.59292-24.65874Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#2f2e41" />
+                                    <path id="b1536285-e66e-494f-8c4f-a2304265e4c3-349" data-name="Path 115"
+                                        d="M430.39593,450.95329a11.94591,11.94591,0,0,1,5.715-17.4l57.179-145.727,22.288,13.345-63.518,139.8a12.01,12.01,0,0,1-21.664,9.982Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#feb8b8" />
+                                    <path id="acd6249e-4699-4411-813c-091b3a750afe-350" data-name="Path 116"
+                                        d="M647.42792,461.3983a11.94507,11.94507,0,0,1-10.727-14.85l-84.354-131.869,23.891-10.2,75.836,133.523a12.01,12.01,0,0,1-4.646,23.4Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#feb8b8" />
+                                    <path id="ece4d731-f277-435f-bbc1-e3b70679d22f-351" data-name="Path 117"
+                                        d="M493.8529,436.36129l14.931,221.913,35.682-3.148,7.34595-163.722,19.94,70.314,43.028,3.148-17.031-139Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#2f2e41" />
+                                    <path id="b91f5bf0-a8c5-41a2-a26e-8e2fd84207c6-352" data-name="Path 118"
+                                        d="M578.04889,551.2243l-6.3,10.495-44.073,30.434,31.484,16.792s60.869-33.583,55.622-44.078Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#2f2e41" />
+                                    <path id="b0b7866d-f3ba-460a-97cc-8103175b89de-353" data-name="Path 119"
+                                        d="M462.60693,346.57728l12.421-35a62.4941,62.4941,0,0,1,32.332-35.668h0a89.42706,89.42706,0,0,1,52.484-2.873l4.52,1.122a87.36364,87.36364,0,0,1,33.128,16c7.654,6.034,14.54,13.674,15.153,21.892a.24435.24435,0,0,0,.015.051c2.12,9.292,3.169,57.567,3.169,57.567h-18.7l2.958,65.067-.239-.471s-107.856,20.411-107.856,9.916v-67.168l-2.211-24.32Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#ccc" />
+                                    <circle id="bd3b9138-8795-4826-98b2-48d72249760b" data-name="Ellipse 12"
+                                        cx="423.432" cy="41.59257" r="29.889" fill="#feb8b8" />
+                                    <path id="e83e2647-99b5-4c80-ac3e-9e5d1f9bc81d-354" data-name="Path 120"
+                                        d="M567.757,220.64529l23.208.93c2.92-.009,6.108-.112,8.332-2,3.35-2.849,2.789-8.225.995-12.241-5-11.182-16.153-15.188-28.4-14.859s-25.08,4.48-31.675,14.8-8.377,23.352-5.893,35.344a38.534,38.534,0,0,1,31.508-21.97Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#2f2e41" />
+                                </g>
+                                <g id="ff061cc6-72bd-494d-9c36-32e4a4020cd7" data-name="Group 4">
+                                    <path id="bc404282-8d4f-43f7-bc12-02f97785eba1-355" data-name="Path 81"
+                                        d="M705.57123,513.00138l-84.00157-58.87289a3.60743,3.60743,0,0,1-.882-5.01481L686.619,355.0409a3.60743,3.60743,0,0,1,5.01481-.882l84.00156,58.87289a3.60742,3.60742,0,0,1,.882,5.01481l-65.92963,94.07033A3.60742,3.60742,0,0,1,705.57123,513.00138Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#176e38" />
+                                    <path id="ae4af9f3-88ec-4cab-9b9e-a4fc234f7062-356" data-name="Path 82"
+                                        d="M724.46214,449.12032l-49.29069-34.54561a5.30063,5.30063,0,1,1,6.08441-8.6814l49.29069,34.54561a5.30063,5.30063,0,0,1-6.08441,8.6814Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#fff" />
+                                    <path id="fe48f3fd-992f-41c2-af3b-c30882e26a16-357" data-name="Path 83"
+                                        d="M713.14975,465.26118l-49.29069-34.54561a5.30063,5.30063,0,1,1,6.0844-8.6814l49.29069,34.54561a5.30063,5.30063,0,0,1-6.0844,8.6814Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#fff" />
+                                    <path id="e216638f-22ba-49ea-a46c-300c78c4e875-358" data-name="Path 84"
+                                        d="M701.71568,481.57565,652.425,447.03a5.30063,5.30063,0,1,1,6.0844-8.68141l49.29069,34.54561a5.30063,5.30063,0,0,1-6.0844,8.68141Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#fff" />
+                                    <path id="ee43e3d8-5f22-4b53-a964-043fec166479-359" data-name="Path 85"
+                                        d="M724.32359,417.19028l-19.09171-13.38052a5.30063,5.30063,0,1,1,6.0844-8.6814L730.408,408.50887a5.30063,5.30063,0,0,1-6.08441,8.68141Z"
+                                        transform="translate(-139.84793 -192.45672)" fill="#fff" />
+                                </g>
+                            </svg>
+                        </div>
+                        <div class="col-12 col-md-6 d-flex justify-content-center align-items-center flex-column">
+                            <div class="row mt-2 mb-5 w-100">
+                                <div class="col-md-12">
+                                    <div class="form-group p-0">
+                                        <label for="holidays_list">Holidays List</label>
+                                        <div class="input-group">
+                                            <!-- <span class="input-group-text" id="pre_product_list"><i
+                                                    class="fas fa-droplet"></i></span> -->
+                                            <!-- <select class="selectpicker form-control" name="product_list"
+                                                id="product_list" aria-label="product_list" data-live-search="true"
+                                                data-container=".page-category" aria-describedby="pre_product_list"
+                                                data-style="btn-success-dark">
+                                                <option value="" selected disabled>Choose product name...</option>
+                                            </select> -->
+
+                                            <select class="selectpicker form-control" name="holidays_list" multiple
+                                                title="Choose holiday/s to delete..." data-size="5" data-actions-box="true"
+                                                data-selected-text-format="count" id="holidays_list"
+                                                aria-label="holidays_list" data-live-search="true"
+                                                data-container=".page-category" aria-describedby="pre_holidays_list"
+                                                data-style="btn-success-dark">
+                                            </select>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="row w-100">
+                                <div class="col-md-12 d-flex justify-content-end align-items-center">
+                                    <input type="hidden" value="{{csrf_token}}" id="csrfToken">
+                                    <button class="btn btn-danger btn-border me-4 px-4" id="resetDeleteHoliday">Reset <i
+                                            class="fas fa-rotate ms-2"></i></button>
+                                    <button class="btn btn-success-dark px-4" id="submitDeleteHoliday">Submit <i
+                                            class="fas fa-trash ms-2"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript" src="{% static 'js/fleetpanal/FleetHoliday.js' %}"></script>
+{% endblock %}

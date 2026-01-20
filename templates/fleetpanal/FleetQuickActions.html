@@ -1,0 +1,70 @@
+{% load static %}
+<!-- Balance Modal -->
+<div class="modal fade" id="balaceModal" tabindex="-1" aria-labelledby="balaceModalLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header" style="border: none; color: white;background-color: #151a2b;">
+                <h1 class="modal-title fs-5" id="exampleModalLabel">Balance Details</h1>
+                <button type="button" class="btn btn-danger" data-bs-dismiss="modal" aria-label="Close" style="padding: 2px 8px;"><i class="fas fa-xmark"></i></button>
+            </div>
+            <div class="modal-body" style="background-color: #151a2b;color: white;">
+                <div class="row">
+                    <div class="col-12 col-sm-12 col-md-6 col-xl-6 d-flex justify-content-center align-items-center flex-column">
+                        <div class="row w-100">
+                            <div class="col-12 col-sm-12 col-md-12 col-xl-12">
+                                <h5 style="color: #727275">Total Balance</h5>
+                            </div>
+                        </div>
+                        <div class="row w-100 mb-4">
+                            <div class="col-12 col-sm-12 col-md-12 col-xl-12">
+                                <h1 class="fw-bold" id="total_balance"></h1>
+                            </div>
+                        </div>
+                        <div class="row w-100">
+                            <div class="col-12 col-sm-12 col-md-12 col-xl-12">
+                                <h5 style="color: #727275">Current Balance</h5>
+                            </div>
+                        </div>
+                        <div class="row w-100">
+                            <div class="col-12 col-sm-12 col-md-12 col-xl-12">
+                                <h1 class="fw-bold" id="current_balance"></h1>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-6 col-xl-6 d-flex justify-content-center align-items-center flex-column">
+                        <canvas id="balance"></canvas>
+                        <div class="current-balance" id="current_balance_tag"></div>
+                    </div>
+                </div>
+                <!-- <div class="row mt-4">
+                    <div class="col-12 col-sm-12 col-md-6 col-xl-6">
+                        <div class="row">
+                            <div class="col-12 col-sm-12 col-md-12 col-xl-12">
+                                <h5>Total Balance</h5>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 col-sm-12 col-md-12 col-xl-12">
+                                <h1 class="fw-bold" id="total_balance"></h1>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-12 col-sm-12 col-md-6 col-xl-6">
+                        <div class="row">
+                            <div class="col-12 col-sm-12 col-md-12 col-xl-12">
+                                <h5>Current Balance</h5>
+                            </div>
+                        </div>
+                        <div class="row">
+                            <div class="col-12 col-sm-12 col-md-12 col-xl-12">
+                                <h1 class="fw-bold" id="current_balance"></h1>
+                            </div>
+                        </div>
+                    </div>
+                </div> -->
+            </div>
+        </div>
+    </div>
+</div>
+<script type="text/javascript" src="{% static 'js/gauge.min.js' %}"></script>
+<script type="text/javascript" src="{% static 'js/fleetpanal/FleetQuickActions.js' %}"></script>

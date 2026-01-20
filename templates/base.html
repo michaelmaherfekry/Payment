@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+{% load static %}
+
+<head>
+    {% include "head.html" %}
+</head>
+
+<body>
+    {% include "loader.html" %}
+    {% block userLogin %}
+    {% endblock %}
+    {% block changePasswordFirstLogin %}
+    {% endblock %}
+    {% block forgetPassword %}
+    {% endblock %}
+    <div class="wrapper">
+        <!-- Sidebar -->
+        {% include "sidebar.html" %}
+        <!-- End Sidebar -->
+
+        <div class="main-panel">
+            {% include "navbar.html" %}
+            
+            {% if user.role.id == 1 %}
+                {% block AdminDashboard %}
+                {% endblock %}
+                {% block AdminUsers %}
+                {% endblock %}
+                {% block AdminAttendants %}
+                {% endblock %}
+                {% block AdminGroups %}
+                {% endblock %}
+                {% block AdminPaymentMethod %}
+                {% endblock %}
+                {% block AdminProduct %}
+                {% endblock %}
+                {% block AdminFusion %}
+                {% endblock %}
+                {% block AdminStation %}
+                {% endblock %}
+                {% block AdminPump %}
+                {% endblock %}
+                {% block AdminNozzle %}
+                {% endblock %}
+                {% block AdminPOS %}
+                {% endblock %}
+                {% block AdminTax %}
+                {% endblock %}
+                {% block AdminSales %}
+                {% endblock %}
+                {% block AdminShifts %}
+                {% endblock %}
+
+                {% block AdminFleetBalance %}
+                {% endblock %}
+                {% block AdminFleetLimit %}
+                {% endblock %}
+                {% block AdminFleetHoliday %}
+                {% endblock %}
+                {% block AdminFleetCar %}
+                {% endblock %}
+                {% block AdminFleetDriver %}
+                {% endblock %}
+                {% block AdminFleetDetails %}
+                {% endblock %}
+                {% block AdminFleetSupport %}
+                {% endblock %}
+            {% elif user.role.id == 2 %}
+                {% block MerchantDashboard %}
+                {% endblock %}
+                {% block MerchantShifts %}
+                {% endblock %}
+                {% block MerchantAttendants %}
+                {% endblock %}
+                {% block MerchantSalesAll %}
+                {% endblock %}
+                {% block MerchantSalesDaily %}
+                {% endblock %}
+                {% block MerchantSalesMonthly %}
+                {% endblock %}
+            {% elif user.role.id == 3 %}
+                {% block ManagerDashboard %}
+                {% endblock %}
+                {% block ManagerAttendants %}
+                {% endblock %}
+                {% block ManagerShifts %}
+                {% endblock %}
+                {% block ManagerSalesAll %}
+                {% endblock %}
+                {% block ManagerSalesDaily %}
+                {% endblock %}
+                {% block ManagerSalesMonthly %}
+                {% endblock %}
+            {% elif user.role.id == 6 %}
+                {% block FleetDashboard %}
+                {% endblock %}
+                {% block FleetLimit %}
+                {% endblock %}
+                {% block FleetHoliday %}
+                {% endblock %}
+                {% block FleetCar %}
+                {% endblock %}
+                {% block FleetDriver %}
+                {% endblock %}
+                {% block FleetDetails %}
+                {% endblock %}
+
+                {% block FleetTransactionAll %}
+                {% endblock %}
+                {% block FleetTransactionDaily %}
+                {% endblock %}
+                {% block FleetTransactionMonthly %}
+                {% endblock %}
+                
+                {% include "fleetpanal/FleetQuickActions.html" %}
+
+            {% endif %}
+            {% block changePassword %}
+            {% endblock %}
+            <!-- {% include "footer.html" %} -->
+        </div>
+        <!-- Custom template | don't include it in your project! -->
+        {% include "theme.html" %}
+        <!-- End Custom template -->
+    </div>
+    {% include "scripts.html" %}
+</body>
+
+</html>
